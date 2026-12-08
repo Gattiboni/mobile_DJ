@@ -1,0 +1,104 @@
+# Decision Log · mobile_DJ
+
+Decisões numeradas, mais nova embaixo. Uma decisão nunca é apagada: quando muda, o status aponta para a que a substituiu.
+
+Formato: **Contexto · Alternativas · Decisão · Racional · Relações · Responsável · Status.**
+
+## Tipos de relação
+
+A linha `**Relações.**` de uma decisão diz como ela se liga a decisões anteriores: `tipo Dnn (detalhe opcional)`, itens separados por ` · `. Fica na decisão mais nova; a volta é derivada por quem lê. Só vale tipo que está nesta tabela, e acrescentar um tipo é acrescentar uma linha aqui. Ao escrever uma decisão nova, a coluna "Como reconhecer" é a consulta para escolher o tipo.
+
+| Tipo | Quando usar | Como reconhecer | Volta, lida na decisão antiga | Equivalente de mercado |
+|---|---|---|---|---|
+| substitui | a antiga deixa de valer inteira | A nova ocupa o lugar da antiga, e quem lê a antiga não segue mais nada dela. Se sobrar um pedaço valendo, é revisa. | substituída por | supersedes |
+| revisa | muda parte; o resto da antiga segue valendo | A antiga continua de pé, menos um pedaço. O pedaço vai sempre nomeado no detalhe: item, trecho, regra. | revisada por | amends |
+| detalha | acrescenta regra ou implementa, sem mudar a antiga | A antiga é uma decisão grande que reverbera em microdecisões; a nova abre um nó dela (regra, schema, implementação). Sem a nova, a antiga seguia valendo, só menos precisa. | detalhada por | refines |
+| herda | aplica ou reforça o mesmo princípio em outro lugar | Assunto diferente, mesma razão. A nova não mexe na antiga: cita para dizer que segue o mesmo princípio. | princípio usado em | sem equivalente direto |
+| depende de | só faz sentido enquanto a outra valer | É bloqueio: a nova usa algo que a outra criou. Se a outra cair ou for substituída, esta tem de ser revista. | condiciona | enables, constrains |
+| consequência de | existe porque a outra foi tomada | É filha: a outra, uma vez tomada, implica esta. Escolher uma biblioteca leva à decisão de atualizá-la. Não abre um nó da outra (isso é detalha) nem fica bloqueada por ela (isso é depende de). | gera | derived from |
+| contradiz | duas vigentes em tensão, ainda sem resolução | As duas valem e puxam para lados opostos. Fica registrado até uma terceira decisão resolver. | contradiz | conflicts with |
+| relacionada | contexto útil que não cabe nos outros | Último recurso: as duas no mesmo nível, sem hierarquia. Se outro tipo couber, é o outro. | relacionada | related |
+
+Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alternativa descartada não é relação: fica dentro da decisão que a descartou.
+
+---
+
+## D01 — 14/11/2026 · App pessoal, instalado por APK, com escopo fechado
+
+**Contexto.** O Alan quer mobilidade para tocar: o Galaxy Tab S11 Ultra no lugar do notebook, com a DDJ-SB3, um hub USB e um pendrive.
+**Alternativas.** (a) app de loja, genérico; (b) app próprio só com o que ele usa, instalado direto no tablet.
+**Decisão.** (b). Dois decks com as ondas horizontais no topo; tudo que a DDJ-SB3 comanda responde no app; eco e reverb como únicos efeitos, na tela e na controladora; biblioteca só de leitura a partir do pendrive conectado; visual escuro padrão de mercado. Fora: loja, conta, rede, streaming, mais de dois decks, gerenciamento de biblioteca.
+**Racional.** É para uso dele. A régua é sentir que nada falta, sem nada sobrando.
+**Responsável.** Alan. **Status.** Vigente. A lista controle a controle sai do levantamento de requisitos.
+
+## D02 — 14/11/2026 · Hardware testado antes de qualquer código
+
+**Contexto.** Três riscos podiam matar o projeto antes da primeira tela: o Android reconhecer a SB3, a saída separada de master e fone, e a energia pelo hub. Nenhum se resolve por leitura.
+**Alternativas.** (a) testar o hardware com o que já existe e decidir depois; (b) partir do Mixxx; (c) escrever do zero direto.
+**Decisão.** (a).
+**Racional.** Um teste de minutos no equipamento real vale mais que qualquer palpite, e o resultado muda o tamanho do projeto.
+**Responsável.** Alan. **Status.** Cumprida em 08/12: todos os riscos de hardware foram testados e nenhum travou. Segue como regra para todo desenho que dependa de equipamento ou de acesso externo.
+
+## D03 — 08/12/2026 · Hub sem carregador; hub alimentado de verdade fica para janeiro
+
+**Contexto.** Com o carregador na porta Power Delivery do hub (Lotus, 7 em 1), o áudio da SB3 caía, voltava em lugar errado ou sumia. Sem o carregador, o tablet alimenta a SB3 e tudo fica estável. O hub repassa a energia para o tablet em vez de alimentar as próprias portas.
+**Alternativas.** (a) comprar agora um hub com fonte própria; (b) tocar na bateria com o hub atual, sem carregador, e deixar a compra para antes do primeiro uso.
+**Decisão.** (b). Nada na porta Power Delivery do hub. Hub alimentado de verdade é comprado e testado antes de 20/01/2027.
+**Racional.** O desenvolvimento não precisa do tablet carregando, e há mais de um mês até o primeiro uso.
+**Relações.** consequência de D02 (achado do teste de hardware)
+**Responsável.** Alan. **Status.** Vigente. Falta medir a bateria com o app rodando; a única medida é de hub e SB3 ligados por cerca de 2h30 com o tablet em 86%, sem o app.
+
+## D04 — 08/12/2026 · App próprio; apps prontos descartados
+
+**Contexto.** Antes de construir, valia saber se um app pronto resolvia.
+**Alternativas.** (a) djay, da Algoriddim; (b) edjing; (c) partir do Mixxx; (d) app próprio.
+**Decisão.** (d).
+**Racional.** O djay ignorou a SB3 no tablet e só aceita no Android as controladoras da própria lista. O edjing exige plano pago para abrir e, mesmo aberto, fica sem ler o pendrive. O hardware faz tudo que precisa (D05), então o que falta é o software.
+**Alternativas descartadas.** (c) ficou sem avaliação a fundo: o repositório oficial do Mixxx tem ambiente de build para Android e nenhuma release oficial para Android foi achada. Reavaliar no desenho do motor de áudio, como código de referência ou como base.
+**Relações.** depende de D05 (só vale construir porque o áudio em 4 canais funciona) · detalha D01
+**Responsável.** Alan. **Status.** Vigente.
+
+## D05 — 08/12/2026 · Áudio pelo caminho padrão do Android, em 4 canais
+
+**Contexto.** Para mixar, o app precisa mandar uma coisa para a pista e outra para o fone. A SB3 tem uma placa de 4 canais, e há relato público de aparelho Android que só entrega estéreo para esse tipo de placa.
+**Alternativas.** (a) áudio padrão do Android, pedindo os 4 canais; (b) driver USB próprio dentro do app, falando direto com a placa.
+**Decisão.** (a). Trilha de 4 canais por máscara de índice, em 44.100 Hz, com a SB3 como dispositivo de saída: canais 0 e 1 são o master, canais 2 e 3 são o fone. O efeito espacial do sistema fica fora do caminho.
+**Racional.** Provado em 08/12 no equipamento real: 220 Hz só na caixa, 880 Hz só no fone, sem vazamento, com o log do tablet confirmando 4 canais roteados para a SB3. O caminho padrão é menos código e menos risco que um driver próprio.
+**Alternativas descartadas.** (b): desnecessária neste tablet. Reavaliar se a latência do caminho padrão for alta demais para tocar, ou se o app for usado em outro aparelho.
+**Relações.** consequência de D02
+**Responsável.** Alan. **Status.** Vigente. Consequência já conhecida: a placa só aceita 44.100 Hz, então faixa em 48 kHz passa por conversão. Latência ainda sem medição.
+
+## D06 — 08/12/2026 · Biblioteca: Serato primeiro, atrás de módulo plugável
+
+**Contexto.** O app mostra as playlists e as faixas do pendrive com comentário, tom e BPM, e usa o grid para o sync. O Alan prepara tudo no Serato e, quando leva pendrive para CDJ, converte para rekordbox pelo Lexicon. A turma que toca com ele usa Serato.
+**Alternativas.** (a) pastas e arquivos, com o app analisando tudo sozinho; (b) export do rekordbox ou OneLibrary; (c) biblioteca do Serato.
+**Decisão.** (c), como primeiro módulo de uma interface de fonte de biblioteca. Crates lidos da pasta `_Serato_` do pendrive; comentário, tom e BPM dos campos padrão do arquivo; grid da tag do Serato. Outro formato entra como outro módulo, sem reescrever o resto.
+**Racional.** O pendrive já sai do Serato com a pasta `_Serato_`, e ninguém precisa passar pendrive pelo Lexicon para tocar no tablet. O comentário, que é como o Alan organiza a biblioteca, mora num campo padrão do arquivo.
+**Alternativas descartadas.** (a) perde crates e obriga o app a analisar grid; (b) mantém o passo do Lexicon. OneLibrary existe desde 2025 (AlphaTheta, Algoriddim, Native Instruments); a participação do Serato e o formato por dentro ficaram sem verificação. Reavaliar como segundo módulo.
+**Relações.** detalha D01 (biblioteca só de leitura)
+**Responsável.** Alan. **Status.** Vigente. Riscos registrados: o formato do grid é documentado pela comunidade e o fabricante pode mudá-lo; a pasta `_Serato_` do pendrive ainda está sem inspeção, porque o canal de depuração do Android deixa o volume USB de fora. Substitui a resposta de 14/11, "só pastas e arquivos".
+
+## D07 — 08/12/2026 · Referência técnica só em fonte pública e open source
+
+**Contexto.** O Alan trouxe duas skills de terceiros para agentes de código, uma de arquitetura Android e uma de engenharia reversa de apps, esta para ver como os apps de DJ da loja tratam o áudio.
+**Alternativas.** (a) adotar as duas; (b) descartar as duas e trabalhar com fonte pública.
+**Decisão.** (b). Referência: o código aberto do Mixxx, a especificação pública de áudio e de MIDI sobre USB, a tabela de mensagens MIDI que o fabricante publica para a SB3 e a documentação da comunidade sobre as tags do Serato. Nenhum app comercial é descompilado.
+**Racional.** A skill de arquitetura impõe módulos, banco e rede de app corporativo, e o coração deste app é um motor de áudio nativo que ela nem menciona. A de engenharia reversa extrai API HTTP; o áudio de um app de DJ fica em biblioteca nativa compilada, e descompilar app pago é terreno jurídico ruim.
+**Relações.** relacionada D08 (repositório privado pela mesma cautela)
+**Responsável.** Alan. **Status.** Vigente. Reavaliar com uma necessidade concreta na mão.
+
+## D08 — 08/12/2026 · Um repositório, em caminho sem espaço, privado, na main
+
+**Contexto.** O SDK tinha sido instalado na pasta de usuário do Windows, que tem espaço no nome, e o NDK falha com espaço no caminho. A primeira pasta do projeto estava no Desktop, com o mesmo problema.
+**Alternativas.** (a) documentação no Desktop e código em outra pasta; (b) tudo num repositório só, fora da pasta de usuário.
+**Decisão.** (b). SDK em `C:\Android\Sdk`, repositório em `C:\mobile_DJ`, código e documentação juntos. Repositório privado em `github.com/Gattiboni/mobile_DJ`. Trabalho direto na `main`.
+**Racional.** Dois lugares para o mesmo projeto é convite a divergência. Privado porque marca e direito autoral de terceiros ainda estão sem exame.
+**Responsável.** Alan. **Status.** Vigente. O APK de teste está em `C:\dev\sb3-spike`, fora do repositório, à espera de destino.
+
+## D09 — 08/12/2026 · Documentação no padrão do Career OS
+
+**Contexto.** O Alan já tem um padrão de README, changelog e decision log, do qual gera grafo, e não quer modelo novo.
+**Decisão.** `README.md` na raiz; `docs/CHANGELOG.md`, mais novo em cima, uma linha por entrada; `docs/DECISION_LOG.md`, decisões numeradas com a tabela de tipos de relação. Documentação no fim da rodada, quando o Alan chamar; o agente grava os arquivos e a mensagem de commit, o Alan lê, aprova e faz o commit. Agente nunca faz commit.
+**Racional.** O formato independe de plataforma. O que muda para Android é conteúdo: o README ganha a tabela de hardware validado, porque o projeto depende de equipamento físico, e a versão do APK passa a aparecer no changelog quando houver APK do app.
+**Relações.** herda D02 (o que está no README como validado foi testado no equipamento)
+**Responsável.** Alan. **Status.** Vigente. Grafo do código e `.gitignore` entram com o primeiro código.
