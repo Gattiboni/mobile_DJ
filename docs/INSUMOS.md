@@ -1,6 +1,6 @@
 # Insumos · mobile_DJ
 
-Versão 0.2, de 09/12/2026. Resultado da etapa 2 do [`PLANO.md`](PLANO.md). A 0.1 foi lida e aceita pelo Alan; a 0.2 incorpora os três retornos do Perplexity que ele trouxe e o que ele decidiu.
+Versão 0.3, de 09/12/2026. Resultado da etapa 2 do [`PLANO.md`](PLANO.md). A 0.1 foi lida e aceita pelo Alan; a 0.2 incorporou os três retornos do Perplexity que ele trouxe e o que ele decidiu; a 0.3 traz o resultado do teste de áudio.
 
 Cada insumo traz: o que é, licença, fonte, o que já foi conferido e a pergunta que a bancada de testes (etapa 3) responde no tablet. Versão exata de cada biblioteca é fixada na etapa 4, na hora de declarar a dependência.
 
@@ -18,7 +18,7 @@ Três tipos de afirmação aparecem aqui, marcados para não misturar:
 | Biblioteca | Ler o arquivo `database V2` e os crates do Serato; tag por arquivo só na hora de carregar a faixa | Nenhuma, leitor próprio | T2 |
 | Acesso ao pendrive | Permissão de acesso a todos os arquivos do Android | Nenhuma | T2 |
 | Decodificação | Decodificador do próprio Android, faixa inteira na memória, já em 44.100 Hz | Nenhuma | T2 e T5 |
-| Saída de áudio | Oboe, do Google. **É o maior risco do projeto**: há relato de latência alta com 4 canais por USB (seção 6) | Oboe | T1, antes dos outros |
+| Saída de áudio | Oboe, do Google. Testado em 09/12: cerca de 150 ms em 4 canais, aceitos pelo Alan (seção 6, D24) | Oboe | T1, feito |
 | Key lock | Testar Bungee e Signalsmith Stretch; SoundTouch de reserva | Uma das três | T5 |
 | MIDI | Lista oficial da Pioneer; API nativa de MIDI do Android | Nenhuma | T4 |
 | Onda | Calculada do áudio ao carregar, desenhada por nós | Nenhuma | T3 |
@@ -130,7 +130,22 @@ A explicação dos mantenedores: em muitos aparelhos o caminho de baixa latênci
 
 **Perguntas para o T1:** em 4 canais na SB3, qual é o tamanho do buffer que o Android dá e a latência entre o gesto e o som, medida e sentida, no caminho padrão, em modo exclusivo e com atributos de mixer preferidos? Em 2 canais, para comparação, quanto dá? O efeito espacial da Samsung fica fora?
 
-O T1 passa a ser o primeiro teste, sozinho, antes de escrever os outros quatro. Se a latência em 4 canais reprovar nos caminhos 1 e 2, a D05 reabre antes de qualquer outra frente andar.
+**Resultado do T1, em 09/12, no tablet com a SB3.** O clique foi disparado pelo botão CUE da controladora, em sete modos.
+
+| Modo | O que o Android concedeu | Latência informada | Na mão do Alan |
+|---|---|---|---|
+| 2 canais, AudioTrack | caminho normal | cerca de 70 ms | quase zero |
+| 2 canais, AAudio exclusivo | compartilhado, caminho normal, sem MMAP | 61 a 81 ms | quase zero |
+| 4 canais, AudioTrack | caminho normal | 140 a 169 ms | delay, já toquei pior |
+| 4 canais, mixer preferido | caminho normal; a placa só oferece comportamento padrão, sem bit-perfect | 133 a 173 ms | delay mais perceptível |
+| 4 canais, AAudio exclusivo, compartilhado e quad | compartilhado, caminho normal, sem MMAP | 131 a 169 ms | delay, não horroroso |
+
+- O modo exclusivo e o caminho de baixa latência foram negados em todos os modos, com 2 ou com 4 canais.
+- Em 4 canais a placa abre em 44.100 Hz, 24 bits, com pedaços de 882 quadros (20 ms).
+- O sistema mantém para a SB3 uma saída rápida em estéreo, a 48 kHz, com pedaços de 256 quadros e 27 ms informados. O limite é de política do Android para mais de 2 canais, como no relato.
+- A "latência informada" é a conta do sistema entre o que o app entregou e o que saiu; não inclui o tempo do MIDI nem o da placa. Não houve medição acústica.
+
+**Decisão (D24).** O Alan aceitou os cerca de 150 ms. Pelo caminho padrão do Android não sobra nada a tentar neste tablet; a única forma de baixar é o driver USB próprio, que vai para o roadmap. A minha régua da versão 0.2 estava errada para ele: 70 ms ele sentiu como quase zero.
 
 ## 7. Key lock
 
@@ -181,7 +196,7 @@ Sem biblioteca. Ao carregar, o app passa o áudio por três filtros (grave, méd
 
 | Ponto | Peso | O que decide |
 |---|---|---|
-| Latência do áudio USB em 4 canais | **Alto.** Há relato de 80 a 200 ms em aparelhos mais antigos, inclusive Samsung, com controladoras de DJ. Pode reabrir a D05 | T1, primeiro e sozinho |
+| Latência do áudio USB em 4 canais | Medido em 09/12: cerca de 150 ms, sem caminho rápido. **Aceito pelo Alan** (D24). Driver USB próprio no roadmap | Resolvido |
 | Key lock | Médio. O mais caro em processamento; as duas candidatas preferidas nunca foram usadas em app de DJ conhecido | T5, pelo ouvido do Alan e pelo uso do processador |
 | Alinhamento do grid entre o Serato e o decodificador do Android | Médio. Em mp3 o deslocamento conhecido é da ordem de 26 ms; em m4a ninguém mediu | T2, medição automática em lote |
 | Tempo de carga da faixa | Baixo a médio. Decodificar e converter 7 a 12 minutos de áudio antes de tocar | T2 e T5 |
@@ -192,11 +207,11 @@ Sem biblioteca. Ao carregar, o app passa o áudio por três filtros (grave, méd
 
 | Ponto | Situação em 09/12 |
 |---|---|
-| Key lock: Bungee e Signalsmith no teste, SoundTouch de reserva, Rubber Band fora | **Decidido pelo Alan** |
-| Tom mostrado e ordenado em Camelot, como o Serato dele mostra | Explicado; aguarda confirmação |
-| Pendrive lido pela permissão de acesso a todos os arquivos | Explicado; aguarda confirmação |
-| Leitor próprio das tags do Serato, sem biblioteca de terceiros | Explicado; aguarda confirmação |
-| T1 de áudio primeiro e sozinho, antes dos outros testes | Proposto por mim depois dos retornos; aguarda decisão |
+| Key lock: Bungee e Signalsmith no teste, SoundTouch de reserva, Rubber Band fora | **Decidido pelo Alan** (D22) |
+| Tom mostrado e ordenado em Camelot, como o Serato dele mostra | **Decidido pelo Alan** (D20) |
+| Pendrive lido pela permissão de acesso a todos os arquivos | **Decidido pelo Alan** (D19) |
+| Leitor próprio das tags do Serato, sem biblioteca de terceiros | **Decidido pelo Alan** (D18) |
+| T1 de áudio primeiro e sozinho, antes dos outros testes | **Decidido e feito** (D23, D24) |
 
 ## 12. Retornos do Perplexity
 

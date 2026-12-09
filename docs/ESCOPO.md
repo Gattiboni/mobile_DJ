@@ -1,6 +1,6 @@
 # Escopo do MVP · mobile_DJ
 
-Versão 1.3, de 09/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), e a 1.3 traz o que a pesquisa de insumos mudou: tom em Camelot, pendrive por chave única e os dois knobs de volume resolvidos na placa (D19, D20). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
+Versão 1.4, de 09/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), a 1.3 trouxe o que a pesquisa de insumos mudou (tom em Camelot, pendrive por chave única, os dois knobs de volume resolvidos na placa; D19, D20), e a 1.4 registra a latência medida e aceita (D24). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
 
 Este documento é a lista de consulta do que o app faz. Dele sai o mock da tela com o memorial descritivo, e do mock sai o contrato de dados que o Codinho e os agentes vão seguir (D15). Cada função tem um código; o mock, o contrato e as instruções citam a função pelo código.
 
@@ -82,7 +82,7 @@ O app não analisa faixa. BPM, tom e grid vêm prontos do pendrive.
 | Código | Elemento | Comportamento |
 |---|---|---|
 | TL-01 | Tela única | Deck 1 em cima, deck 2 embaixo, como a vista Extended do Serato. Escura. Sem tela de configurações, sem perfil, sem outras vistas |
-| TL-02 | Onda detalhada, uma por deck | Horizontal, em três bandas de cor (grave, médio, agudo), com marca de batida e número de compasso. Zoom fixo: dois compassos à frente da agulha. Desenho próprio, com a mesma informação do Serato |
+| TL-02 | Onda detalhada, uma por deck | Horizontal, em três bandas de cor (grave, médio, agudo), com marca de batida e número de compasso. Zoom fixo: dois compassos à frente da agulha. Desenho próprio, com a mesma informação do Serato. A onda é desenhada com o mesmo atraso da saída de áudio, cerca de 150 ms, para a agulha bater com o que se ouve (D24) |
 | TL-03 | Visão geral da faixa, uma por deck | A faixa inteira numa tira, desenhada como no mock: uma cor, com a parte já tocada apagada. Tocar nela leva a agulha para o ponto tocado, com o deck parado ou tocando |
 | TL-04 | Dados da faixa carregada | Nome, artista, tom, BPM original e duração, como no cabeçalho do deck do Serato |
 | TL-05 | Relógio do deck | BPM atual, percentual do pitch, faixa de ±8%, tempo decorrido e tempo restante. O anel mostra o avanço da faixa |
@@ -97,6 +97,7 @@ O app não analisa faixa. BPM, tom e grid vêm prontos do pendrive.
 4. Busca de faixa por texto.
 5. Arrastar para mudar a ordem das colunas.
 6. Medidor de nível do master na tela.
+7. Driver USB próprio, para baixar a latência de cerca de 150 ms para a casa de 10 ms. Só se o atraso incomodar no uso (D24).
 
 Cada item entra com fase própria, inteiro. Nada é feito pela metade no MVP.
 

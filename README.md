@@ -13,8 +13,8 @@ Repositório privado: o projeto lê formatos e conversa com equipamento de terce
 | Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, em `spikes/sb3-4ch` |
 | Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
 | Pesquisa de insumos | Fechada em 09/12: [`docs/INSUMOS.md`](docs/INSUMOS.md) e as decisões D18 a D23. Biblioteca lida do banco do Serato com leitor próprio, pendrive por chave única, tom em Camelot, decodificação pelo Android, key lock a decidir no teste |
-| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0, 1 e 2 fechadas; a que corre agora é a 3A, o teste de áudio |
-| Maior risco em aberto | Latência do áudio com 4 canais por USB: há relato de 80 a 200 ms em aparelhos mais antigos. O teste T1 mede antes de qualquer outra frente (D23) |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0, 1, 2 e 3A fechadas; a próxima é a 3B, os testes T2 a T5 num APK só |
+| Latência de áudio | Medida em 09/12: cerca de 150 ms em 4 canais, sem caminho rápido do Android. Aceita pelo Alan; driver USB próprio no fim do roadmap (D24) |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
 | Prazo | Primeiro uso previsto para perto de 20/01/2027 |
 
@@ -43,6 +43,7 @@ O Alan toca por tom, de ouvido, sem cue points, com key lock ligado, e usa o com
 | MIDI | Entrada e saída reconhecidas pelo Android; todo controle do painel gera mensagem | Monitor MIDI no tablet, 4.147 mensagens |
 | Energia | O tablet alimenta e comanda a SB3 pelo hub, sem carregador | Notificação "Charging connected device via USB"; som no master e no fone |
 | Áudio | 4 canais independentes em 44.100 Hz: canais 0 e 1 no master (RCA), canais 2 e 3 no fone | APK de teste: tom de 220 Hz só na caixa, tom de 880 Hz só no fone, sem vazamento |
+| Latência | Cerca de 150 ms em 4 canais e cerca de 70 ms em 2, pelo caminho padrão do Android; modo exclusivo e baixa latência negados | APK de teste de 09/12: clique disparado pelo CUE da SB3, números lidos do log do tablet |
 | Formatos de áudio | PCM de 16 bits, 24 bits e float; a placa só aceita 44.100 Hz | `dumpsys audio` |
 | Pendrive | Lido junto com a SB3 no mesmo hub, sem queda de áudio | Faixa tocada do pendrive com a SB3 em uso |
 | Bateria | Cerca de 2h30 com hub e SB3 ligados e o tablet em 86% | Observação do Alan, sem o app rodando: falta medir com o app |
@@ -78,7 +79,7 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/PLANO.md` | Sequência de trabalho em checklist, etapa por etapa, com quem faz cada passo |
 | `docs/mobile_DJ_mock_v0.1.html` | Mock aprovado da tela, standalone. Referência visual do Codinho, junto com o contrato de dados |
 | `docs/INSUMOS.md` | Pesquisa de insumos: o que o pendrive mostrou, bibliotecas, licenças, riscos e a pergunta que cada teste responde |
-| `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12 |
+| `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12; `sb3-latencia` é o teste de latência de 09/12, com `build.ps1` para compilar |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
 A estrutura de código entra aqui junto com o primeiro esqueleto do app.
@@ -94,7 +95,8 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 
 ## Pendências
 
-- Teste T1, áudio e latência em 4 canais: é o próximo passo e pode reabrir a D05 (D23).
+- Etapa 3B: testes T2 a T5, escritos pelo Codinho a partir de instrução, num APK só.
+- Compensar na tela o atraso de cerca de 150 ms da saída de áudio (D24).
 - Deslocamento do grid do Serato no decodificador do Android, em mp3 e em m4a: medir no T2 (D21).
 - Conferir no teste de MIDI a lista de mensagens da Pioneer e que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app.
 - Orca: decidir antes da fase paralela (D13).

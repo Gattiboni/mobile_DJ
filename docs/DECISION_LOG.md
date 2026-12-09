@@ -66,7 +66,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** Provado em 08/12 no equipamento real: 220 Hz só na caixa, 880 Hz só no fone, sem vazamento, com o log do tablet confirmando 4 canais roteados para a SB3. O caminho padrão é menos código e menos risco que um driver próprio.
 **Alternativas descartadas.** (b): desnecessária neste tablet. Reavaliar se a latência do caminho padrão for alta demais para tocar, ou se o app for usado em outro aparelho.
 **Relações.** consequência de D02
-**Responsável.** Alan. **Status.** Vigente. Consequência já conhecida: a placa só aceita 44.100 Hz, então faixa em 48 kHz passa por conversão. Latência ainda sem medição, e é o maior risco em aberto: há relato público de 80 a 200 ms com 4 canais por USB em aparelhos mais antigos, inclusive Samsung (issue 942 do Oboe). O teste T1 mede antes de qualquer outra frente andar; se reprovar, esta decisão reabre com a alternativa (b) na mesa (D23).
+**Responsável.** Alan. **Status.** Vigente. Consequência já conhecida: a placa só aceita 44.100 Hz, então faixa em 48 kHz passa por conversão. Latência ainda sem medição, e é o maior risco em aberto: há relato público de 80 a 200 ms com 4 canais por USB em aparelhos mais antigos, inclusive Samsung (issue 942 do Oboe). O teste T1 mediu em 09/12: cerca de 150 ms em 4 canais, sem caminho rápido. O Alan aceitou e esta decisão segue vigente; a alternativa (b) foi para o roadmap (D24).
 
 ## D06 — 08/12/2026 · Biblioteca: Serato primeiro, atrás de módulo plugável
 
@@ -227,4 +227,14 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Decisão.** (b). O T1 dispara som pelo botão CUE da SB3 em 2 e em 4 canais, pelo caminho padrão, em modo exclusivo e com atributos de mixer preferidos (recurso do Android 14 em diante, só para USB). Se a latência em 4 canais reprovar nos três, a D05 reabre com o driver USB próprio na mesa, antes de qualquer outra frente andar.
 **Racional.** Nas palavras do Alan, latência é das coisas mais frustrantes de quem mexe com áudio: resolve-se agora, sem deixar pendência. É o único resultado de teste que pode mudar a arquitetura, e o teste é pequeno.
 **Relações.** revisa D15 (item 4: os testes deixam de ir todos num APK só; o T1 vai antes) · depende de D05
-**Responsável.** Alan. **Status.** Vigente. Régua provisória, a confirmar na mão do Alan: até 20 ms é imediato, até 40 ms dá para tocar, acima de 60 ms atrapalha.
+**Responsável.** Alan. **Status.** Cumprida em 09/12; resultado e veredito na D24. A régua provisória que eu tinha posto aqui (acima de 60 ms atrapalha) não valeu para o Alan.
+
+## D24 — 09/12/2026 · Latência de cerca de 150 ms aceita; áudio segue pelo caminho padrão
+
+**Contexto.** O teste T1 rodou no tablet com a SB3, com um clique disparado pelo botão CUE em sete modos. Em nenhum o Android concedeu modo exclusivo, baixa latência ou MMAP. Com 2 canais, a latência informada ficou em cerca de 70 ms e o Alan sentiu quase zero. Com 4 canais ficou em cerca de 150 ms em todos os modos, inclusive com atributos de mixer preferidos, e o Alan sentiu um atraso que descreveu como contornável. O sistema tem uma saída rápida para a SB3, de 27 ms, só em estéreo. A 128 BPM, 150 ms é perto de um terço de batida.
+**Alternativas.** (a) aceitar os 150 ms e seguir pelo caminho padrão; (b) driver USB próprio, que traz a latência para a casa de 10 ms, custa semanas, provavelmente leva o MIDI junto e põe o prazo de 20/01 em risco; (c) um teste a mais, com bumbo a 128 BPM, antes de decidir.
+**Decisão.** (a). O teste do bumbo não foi feito: não era coisa de cinco minutos, e o Alan dispensou. A onda na tela é desenhada com o mesmo atraso da saída, para a agulha bater com o que se ouve.
+**Racional.** Nas palavras do Alan: é o mesmo atraso que ele sempre sentiu no Serato, com uma única exceção num Mac novo; em 03/12 ele tocou em duas CDJs de ponta, num clube com sistema de som muito bom, corrigindo perto de meia batida de ouvido. Quem toca na noite corrige de ouvido. Sync, mixagem e pré-escuta não são afetados, porque os dois decks e as duas saídas atrasam igual.
+**Alternativas descartadas.** (b) vai para o roadmap, como último item: só entra se o atraso incomodar no uso real, no cue em batidinhas ou no ajuste pelo jog.
+**Relações.** consequência de D23 · detalha D05 (mantida, com a latência medida)
+**Responsável.** Alan. **Status.** Vigente. Limites da medição: o número é o que o sistema informa, sem medição acústica, e não inclui o tempo do MIDI nem o da placa.

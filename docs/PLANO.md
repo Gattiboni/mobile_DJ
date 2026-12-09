@@ -1,6 +1,6 @@
 # Plano · mobile_DJ
 
-Versão 1.1, de 09/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fecha a etapa 2 e põe o teste de áudio na frente dos outros (D23).
+Versão 1.2, de 09/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fecha o teste de áudio (D24).
 
 O escopo está em [`ESCOPO.md`](ESCOPO.md) e o porquê de cada escolha em [`DECISION_LOG.md`](DECISION_LOG.md). Este arquivo é a sequência de trabalho (D15), passo a passo, para acompanhar com ele aberto.
 
@@ -57,11 +57,11 @@ Objetivo: responder no tablet as perguntas da etapa 2. O teste de áudio vai pri
 
 ### 3A · T1, áudio e latência
 
-- [ ] APK do T1 em `spikes/`: som disparado pelo botão CUE da SB3, em 2 e em 4 canais, pelo caminho padrão, em modo exclusivo e com atributos de mixer preferidos; mostra o buffer e a latência que o Android informa (Claude, como o teste de 08/12)
-- [ ] Compilar e instalar no tablet (Claude)
-- [ ] Sessão de teste com a SB3: o que o Alan sente na mão em cada modo (Alan)
-- [ ] Leitura dos números do sistema durante o teste (Claude)
-- [ ] Veredito: a latência em 4 canais serve, ou a D05 reabre com o driver USB próprio na mesa (Alan e Claude)
+- [x] APK do T1 em `spikes/sb3-latencia`: clique disparado pelo botão CUE da SB3, em 2 e em 4 canais, pelo caminho padrão, em modo exclusivo e com atributos de mixer preferidos; mostra o buffer e a latência que o Android informa (Claude, como o teste de 08/12)
+- [x] Compilar e instalar no tablet (Claude)
+- [x] Sessão de teste com a SB3: o que o Alan sente na mão em cada modo (Alan)
+- [x] Leitura dos números do sistema durante o teste (Claude)
+- [x] Veredito: cerca de 150 ms em 4 canais, aceitos pelo Alan; a D05 fica como está (D24)
 - [ ] **Portão:** resultado no changelog, decisão registrada, commit (Alan)
 
 ### 3B · T2 a T5, num APK só
