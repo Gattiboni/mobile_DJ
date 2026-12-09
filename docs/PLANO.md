@@ -1,6 +1,6 @@
 # Plano · mobile_DJ
 
-Versão 1.0, aprovada pelo Alan em 09/12/2026.
+Versão 1.1, de 09/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fecha a etapa 2 e põe o teste de áudio na frente dos outros (D23).
 
 O escopo está em [`ESCOPO.md`](ESCOPO.md) e o porquê de cada escolha em [`DECISION_LOG.md`](DECISION_LOG.md). Este arquivo é a sequência de trabalho (D15), passo a passo, para acompanhar com ele aberto.
 
@@ -39,30 +39,42 @@ Objetivo: o Alan ver a tela inteira e validar olhando, antes de qualquer pesquis
 Objetivo: reunir bibliotecas e documentação só do que o MVP usa. Cada item sai com uma pergunta que a etapa 3 responde no tablet. **Em paralelo**, sem tablet.
 
 - [x] Informar quais formatos de arquivo existem no pendrive (Alan). Lido do pendrive GATTIBONI em 09/12: no lado do Serato são 373 m4a e 214 mp3, em 35 crates; as tags do Serato estão presentes nos dois formatos
-- [ ] Áudio: biblioteca de saída em baixa latência com 4 canais (Claude)
-- [ ] Key lock: bibliotecas candidatas de mudança de tempo sem mudar o tom, com licença e custo de processamento (Claude)
-- [ ] Decodificação: como abrir mp3 e m4a no Android (Claude)
-- [ ] Serato: formato dos crates, das tags de comentário, tom e BPM, do grid e da visão geral da faixa, em mp3 e em m4a (Claude)
-- [ ] MIDI: lista oficial de mensagens da DDJ-SB3, publicada pela Pioneer, para os controles do escopo e para os LEDs (Claude)
-- [ ] Pendrive: forma certa de o app ler o volume USB no Android (Claude)
-- [ ] Onda: forma de desenhar e rolar duas ondas sem engasgo (Claude)
-- [ ] `docs/INSUMOS.md`: cada insumo com versão, licença, fonte e a pergunta do teste (Claude)
-- [ ] **Portão:** insumos revisados, papelada, commit (Alan)
+- [x] Áudio: biblioteca de saída em baixa latência com 4 canais (Claude)
+- [x] Key lock: bibliotecas candidatas de mudança de tempo sem mudar o tom, com licença e custo de processamento (Claude)
+- [x] Decodificação: como abrir mp3 e m4a no Android (Claude)
+- [x] Serato: formato dos crates, das tags de comentário, tom e BPM, do grid e da visão geral da faixa, em mp3 e em m4a (Claude)
+- [x] MIDI: lista oficial de mensagens da DDJ-SB3, publicada pela Pioneer, para os controles do escopo e para os LEDs (Claude)
+- [x] Pendrive: forma certa de o app ler o volume USB no Android (Claude)
+- [x] Onda: forma de desenhar e rolar duas ondas sem engasgo (Claude)
+- [x] `docs/INSUMOS.md`: cada insumo com licença, fonte e a pergunta do teste (Claude)
+- [x] Três consultas ao Perplexity nos pontos nublados e retorno incorporado ao `INSUMOS.md` v0.2 (Alan e Claude)
+- [x] Decisões da pesquisa: D18 a D23 (Alan)
+- [ ] **Portão:** insumos revisados, papelada gravada, commit (Alan)
 
 ## Etapa 3 · Bancada de testes
 
-Objetivo: responder no tablet as perguntas da etapa 2. Um APK só, com um botão por teste. Os testes são escritos **em paralelo**; a sessão no tablet é uma só.
+Objetivo: responder no tablet as perguntas da etapa 2. O teste de áudio vai primeiro e sozinho, porque o resultado dele pode mudar a arquitetura (D23). Os outros quatro vão num APK só, com um botão por teste, escritos **em paralelo** e validados numa sessão.
+
+### 3A · T1, áudio e latência
+
+- [ ] APK do T1 em `spikes/`: som disparado pelo botão CUE da SB3, em 2 e em 4 canais, pelo caminho padrão, em modo exclusivo e com atributos de mixer preferidos; mostra o buffer e a latência que o Android informa (Claude, como o teste de 08/12)
+- [ ] Compilar e instalar no tablet (Claude)
+- [ ] Sessão de teste com a SB3: o que o Alan sente na mão em cada modo (Alan)
+- [ ] Leitura dos números do sistema durante o teste (Claude)
+- [ ] Veredito: a latência em 4 canais serve, ou a D05 reabre com o driver USB próprio na mesa (Alan e Claude)
+- [ ] **Portão:** resultado no changelog, decisão registrada, commit (Alan)
+
+### 3B · T2 a T5, num APK só
 
 - [ ] Instruções para o Codinho: uma por teste e uma instrução-mãe que abre um agente por teste (Claude)
-- [ ] T1 · Áudio: 4 canais pela biblioteca escolhida e medição da latência (Codinho)
-- [ ] T2 · Biblioteca: ler a pasta `_Serato_` do pendrive, listar os crates e extrair comentário, tom, BPM, grid e visão geral de faixas reais (Codinho)
+- [ ] T2 · Biblioteca: com a chave única ligada, ler `database V2` e os crates do pendrive, montar a tabela, extrair o grid de faixas reais em mp3 e m4a, e medir a diferença entre as batidas do grid e os bumbos do áudio decodificado (Codinho)
 - [ ] T3 · Onda: duas ondas em três bandas rolando na tela (Codinho)
 - [ ] T4 · MIDI: capturar cada controle do escopo, comparar com a lista da Pioneer e acender os LEDs (Codinho)
-- [ ] T5 · Key lock: dois decks tocando com o tempo alterado e o tom travado, medindo o processamento (Codinho)
+- [ ] T5 · Key lock: Bungee e Signalsmith com dois decks a ±8% e o tom travado, medindo o processamento (Codinho)
 - [ ] Revisão do código da bancada (Alan)
 - [ ] Compilar e instalar no tablet (Claude)
 - [ ] Sessão única de teste, com o monitor aberto e retorno falado (Alan)
-- [ ] Na mesma sessão: conferir se MASTER LEVEL e HEADPHONES LEVEL mandam MIDI (Alan)
+- [ ] Na mesma sessão: conferir que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app (Alan)
 - [ ] Registrar o resultado de cada teste; o que reprovar muda o plano antes de seguir (Claude)
 - [ ] **Portão:** resultados no changelog, papelada, commit (Alan)
 

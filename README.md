@@ -12,7 +12,9 @@ Repositório privado: o projeto lê formatos e conversa com equipamento de terce
 | Escopo do MVP | Fechado em 08/12: [`docs/ESCOPO.md`](docs/ESCOPO.md), 32 funções com código, roadmap em ordem e o que fica fora (D10) |
 | Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, em `spikes/sb3-4ch` |
 | Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
-| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0 e 1 fechadas; a etapa 2, pesquisa de insumos, é a que corre agora |
+| Pesquisa de insumos | Fechada em 09/12: [`docs/INSUMOS.md`](docs/INSUMOS.md) e as decisões D18 a D23. Biblioteca lida do banco do Serato com leitor próprio, pendrive por chave única, tom em Camelot, decodificação pelo Android, key lock a decidir no teste |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0, 1 e 2 fechadas; a que corre agora é a 3A, o teste de áudio |
+| Maior risco em aberto | Latência do áudio com 4 canais por USB: há relato de 80 a 200 ms em aparelhos mais antigos. O teste T1 mede antes de qualquer outra frente (D23) |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
 | Prazo | Primeiro uso previsto para perto de 20/01/2027 |
 
@@ -75,6 +77,7 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/ESCOPO.md` | Escopo do MVP: lista de funções com código, roadmap e o que fica fora. Lista de consulta do mock e do contrato de dados |
 | `docs/PLANO.md` | Sequência de trabalho em checklist, etapa por etapa, com quem faz cada passo |
 | `docs/mobile_DJ_mock_v0.1.html` | Mock aprovado da tela, standalone. Referência visual do Codinho, junto com o contrato de dados |
+| `docs/INSUMOS.md` | Pesquisa de insumos: o que o pendrive mostrou, bibliotecas, licenças, riscos e a pergunta que cada teste responde |
 | `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12 |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
@@ -91,8 +94,9 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 
 ## Pendências
 
-- Pesquisa de insumos, etapa 2 do plano: bibliotecas e documentação do que o MVP usa, em mp3 e em m4a.
-- Confirmar no teste de MIDI se MASTER LEVEL e HEADPHONES LEVEL mandam mensagem ou só atuam na placa.
+- Teste T1, áudio e latência em 4 canais: é o próximo passo e pode reabrir a D05 (D23).
+- Deslocamento do grid do Serato no decodificador do Android, em mp3 e em m4a: medir no T2 (D21).
+- Conferir no teste de MIDI a lista de mensagens da Pioneer e que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app.
 - Orca: decidir antes da fase paralela (D13).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
 - Conversão de taxa de amostragem para faixas em 48 kHz, já que a placa só aceita 44.100 Hz.

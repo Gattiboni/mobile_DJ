@@ -66,7 +66,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** Provado em 08/12 no equipamento real: 220 Hz só na caixa, 880 Hz só no fone, sem vazamento, com o log do tablet confirmando 4 canais roteados para a SB3. O caminho padrão é menos código e menos risco que um driver próprio.
 **Alternativas descartadas.** (b): desnecessária neste tablet. Reavaliar se a latência do caminho padrão for alta demais para tocar, ou se o app for usado em outro aparelho.
 **Relações.** consequência de D02
-**Responsável.** Alan. **Status.** Vigente. Consequência já conhecida: a placa só aceita 44.100 Hz, então faixa em 48 kHz passa por conversão. Latência ainda sem medição.
+**Responsável.** Alan. **Status.** Vigente. Consequência já conhecida: a placa só aceita 44.100 Hz, então faixa em 48 kHz passa por conversão. Latência ainda sem medição, e é o maior risco em aberto: há relato público de 80 a 200 ms com 4 canais por USB em aparelhos mais antigos, inclusive Samsung (issue 942 do Oboe). O teste T1 mede antes de qualquer outra frente andar; se reprovar, esta decisão reabre com a alternativa (b) na mesa (D23).
 
 ## D06 — 08/12/2026 · Biblioteca: Serato primeiro, atrás de módulo plugável
 
@@ -150,7 +150,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 ## D15 — 08/12/2026 · Sequência de trabalho: escopo, mock, pesquisa, testes, contrato, paralelo
 
 **Contexto.** Com o escopo fechado, faltava a ordem das etapas até o código. O Alan propôs a sequência, e eu acrescentei dois ajustes.
-**Decisão.** (1) **Escopo** documentado (`docs/ESCOPO.md`). (2) **Mock da tela** em HTML standalone, com memorial descritivo de cada função e do botão associado na controladora, em tooltip e em lista de consulta, para o Alan validar olhando. (3) **Pesquisa de insumos:** bibliotecas e documentação, só do que o MVP usa. (4) **Testes num APK só**, uma bancada com um botão por teste: os agentes escrevem os testes em paralelo, o Alan instala uma vez, testa tudo numa sessão com o monitor aberto e devolve um retorno só, falado. (5) **Contrato de dados** no repositório, fonte de consulta do Codinho e dos agentes. (6) **Desenvolvimento em paralelo.**
+**Decisão.** (1) **Escopo** documentado (`docs/ESCOPO.md`). (2) **Mock da tela** em HTML standalone, com memorial descritivo de cada função e do botão associado na controladora, em tooltip e em lista de consulta, para o Alan validar olhando. (3) **Pesquisa de insumos:** bibliotecas e documentação, só do que o MVP usa. (4) **Testes num APK só**, uma bancada com um botão por teste: os agentes escrevem os testes em paralelo, o Alan instala uma vez, testa tudo numa sessão com o monitor aberto e devolve um retorno só, falado. Revisado pela D23: o teste de áudio vai antes, sozinho. (5) **Contrato de dados** no repositório, fonte de consulta do Codinho e dos agentes. (6) **Desenvolvimento em paralelo.**
 **Racional.** O mock não depende de biblioteca nenhuma e deixa claro o que a pesquisa precisa buscar. A lista de consulta do mock vira o contrato.
 **Relações.** depende de D10 · herda D02 (teste antes de desenho que dependa dele)
 **Responsável.** Alan. **Status.** Vigente. Confirmada pelo Alan em 09/12 a etapa curta entre o contrato e o paralelo: um agente só liga o caminho mais fino de ponta a ponta (escolher a faixa na lista, carregar no deck, apertar play na SB3, ouvir no master), para o contrato ser posto à prova antes de quatro agentes construírem em cima dele. Esse código fica. O contrato tem duas metades: a lista de funções, que o mock fechou, e a interface técnica entre os módulos, que só fecha depois dos testes. O passo a passo está no `docs/PLANO.md` (D16).
@@ -171,3 +171,60 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Alternativas descartadas.** Usar na visão geral o desenho que o Serato grava no arquivo: fica como opção se a pesquisa mostrar que é simples de ler; o desenho do mock já serve.
 **Relações.** detalha D12 · depende de D10 · consequência de D15
 **Responsável.** Alan. **Status.** Vigente. A onda detalhada do mock é sintética: serve de referência para zoom, cores e marcas de compasso, e o desenho real vem do áudio.
+
+## D18 — 09/12/2026 · Biblioteca lida do banco do Serato, com leitor próprio
+
+**Contexto.** A pesquisa de insumos leu o pendrive GATTIBONI pelo computador. O arquivo `_Serato_/database V2`, de 575 KB, traz título, artista, álbum, tom, BPM, duração e comentário das 587 faixas; os 35 crates trazem as listas, com caminho relativo ao pendrive; o grid e a visão geral ficam em tags dentro de cada arquivo de música.
+**Alternativas.** (a) abrir os 587 arquivos para montar a tabela; (b) ler o `database V2` para a tabela, os crates para as listas, e a tag do arquivo só ao carregar a faixa no deck. Para ler: (c) biblioteca TagLib; (d) leitor próprio em Kotlin.
+**Decisão.** (b) e (d). O leitor junta os dois registros que o banco traz para cada faixa, um completo e um vazio, ficando com o completo. Lê o grid no mp3 (frame GEOB "Serato BeatGrid" do ID3 2.4) e no m4a (átomo `com.serato.dj:beatgrid`, em base64). É validado rodando nas 587 faixas do pendrive, com toda falha listada. Só os bytes das tags entram no repositório como caso de teste; os arquivos de música ficam fora.
+**Racional.** Abrir 587 arquivos num pendrive FAT32 seria lento, e o banco entrega a tabela inteira de uma vez. O que há para ler é pouco e foi conferido byte a byte nos arquivos do Alan; a TagLib é código nativo com ponte a manter, não lê o banco nem os crates, e usaríamos uma fração dela.
+**Alternativas descartadas.** (c): reavaliar se o leitor próprio falhar em arquivos fora do padrão.
+**Relações.** detalha D06 · herda D07 (formato conferido nos arquivos e em documentação pública, sem copiar código)
+**Responsável.** Alan. **Status.** Vigente. Limite do que foi conferido: o grid de duas faixas, as duas com um marcador só; faixa com BPM variável ainda sem exemplo.
+
+## D19 — 09/12/2026 · Pendrive lido por chave única de acesso a arquivos
+
+**Contexto.** No Android, cada app precisa de permissão própria para ler um pendrive. O que leu o pendrive em 07/12 foram o app Arquivos e o YouTube Music.
+**Alternativas.** (a) acesso a todos os arquivos (`MANAGE_EXTERNAL_STORAGE`), que o Alan liga uma vez nas configurações; (b) seletor de pasta do Android, a cada pendrive novo.
+**Decisão.** (a).
+**Racional.** Um toque na instalação e qualquer pendrive aparece sozinho, com caminho direto e leitura rápida. A restrição a essa permissão é da loja do Google, e o app é instalado por APK (D01).
+**Alternativas descartadas.** (b): é o caminho aceito pela loja. Como a fonte de biblioteca é plugável (D06), a troca mexeria num módulo só.
+**Relações.** detalha D06 · depende de D01
+**Responsável.** Alan. **Status.** Vigente. Falta o teste no tablet (T2).
+
+## D20 — 09/12/2026 · Tom em Camelot, como no Serato do Alan
+
+**Contexto.** O banco do Serato guarda o tom em notação musical (Fm, G#m, Ebm), com sustenido e bemol misturados. O Serato do Alan mostra em Camelot (1A, 4A), convertendo na hora de exibir.
+**Decisão.** O app converte ao mostrar e ordena a coluna Key na sequência Camelot, 1A, 1B, 2A até 12B.
+**Racional.** O Alan toca subindo o tom e lê Camelot. Ordem de texto poria o 10A antes do 2A.
+**Relações.** detalha D10 (LB-03 e LB-04)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D21 — 09/12/2026 · Decodificação pelo Android, faixa inteira na memória em 44.100 Hz
+
+**Contexto.** A biblioteca tem só mp3 e m4a. Das 199 faixas que trazem a taxa de amostragem, 76 estão em 48.000 Hz, e a placa da SB3 só aceita 44.100 Hz (D05). A maior faixa tem 11,9 minutos.
+**Alternativas.** (a) decodificador do próprio Android; (b) decodificador embarcado no app.
+**Decisão.** (a). A faixa é decodificada inteira ao carregar no deck e convertida para 44.100 Hz nessa hora, uma vez. O Android 17 do tablet traz decodificadores que rodam dentro do processo do app; são pedidos pelo nome, com queda para o padrão.
+**Racional.** Sem dependência e sem licença a carregar. Faixa na memória simplifica busca, loop e onda; no pior caso são perto de 250 MB para os dois decks.
+**Alternativas descartadas.** (b): reavaliar se o tempo de carga ou o alinhamento do grid reprovarem no teste.
+**Relações.** consequência de D05 (taxa única da placa) · detalha D10
+**Responsável.** Alan. **Status.** Vigente. Dois riscos com teste marcado: o tempo de carga, e o deslocamento entre o começo do áudio como o Serato decodifica e como o Android decodifica. Em mp3 o deslocamento conhecido é da ordem de 26 ms; em m4a, que é 64% da biblioteca, ninguém publicou medição.
+
+## D22 — 09/12/2026 · Key lock: Bungee e Signalsmith no teste
+
+**Contexto.** O key lock está no MVP (D10) e é o item mais caro em processamento. Não existe medição pública em ARM para nenhuma biblioteca, e os apps comerciais usam uma biblioteca paga, a élastique.
+**Alternativas.** Bungee (MPL 2.0); Signalsmith Stretch (MIT); SoundTouch (LGPL); Rubber Band (GPL ou licença paga).
+**Decisão.** Bungee e Signalsmith vão ao teste T5, lado a lado. SoundTouch fica de reserva. Rubber Band fica fora pela licença. Com o pitch em zero, o key lock sai do caminho e o áudio passa intacto.
+**Racional.** As duas primeiras têm licença que não amarra o app. A escolha entre elas é pelo ouvido do Alan e pelo uso do processador no tablet.
+**Alternativas descartadas.** Rubber Band: a GPL obrigaria o app inteiro a ser GPL se um dia for distribuído. Reavaliar, junto com a élastique, se as duas primeiras reprovarem: a documentação do SoundTouch fala em cerca de 100 ms de latência, o que enfraquece a reserva.
+**Relações.** detalha D10 (DK-05) · relacionada D08 (cautela com licença)
+**Responsável.** Alan. **Status.** Vigente. Bungee e Signalsmith não aparecem em nenhum app de DJ conhecido: são as menos provadas em palco.
+
+## D23 — 09/12/2026 · Teste de áudio primeiro e sozinho
+
+**Contexto.** O retorno do Perplexity sobre latência trouxe um relato no repositório do Oboe (issue 942), que eu conferi na fonte: com controladoras de DJ por USB, 2 canais davam cerca de 5 ms e 4 canais davam 150 a 200 ms num Pixel 3a e num Galaxy S10; 114 ms num Pixel 6; cerca de 80 ms num Galaxy S9 já em 2 canais. A explicação dos mantenedores é que muitos aparelhos só dão o caminho rápido a trilhas de até 2 canais. O app precisa de 4. O teste de 08/12 provou os canais separados e não mediu atraso. Para o Galaxy Tab com Android 17 não há medição publicada.
+**Alternativas.** (a) manter o T1 dentro do APK único, junto dos outros quatro; (b) fazer o T1 antes, sozinho.
+**Decisão.** (b). O T1 dispara som pelo botão CUE da SB3 em 2 e em 4 canais, pelo caminho padrão, em modo exclusivo e com atributos de mixer preferidos (recurso do Android 14 em diante, só para USB). Se a latência em 4 canais reprovar nos três, a D05 reabre com o driver USB próprio na mesa, antes de qualquer outra frente andar.
+**Racional.** Nas palavras do Alan, latência é das coisas mais frustrantes de quem mexe com áudio: resolve-se agora, sem deixar pendência. É o único resultado de teste que pode mudar a arquitetura, e o teste é pequeno.
+**Relações.** revisa D15 (item 4: os testes deixam de ir todos num APK só; o T1 vai antes) · depende de D05
+**Responsável.** Alan. **Status.** Vigente. Régua provisória, a confirmar na mão do Alan: até 20 ms é imediato, até 40 ms dá para tocar, acima de 60 ms atrapalha.
