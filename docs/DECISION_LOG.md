@@ -76,7 +76,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** O pendrive já sai do Serato com a pasta `_Serato_`, e ninguém precisa passar pendrive pelo Lexicon para tocar no tablet. O comentário, que é como o Alan organiza a biblioteca, mora num campo padrão do arquivo.
 **Alternativas descartadas.** (a) perde crates e obriga o app a analisar grid; (b) mantém o passo do Lexicon. OneLibrary existe desde 2025 (AlphaTheta, Algoriddim, Native Instruments); a participação do Serato e o formato por dentro ficaram sem verificação. Reavaliar como segundo módulo.
 **Relações.** detalha D01 (biblioteca só de leitura)
-**Responsável.** Alan. **Status.** Vigente. Riscos registrados: o formato do grid é documentado pela comunidade e o fabricante pode mudá-lo; a pasta `_Serato_` do pendrive ainda está sem inspeção, porque o canal de depuração do Android deixa o volume USB de fora. Substitui a resposta de 14/11, "só pastas e arquivos".
+**Responsável.** Alan. **Status.** Vigente. Pasta `_Serato_` inspecionada em 09/12 pelo computador: 35 crates, 587 faixas (373 m4a e 214 mp3) e as tags do Serato presentes nos dois formatos. Riscos que seguem: o formato do grid é documentado pela comunidade e o fabricante pode mudá-lo; no m4a as tags ficam guardadas de outro jeito que no mp3; a leitura do volume USB de dentro do app ainda está sem teste. Substitui a resposta de 14/11, "só pastas e arquivos".
 
 ## D07 — 08/12/2026 · Referência técnica só em fonte pública e open source
 
@@ -111,7 +111,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** A régua é o que o Alan usa num set: toca por tom, de ouvido, sem cue points. O filtro e a equalização bastam para mixar; os efeitos entram depois, com o app rodando.
 **Alternativas descartadas.** Loop manual com in e out: na SB3 exige o Shift, que o Alan não usa; o auto loop é conta simples sobre o BPM. Fica no roadmap.
 **Relações.** revisa D01 (efeitos e alcance dos controles) · detalha D01
-**Responsável.** Alan. **Status.** Vigente. O roadmap v0.1 foi deixado de lado sem entrar no repositório; o v0.2 sai depois do mock (D15).
+**Responsável.** Alan. **Status.** Vigente. O roadmap v0.1 foi deixado de lado sem entrar no repositório; o plano que vale é o `docs/PLANO.md` (D16).
 
 ## D11 — 08/12/2026 · Data fixa com corte de escopo, no ritmo do Alan
 
@@ -153,4 +153,21 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Decisão.** (1) **Escopo** documentado (`docs/ESCOPO.md`). (2) **Mock da tela** em HTML standalone, com memorial descritivo de cada função e do botão associado na controladora, em tooltip e em lista de consulta, para o Alan validar olhando. (3) **Pesquisa de insumos:** bibliotecas e documentação, só do que o MVP usa. (4) **Testes num APK só**, uma bancada com um botão por teste: os agentes escrevem os testes em paralelo, o Alan instala uma vez, testa tudo numa sessão com o monitor aberto e devolve um retorno só, falado. (5) **Contrato de dados** no repositório, fonte de consulta do Codinho e dos agentes. (6) **Desenvolvimento em paralelo.**
 **Racional.** O mock não depende de biblioteca nenhuma e deixa claro o que a pesquisa precisa buscar. A lista de consulta do mock vira o contrato.
 **Relações.** depende de D10 · herda D02 (teste antes de desenho que dependa dele)
-**Responsável.** Alan. **Status.** Vigente. Em aberto, para o Alan decidir: uma etapa curta entre o contrato e o paralelo, em que um agente só liga o caminho mais fino de ponta a ponta (escolher a faixa na lista, carregar no deck, apertar play na SB3, ouvir no master), para o contrato ser posto à prova antes de quatro agentes construírem em cima dele. O contrato tem duas metades: a lista de funções, que o mock fecha, e a interface técnica entre os módulos, que só fecha depois dos testes.
+**Responsável.** Alan. **Status.** Vigente. Confirmada pelo Alan em 09/12 a etapa curta entre o contrato e o paralelo: um agente só liga o caminho mais fino de ponta a ponta (escolher a faixa na lista, carregar no deck, apertar play na SB3, ouvir no master), para o contrato ser posto à prova antes de quatro agentes construírem em cima dele. Esse código fica. O contrato tem duas metades: a lista de funções, que o mock fechou, e a interface técnica entre os módulos, que só fecha depois dos testes. O passo a passo está no `docs/PLANO.md` (D16).
+
+## D16 — 09/12/2026 · Plano em checklist, um arquivo aberto durante o trabalho
+
+**Contexto.** Com o escopo e a sequência fechados, o Alan pediu o plano passo a passo, com caixas de marcar, antes do mock. Ele trabalha com o arquivo aberto ao lado e vai conferindo o que passa.
+**Decisão.** `docs/PLANO.md`, dez etapas (0 a 9), cada passo com quem faz (Alan, Claude ou Codinho) e cada etapa fechada por um portão: validação do Alan, papelada e commit dele. Sem datas e sem horas, só o alvo de 20/01/2027 (D11). O plano marca onde há trabalho em paralelo: pesquisa, escrita dos testes, as quatro trilhas de desenvolvimento e as correções da integração.
+**Racional.** O tablet é um só, então a validação é fila; o plano concentra o paralelo onde ele rende e deixa visível o que depende do Alan.
+**Relações.** detalha D15 · depende de D10
+**Responsável.** Alan. **Status.** Vigente, v1.0 aprovada em 09/12. Ocupa o lugar do roadmap v0.2, que não chegou a ser escrito.
+
+## D17 — 09/12/2026 · Mock aprovado: referência visual do Codinho
+
+**Contexto.** Etapa 1 do plano: um HTML standalone com a tela do tablet, o esquema da DDJ-SB3 desenhado por nós e a lista de consulta, tudo gerado de uma lista única de funções com os códigos do escopo. Passar o mouse mostra o memorial de cada função e acende o par dela na outra parte; play, cue, sync, key lock, auto loop, load, browse, seleção, ordenação e busca por toque respondem a clique.
+**Decisão.** Mock v0.1 aprovado pelo Alan sem ressalva. Ele guardou o arquivo em `docs/mobile_DJ_mock_v0.1.html`, e é ali que o Codinho consulta a tela: junto com o contrato de dados, o mock é a referência do que construir. Ficam valendo do jeito que estão no mock: a disposição da tela, o cabeçalho do deck, o relógio em anel, a posição dos botões de carga, o zoom da onda e o desenho da visão geral da faixa em uma cor.
+**Racional.** O escopo foi estressado antes, então o mock saiu sem surpresa. Validar olhando custa minutos; descobrir a mesma coisa no tablet custaria uma rodada de código.
+**Alternativas descartadas.** Usar na visão geral o desenho que o Serato grava no arquivo: fica como opção se a pesquisa mostrar que é simples de ler; o desenho do mock já serve.
+**Relações.** detalha D12 · depende de D10 · consequência de D15
+**Responsável.** Alan. **Status.** Vigente. A onda detalhada do mock é sintética: serve de referência para zoom, cores e marcas de compasso, e o desenho real vem do áudio.

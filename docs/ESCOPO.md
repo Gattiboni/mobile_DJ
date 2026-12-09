@@ -1,8 +1,10 @@
 # Escopo do MVP · mobile_DJ
 
-Versão 1.1, fechada com o Alan em 08/12/2026 (D10 a D12). A 1.1 detalha o cue (DK-02). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
+Versão 1.2, de 09/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02) e a 1.2 fecha o cue depois do loop e aponta o mock aprovado (D17). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
 
 Este documento é a lista de consulta do que o app faz. Dele sai o mock da tela com o memorial descritivo, e do mock sai o contrato de dados que o Codinho e os agentes vão seguir (D15). Cada função tem um código; o mock, o contrato e as instruções citam a função pelo código.
+
+O mock aprovado está em [`mobile_DJ_mock_v0.1.html`](mobile_DJ_mock_v0.1.html): a tela, o esquema da controladora e esta mesma lista, com o memorial de cada função ao passar o mouse.
 
 ## 1. Régua
 
@@ -34,9 +36,9 @@ Colunas: o controle na DDJ-SB3, o que aparece na tela do tablet, e o comportamen
 | Faixa pausada no ponto de cue | Toca enquanto o botão estiver seguro; ao soltar, volta ao ponto de cue e pausa. Serve para dar batidinhas e acertar a entrada de mão |
 | CUE seguro e PLAY apertado | A faixa segue tocando depois que os dois são soltos |
 | Faixa pausada fora do ponto de cue | O ponto de cue passa a ser a posição atual |
-| Auto loop ligado | O ponto de cue passa a ser o começo do loop |
+| Auto loop ligado | O ponto de cue passa a ser o começo do loop. Desligado o loop, volta a valer o ponto anterior |
 
-As quatro primeiras linhas estão no manual do Serato (Temporary Cue). A última é o comportamento que o Alan descreve da SB3 e das CDJs; a documentação do Serato não fala de loop, então fica a conferir no Serato com a SB3: se o ponto de cue continua no começo do loop depois que o loop é desligado.
+As quatro primeiras linhas estão no manual do Serato (Temporary Cue). A última é o comportamento do Serato com a SB3, descrito e confirmado pelo Alan em 09/12: com o loop desligado, apertar CUE volta ao começo da faixa, que era o ponto anterior. A documentação do Serato não fala de loop.
 
 ### Jog
 
@@ -81,9 +83,9 @@ O app não analisa faixa. BPM, tom e grid vêm prontos do pendrive.
 |---|---|---|
 | TL-01 | Tela única | Deck 1 em cima, deck 2 embaixo, como a vista Extended do Serato. Escura. Sem tela de configurações, sem perfil, sem outras vistas |
 | TL-02 | Onda detalhada, uma por deck | Horizontal, em três bandas de cor (grave, médio, agudo), com marca de batida e número de compasso. Zoom fixo: dois compassos à frente da agulha. Desenho próprio, com a mesma informação do Serato |
-| TL-03 | Visão geral da faixa, uma por deck | A faixa inteira numa tira. Tocar nela leva a agulha para o ponto tocado, com o deck parado ou tocando |
+| TL-03 | Visão geral da faixa, uma por deck | A faixa inteira numa tira, desenhada como no mock: uma cor, com a parte já tocada apagada. Tocar nela leva a agulha para o ponto tocado, com o deck parado ou tocando |
 | TL-04 | Dados da faixa carregada | Nome, artista, tom, BPM original e duração, como no cabeçalho do deck do Serato |
-| TL-05 | Relógio do deck | BPM atual, percentual do pitch, faixa de ±8%, tempo decorrido e tempo restante |
+| TL-05 | Relógio do deck | BPM atual, percentual do pitch, faixa de ±8%, tempo decorrido e tempo restante. O anel mostra o avanço da faixa |
 | TL-06 | Visor do loop | Número de batidas do auto loop |
 | TL-07 | Faixa de estado | SB3 conectada, pendrive lido, contador de falhas de áudio. Discreta |
 

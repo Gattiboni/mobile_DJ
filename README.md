@@ -4,14 +4,15 @@ App Android de uso pessoal para tocar com a Pioneer DDJ-SB3 ligada ao Galaxy Tab
 
 Repositório privado: o projeto lê formatos e conversa com equipamento de terceiros (Serato, Pioneer DJ), e a situação de marca e de direito autoral ainda não foi examinada.
 
-## Estado em 08/12/2026
+## Estado em 09/12/2026
 
 | Frente | Situação |
 |---|---|
 | Fase de testes | Fechada em 08/12, sem trava. Hardware, energia, MIDI, pendrive e os 4 canais de áudio provados no equipamento real (tabela abaixo) |
 | Escopo do MVP | Fechado em 08/12: [`docs/ESCOPO.md`](docs/ESCOPO.md), 32 funções com código, roadmap em ordem e o que fica fora (D10) |
 | Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, em `spikes/sb3-4ch` |
-| Próxima etapa | Mock da tela em HTML, com memorial descritivo. Depois: pesquisa de insumos, APKs de teste, contrato de dados e desenvolvimento em paralelo (D15) |
+| Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0 e 1 fechadas; a etapa 2, pesquisa de insumos, é a que corre agora |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
 | Prazo | Primeiro uso previsto para perto de 20/01/2027 |
 
@@ -72,6 +73,8 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/CHANGELOG.md` | O que aconteceu em cada rodada, mais novo em cima |
 | `docs/DECISION_LOG.md` | Decisões numeradas, com contexto, alternativas, racional e relações |
 | `docs/ESCOPO.md` | Escopo do MVP: lista de funções com código, roadmap e o que fica fora. Lista de consulta do mock e do contrato de dados |
+| `docs/PLANO.md` | Sequência de trabalho em checklist, etapa por etapa, com quem faz cada passo |
+| `docs/mobile_DJ_mock_v0.1.html` | Mock aprovado da tela, standalone. Referência visual do Codinho, junto com o contrato de dados |
 | `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12 |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
@@ -88,14 +91,13 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 
 ## Pendências
 
-- Mock da tela em HTML com memorial descritivo: próxima etapa (D15). Depois dele, o roadmap v0.2.
-- Conferir no Serato, com a SB3, se o ponto de cue continua no começo do loop depois que o loop é desligado (DK-02).
+- Pesquisa de insumos, etapa 2 do plano: bibliotecas e documentação do que o MVP usa, em mp3 e em m4a.
 - Confirmar no teste de MIDI se MASTER LEVEL e HEADPHONES LEVEL mandam mensagem ou só atuam na placa.
 - Orca: decidir antes da fase paralela (D13).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
 - Conversão de taxa de amostragem para faixas em 48 kHz, já que a placa só aceita 44.100 Hz.
 - O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. O APK de teste pediu que ele ficasse fora e os canais saíram separados; falta confirmar que foi o pedido que resolveu.
-- Leitura do pendrive pelo app: o canal de depuração não enxerga o volume USB (permissão do Android), então a pasta `_Serato_` do pendrive ainda não foi inspecionada e o app vai precisar de permissão própria de acesso.
+- Leitura do pendrive pelo app: a pasta `_Serato_` foi inspecionada pelo computador em 09/12 (35 crates, 373 m4a e 214 mp3), mas o canal de depuração não enxerga o volume USB no tablet, e o app vai precisar de permissão própria de acesso.
 - Formato do grid do Serato não é publicado pelo fabricante: a leitura se apoia em documentação da comunidade (D06).
 - Pareamento sem fio definitivo; suspeita de bloqueio pelo antivírus, não confirmada.
 - Grafo do código (graphify): entra com o primeiro código do app.
