@@ -29,7 +29,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Alternativas.** (a) app de loja, genérico; (b) app próprio só com o que ele usa, instalado direto no tablet.
 **Decisão.** (b). Dois decks com as ondas horizontais no topo; tudo que a DDJ-SB3 comanda responde no app; eco e reverb como únicos efeitos, na tela e na controladora; biblioteca só de leitura a partir do pendrive conectado; visual escuro padrão de mercado. Fora: loja, conta, rede, streaming, mais de dois decks, gerenciamento de biblioteca.
 **Racional.** É para uso dele. A régua é sentir que nada falta, sem nada sobrando.
-**Responsável.** Alan. **Status.** Vigente. A lista controle a controle sai do levantamento de requisitos.
+**Responsável.** Alan. **Status.** Revisada pela D10 (08/12) em dois pontos: eco e reverb saem do MVP, e "tudo que a DDJ-SB3 comanda" passa a ser a lista de funções do `docs/ESCOPO.md`. O resto segue vigente.
 
 ## D02 — 14/11/2026 · Hardware testado antes de qualquer código
 
@@ -93,7 +93,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Alternativas.** (a) documentação no Desktop e código em outra pasta; (b) tudo num repositório só, fora da pasta de usuário.
 **Decisão.** (b). SDK em `C:\Android\Sdk`, repositório em `C:\mobile_DJ`, código e documentação juntos. Repositório privado em `github.com/Gattiboni/mobile_DJ`. Trabalho direto na `main`.
 **Racional.** Dois lugares para o mesmo projeto é convite a divergência. Privado porque marca e direito autoral de terceiros ainda estão sem exame.
-**Responsável.** Alan. **Status.** Vigente. O APK de teste está em `C:\dev\sb3-spike`, fora do repositório, à espera de destino.
+**Responsável.** Alan. **Status.** Vigente. O APK de teste de 08/12 entrou no repositório em `spikes/sb3-4ch` (D14).
 
 ## D09 — 08/12/2026 · Documentação no padrão do Career OS
 
@@ -102,3 +102,55 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** O formato independe de plataforma. O que muda para Android é conteúdo: o README ganha a tabela de hardware validado, porque o projeto depende de equipamento físico, e a versão do APK passa a aparecer no changelog quando houver APK do app.
 **Relações.** herda D02 (o que está no README como validado foi testado no equipamento)
 **Responsável.** Alan. **Status.** Vigente. Grafo do código e `.gitignore` entram com o primeiro código.
+
+## D10 — 08/12/2026 · Escopo do MVP pelo mapa de função
+
+**Contexto.** O roadmap v0.1, que eu escrevi em 08/12, saiu sem mapa de função: pedia horas e apertava prazo em cima de um escopo que ninguém tinha olhado controle por controle. O Alan parou e propôs olhar a tela do Serato e a controladora juntos, marcando o que ele usa.
+**Alternativas.** (a) seguir com o roadmap v0.1 e fechar o escopo numa sessão de requisitos depois; (b) fechar o escopo primeiro, em cima dos prints marcados.
+**Decisão.** (b). O escopo do MVP é a lista de funções do `docs/ESCOPO.md`. Entram: dois decks com play, cue, sync, pitch em ±8%, **key lock** e **auto loop**; jog para ajuste fino e busca; mixer inteiro com filtro passa-baixa e passa-alta; biblioteca só com os crates do pendrive e sete colunas ordenáveis; Load e Browse da controladora. Saem do MVP os efeitos: Channel FX primeiro e FX1 e FX2 depois, no roadmap. Ficam fora os pads, o Shift, o scratch e os decks 3 e 4.
+**Racional.** A régua é o que o Alan usa num set: toca por tom, de ouvido, sem cue points. O filtro e a equalização bastam para mixar; os efeitos entram depois, com o app rodando.
+**Alternativas descartadas.** Loop manual com in e out: na SB3 exige o Shift, que o Alan não usa; o auto loop é conta simples sobre o BPM. Fica no roadmap.
+**Relações.** revisa D01 (efeitos e alcance dos controles) · detalha D01
+**Responsável.** Alan. **Status.** Vigente. O roadmap v0.1 foi deixado de lado sem entrar no repositório; o v0.2 sai depois do mock (D15).
+
+## D11 — 08/12/2026 · Data fixa com corte de escopo, no ritmo do Alan
+
+**Contexto.** O primeiro uso está previsto para perto de 20/01/2027. O roadmap v0.1 pedia um orçamento de horas por semana.
+**Alternativas.** (a) data fixa e escopo com linha de corte; (b) escopo fixo e data solta.
+**Decisão.** (a). Sem orçamento de horas: o Alan toca o projeto no ritmo dele e avalia o calendário quando tiver o plano na mão.
+**Racional.** O que protege a data é o corte de escopo, já feito na D10.
+**Relações.** depende de D10
+**Responsável.** Alan. **Status.** Vigente.
+
+## D12 — 08/12/2026 · Tela: configuração zero e regras de interação
+
+**Contexto.** A tela do Serato tem dezenas de opções que o Alan não usa, e o tablet tem toque, que o notebook não tem.
+**Decisão.** (1) **Sem tela de configurações:** valores fixos no código, ajustados para o Alan; tela única, escura, na vista Extended. (2) **Onda em três bandas de cor**, com marca de batida e número de compasso, zoom fixo de dois compassos à frente da agulha, em desenho próprio. (3) **Carga por seleção:** tocar na linha seleciona, e os botões "Carregar A" e "Carregar B" carregam; os botões LOAD e o BROWSE da controladora fazem o mesmo. Faixa carregada nunca toca sozinha, e deck tocando recusa carga. (4) **Tocar na visão geral da faixa leva a agulha ao ponto tocado, com o deck parado ou tocando.** (5) **Ordenar pelo cabeçalho da coluna;** ordem das colunas fixa. (6) **Faixa de estado discreta** com SB3, pendrive e contador de falhas de áudio.
+**Racional.** O app é ajustado para uma pessoa e para um jeito de tocar. O Load e o Browse da controladora custam quase nada depois que a seleção existe na tela, e tocar com eles é mais gostoso.
+**Alternativas descartadas.** Arrastar a faixa para o deck: numa lista que rola, dá carga acidental. Busca por toque só com o deck parado, proposta minha: o Alan cortou. Sem Shift e sem os botões de busca, chegar ao drop de uma faixa pelo jog levaria dezenas de voltas, e ninguém encosta na tela de quem está tocando; quem cuida disso é o DJ, com o volume e o fader. Onda de uma cor só, estilo CDJ antiga: mais barata por pouco, e perde a distinção entre bumbo e chimbal; eu tinha chamado a colorida de cara e errei, o custo está em rolar a onda sem engasgo, que toda opção paga.
+**Relações.** detalha D10 · herda D07 (desenho próprio, sem copiar o visual do Serato)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D13 — 08/12/2026 · Ambiente: VS Code com o Codinho, Android Studio como bancada
+
+**Contexto.** O Alan nunca desenvolveu para Android e estava a ponto de adotar o Orca como ambiente de agentes neste projeto.
+**Alternativas.** (a) VS Code com o Codinho, que é o fluxo de sempre, e Android Studio para rodar, ler log e depurar; (b) Orca desde já.
+**Decisão.** (a). O Orca é decidido depois, antes da fase paralela, com o projeto já compilando.
+**Racional.** O Android Studio é necessário de qualquer jeito e já está instalado. O projeto compila por linha de comando, então o Codinho compila e testa sozinho. O Orca só ajudaria na fase paralela, e a documentação dele ficou sem leitura: a busca devolveu só os repositórios.
+**Responsável.** Alan. **Status.** Vigente.
+
+## D14 — 08/12/2026 · APKs de teste moram no repositório, em `spikes/`
+
+**Contexto.** O APK de teste dos 4 canais estava em `C:\dev\sb3-spike`, fora do repositório, e vêm outros testes pela frente.
+**Decisão.** Todo APK de teste entra em `spikes/`, uma pasta por teste. O de 08/12 foi movido para `spikes/sb3-4ch`. O `.gitignore` deixa de fora a saída de build, os APKs gerados e as chaves de assinatura; entra só o código.
+**Racional.** Um lugar só para o projeto (D08), e o teste é o registro do que foi provado.
+**Relações.** detalha D08 · herda D02
+**Responsável.** Alan. **Status.** Vigente.
+
+## D15 — 08/12/2026 · Sequência de trabalho: escopo, mock, pesquisa, testes, contrato, paralelo
+
+**Contexto.** Com o escopo fechado, faltava a ordem das etapas até o código. O Alan propôs a sequência, e eu acrescentei dois ajustes.
+**Decisão.** (1) **Escopo** documentado (`docs/ESCOPO.md`). (2) **Mock da tela** em HTML standalone, com memorial descritivo de cada função e do botão associado na controladora, em tooltip e em lista de consulta, para o Alan validar olhando. (3) **Pesquisa de insumos:** bibliotecas e documentação, só do que o MVP usa. (4) **Testes num APK só**, uma bancada com um botão por teste: os agentes escrevem os testes em paralelo, o Alan instala uma vez, testa tudo numa sessão com o monitor aberto e devolve um retorno só, falado. (5) **Contrato de dados** no repositório, fonte de consulta do Codinho e dos agentes. (6) **Desenvolvimento em paralelo.**
+**Racional.** O mock não depende de biblioteca nenhuma e deixa claro o que a pesquisa precisa buscar. A lista de consulta do mock vira o contrato.
+**Relações.** depende de D10 · herda D02 (teste antes de desenho que dependa dele)
+**Responsável.** Alan. **Status.** Vigente. Em aberto, para o Alan decidir: uma etapa curta entre o contrato e o paralelo, em que um agente só liga o caminho mais fino de ponta a ponta (escolher a faixa na lista, carregar no deck, apertar play na SB3, ouvir no master), para o contrato ser posto à prova antes de quatro agentes construírem em cima dele. O contrato tem duas metades: a lista de funções, que o mock fecha, e a interface técnica entre os módulos, que só fecha depois dos testes.

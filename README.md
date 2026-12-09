@@ -9,8 +9,9 @@ Repositório privado: o projeto lê formatos e conversa com equipamento de terce
 | Frente | Situação |
 |---|---|
 | Fase de testes | Fechada em 08/12, sem trava. Hardware, energia, MIDI, pendrive e os 4 canais de áudio provados no equipamento real (tabela abaixo) |
-| Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, fora deste repositório |
-| Requisitos, plano e arquitetura | Próxima rodada |
+| Escopo do MVP | Fechado em 08/12: [`docs/ESCOPO.md`](docs/ESCOPO.md), 32 funções com código, roadmap em ordem e o que fica fora (D10) |
+| Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, em `spikes/sb3-4ch` |
+| Próxima etapa | Mock da tela em HTML, com memorial descritivo. Depois: pesquisa de insumos, APKs de teste, contrato de dados e desenvolvimento em paralelo (D15) |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
 | Prazo | Primeiro uso previsto para perto de 20/01/2027 |
 
@@ -18,17 +19,17 @@ O porquê de cada escolha está em [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md
 
 ## O que o app faz
 
-Escopo fechado pelo Alan em 14/11 (D01):
+A lista completa, função por função, com o controle da SB3 e o elemento de tela de cada uma, está em [`docs/ESCOPO.md`](docs/ESCOPO.md). Em resumo (D01, revisada pela D10):
 
-- Duas faixas de onda horizontais no topo, deck A e deck B. Só dois canais.
-- Tudo que a DDJ-SB3 comanda responde no app: ajuste de BPM, sync e o resto do painel. A lista controle a controle sai do levantamento de requisitos.
-- Dois efeitos, eco e reverb, na tela e na controladora.
-- Biblioteca só de leitura: as playlists (crates) e as faixas do pendrive que estiver conectado, com comentário, tom e BPM de cada faixa.
-- Visual escuro, padrão de mercado.
+- Dois decks, deck 1 em cima e deck 2 embaixo, cada um com a sua onda horizontal em três bandas de cor.
+- Por deck: play, cue, sync, pitch em ±8%, key lock e auto loop. Jog para ajuste fino e para busca.
+- Mixer inteiro: trim, equalização de três bandas, filtro, faders, crossfader, pré-escuta no fone.
+- Biblioteca só de leitura: os crates do pendrive do Serato, com Song, Key, BPM, Artist, Length, Comment e Album, ordenáveis pelo cabeçalho.
+- Tela única, escura, sem configurações.
 
-Fora do escopo: loja, conta, rede, streaming, mais de dois decks, edição ou gerenciamento de biblioteca.
+No roadmap, nesta ordem: Channel FX, unidades FX1 e FX2, loop manual, busca por texto. Fora: pads, Shift, scratch, decks 3 e 4, loja, conta, rede, streaming, gerenciamento de biblioteca.
 
-O Alan toca por tom, sem cue points, e usa o comentário da faixa como etiqueta. O que aparece na tela de seleção de faixa será definido por ele na rodada de interface.
+O Alan toca por tom, de ouvido, sem cue points, com key lock ligado, e usa o comentário da faixa como etiqueta.
 
 ## Hardware validado
 
@@ -70,6 +71,9 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `README.md` | Este arquivo: estado, escopo, hardware validado, ambiente e regras |
 | `docs/CHANGELOG.md` | O que aconteceu em cada rodada, mais novo em cima |
 | `docs/DECISION_LOG.md` | Decisões numeradas, com contexto, alternativas, racional e relações |
+| `docs/ESCOPO.md` | Escopo do MVP: lista de funções com código, roadmap e o que fica fora. Lista de consulta do mock e do contrato de dados |
+| `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12 |
+| `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
 A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 
@@ -80,22 +84,25 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 - Referência técnica só em fonte pública ou open source; nenhum app comercial é descompilado (D07).
 - Documentação (decision log, changelog, este README) no fim da rodada, quando o Alan chamar. Commit depois da documentação, feito pelo Alan. Agente de código nunca faz commit.
 - Trabalho direto na `main`.
+- Ambiente: VS Code com o Codinho para escrever, Android Studio para rodar, ler log e depurar (D13).
 
 ## Pendências
 
-- Levantamento de requisitos, plano e arquitetura: próxima rodada.
-- Escolha do editor ou IDE em que o Alan vai acompanhar o código.
+- Mock da tela em HTML com memorial descritivo: próxima etapa (D15). Depois dele, o roadmap v0.2.
+- Conferir no Serato, com a SB3, se o ponto de cue continua no começo do loop depois que o loop é desligado (DK-02).
+- Confirmar no teste de MIDI se MASTER LEVEL e HEADPHONES LEVEL mandam mensagem ou só atuam na placa.
+- Orca: decidir antes da fase paralela (D13).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
 - Conversão de taxa de amostragem para faixas em 48 kHz, já que a placa só aceita 44.100 Hz.
 - O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. O APK de teste pediu que ele ficasse fora e os canais saíram separados; falta confirmar que foi o pedido que resolveu.
 - Leitura do pendrive pelo app: o canal de depuração não enxerga o volume USB (permissão do Android), então a pasta `_Serato_` do pendrive ainda não foi inspecionada e o app vai precisar de permissão própria de acesso.
 - Formato do grid do Serato não é publicado pelo fabricante: a leitura se apoia em documentação da comunidade (D06).
 - Pareamento sem fio definitivo; suspeita de bloqueio pelo antivírus, não confirmada.
-- O APK de teste mora em `C:\dev\sb3-spike`, fora do repositório: decidir se entra aqui como registro ou se é apagado.
-- Grafo do código (graphify) e `.gitignore`: entram com o primeiro código.
+- Grafo do código (graphify): entra com o primeiro código do app.
 
 ## Fontes
 
+- [Serato: Temporary Cue](https://support.serato.com/hc/en-us/articles/233435527-Temporary-Cue)
 - [djay para Android: controladoras suportadas](https://help.algoriddim.com/user-manual/djay-android/hardware/connecting)
 - [Fórum da Algoriddim: pré-escuta no fone em aparelhos Android](https://community.algoriddim.com/t/pre-cue-headphones-doesn-t-work-on-android-10-usb-c-with-djay-3-0-4-and-reloop-mixtour/13260?page=4)
 - [Mixxx, código aberto](https://github.com/mixxxdj/mixxx)
