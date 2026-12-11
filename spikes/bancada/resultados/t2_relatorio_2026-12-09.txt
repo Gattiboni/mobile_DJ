@@ -1,0 +1,112 @@
+T2 relatorio iniciado em 2026-12-09T22:22:43.026028
+T2 
+T2 == 1 · Ler a biblioteca ==
+T2 volumes removiveis montados: 1
+T2 volume: 'GATTIBONI' (/mnt/media_rw/15F1-384A)
+T2 faixas (duplicados juntados): 587
+T2   registros otrk no banco: 1174, descartados ao juntar: 587, sem caminho: 0
+T2   por formato: m4a=373, mp3=214
+T2 crates: 35
+T2 tempo de leitura (banco + crates): 148 ms
+T2 tons fora da tabela: 0
+T2 faixas sem tom: 0
+T2 blocos truncados: banco 0, crates 0
+T2 campos ignorados no banco: 25 tipos (bbgl bcrt bhrt biro bitu bkrk blop bmis bovc bply bstm buns bwlb bwll sbav tadd tbit tsiz ttyr uadd udsc ulbl utkn utme utpc)
+T2 caminhos de crate fora do banco: 0
+T2 
+T2 crate '20200905': 18 faixas; as 18 primeiras:
+T2   #  Cam  Tom      BPM  Artista - Titulo
+T2   1  1A   G#m   124.00  Julian Jeweil - Babou
+T2   2  2A   Ebm   125.00  Rex The Dog - Teufelsberg
+T2   3  2A   Ebm   122.01  Samaran - Paris Madness
+T2   4  4A   Fm    124.88  Avalon Emerson - One More Fluorescent Rush
+T2   5  4A   Fm    126.00  Joris Voorn - Genova
+T2   6  4A   Fm    123.00  Renato Cohen - Suddenly Funk - Original Mix
+T2   7  4A   Fm    124.00  Tom Demac - Bark & Bite
+T2   8  5A   Cm    126.00  Peggy Gou - Six O Six - Original Mix
+T2   9  6A   Gm    122.99  DJ Koze - Burn with Me - Victoria Edit
+T2  10  6A   Gm    122.00  Doctor Dru - Kloeppel
+T2  11  7A   Dm    122.00  Luis Junior - Energy Success
+T2  12  7B   F     122.00  Matador - Ramaha
+T2  13  8A   Am    120.00  Boot & Tax - Niente per niente
+T2  14  8A   Am    123.00  Denis Horvat - The Bender
+T2  15  8A   Am    124.00  Jimi Jules - Abandoned Soul
+T2  16  8A   Am    114.98  Phillipi & Rodrigo - Barbarella
+T2  17  8A   Am    121.00  Tiga, Clarian - You're So Special
+T2  18  10A  Bm    125.00  Rampa, &ME, Adam Port, Nomi Ruiz, No Work All Play - Bumper - No Work All Play Remix
+T2 
+T2 == 2 · Ler o grid de todas as faixas ('GATTIBONI') ==
+T2 [m4a] faixas: 373, com grid: 372, sem grid: 1, com erro: 0, mais de um marcador: 0, tempo: 3638 ms
+T2   sem grid: Electros/03 Bumper - No Work All Play Remix.m4a: grid sem marcadores
+T2 [mp3] faixas: 214, com grid: 214, sem grid: 0, com erro: 0, mais de um marcador: 0, tempo: 935 ms
+T2 tempo total: 4588 ms; erros no total: 0 (lista vazia)
+T2 
+T2 == 3 · Medir o alinhamento grid x bumbo ('GATTIBONI') ==
+T2 metodo: grave < 150 Hz, janela +-60 ms, batidas nos primeiros 120 s, mediana por faixa
+T2 diferenca = ataque no audio - batida do grid (positivo: audio depois do grid)
+T2 
+T2 [mp3] lote: 10 faixas (de 214)
+T2 1. ACID HOUSE/303 AM.mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 1565 ms, duracao 242.6 s
+T2    marcadores 1, batidas 180/180, diferenca -26.4 ms, IQR 34.2 ms, na borda 18, so bumbo forte -29.2 ms (85 batidas)
+T2 2. ACID HOUSE/Hardfloor - ＂Let´s Continue The Saga＂.mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 11148 ms, duracao 404.1 s
+T2    marcadores 1, batidas 249/249, diferenca 0.2 ms, IQR 9.2 ms, na borda 0, so bumbo forte 0.3 ms (182 batidas)
+T2 3. ACID TECHNO/Joyhauser - Hardcore Rabbit.mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 11644 ms, duracao 412.2 s
+T2    marcadores 1, batidas 140/140, diferenca 31.9 ms, IQR 67.1 ms, na borda 5, so bumbo forte 32.1 ms (91 batidas)
+T2 4. Electros/First Landing - Rex The Dog Remix - Edit.mp3
+T2    formato mp3, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (13.1 ms), decodificacao 9737 ms, duracao 393.9 s
+T2    marcadores 1, batidas 248/248, diferenca -30.3 ms, IQR 1.4 ms, na borda 1, so bumbo forte -30.3 ms (239 batidas)
+T2 5. Electros/Leather Forever.mp3
+T2    formato mp3, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (13.1 ms), decodificacao 8037 ms, duracao 325.4 s
+T2    marcadores 1, batidas 253/253, diferenca -30.5 ms, IQR 9.9 ms, na borda 0, so bumbo forte -30.5 ms (251 batidas)
+T2 6. HH 202506/Chitown (Original Mix).mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 10077 ms, duracao 371.0 s
+T2    marcadores 1, batidas 249/249, diferenca -23.7 ms, IQR 7.2 ms, na borda 0, so bumbo forte -22.2 ms (119 batidas)
+T2 7. HH 202506/Electric Soul (Edit).mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 6396 ms, duracao 244.0 s
+T2    marcadores 1, batidas 251/252, diferenca 12.7 ms, IQR 46.0 ms, na borda 7, so bumbo forte 23.1 ms (159 batidas)
+T2 8. HH 202506/Jamie Jones & Darius Syrossian - Rushing (Extended Mix).mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 9052 ms, duracao 345.0 s
+T2    marcadores 1, batidas 256/256, diferenca -3.9 ms, IQR 15.0 ms, na borda 0, so bumbo forte -3.2 ms (152 batidas)
+T2 9. HH 202506/Mr G - Transient.mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 12697 ms, duracao 547.3 s
+T2    marcadores 1, batidas 251/251, diferenca -21.5 ms, IQR 14.5 ms, na borda 0, so bumbo forte -18.2 ms (173 batidas)
+T2 10. HH 202506/Rich NxT - Serious.mp3
+T2    formato mp3, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.mp3.decoder (dentro do processo), atraso do codificador 576 quadros (12.0 ms), decodificacao 2830 ms, duracao 381.3 s
+T2    marcadores 1, batidas 250/250, diferenca -8.6 ms, IQR 45.4 ms, na borda 2, so bumbo forte -27.3 ms (117 batidas)
+T2 [mp3] RESUMO: faixas medidas 10, mediana -15.1 ms, desvio padrao 20.6 ms, min -30.5 ms, max 31.9 ms, IQR 24.9 ms
+T2 
+T2 [m4a] lote: 10 faixas (de 373)
+T2 1. Disco & Nu Disco/01 Can't Fake the Feeling.m4a
+T2    formato m4a, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (42.7 ms), decodificacao 8514 ms, duracao 317.0 s
+T2    marcadores 1, batidas 234/234, diferenca -17.4 ms, IQR 53.8 ms, na borda 11, so bumbo forte -15.6 ms (39 batidas)
+T2 2. Disco House/01 Dancer.m4a
+T2    formato m4a, taxa 48000 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (42.7 ms), decodificacao 12298 ms, duracao 508.1 s
+T2    marcadores 1, batidas 244/244, diferenca -16.8 ms, IQR 20.9 ms, na borda 2, so bumbo forte -18.9 ms (208 batidas)
+T2 3. Electros/02 September Blues - Dan Shake Remix.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 9505 ms, duracao 384.5 s
+T2    marcadores 1, batidas 242/242, diferenca -26.5 ms, IQR 34.7 ms, na borda 0, so bumbo forte -29.5 ms (160 batidas)
+T2 4. Electros/Six O Six - Original Mix.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 1024 quadros (23.2 ms), decodificacao 8707 ms, duracao 366.5 s
+T2    marcadores 1, batidas 252/252, diferenca 20.7 ms, IQR 4.8 ms, na borda 0, so bumbo forte 20.7 ms (252 batidas)
+T2 5. Electros/02 Psika.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 18577 ms, duracao 816.8 s
+T2    marcadores 1, batidas 246/246, diferenca -16.8 ms, IQR 61.9 ms, na borda 10, so bumbo forte -22.4 ms (118 batidas)
+T2 6. HH 202203/01 Nodding Dog - Original Mix.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 9125 ms, duracao 371.7 s
+T2    marcadores 1, batidas 248/248, diferenca -16.4 ms, IQR 1.2 ms, na borda 2, so bumbo forte -16.5 ms (220 batidas)
+T2 7. HH 202203/03 Kouka - Extended Mix.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 9474 ms, duracao 390.2 s
+T2    marcadores 1, batidas 248/248, diferenca -7.3 ms, IQR 2.8 ms, na borda 0, so bumbo forte -7.3 ms (161 batidas)
+T2 8. Heavy House/02 Issues.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 9278 ms, duracao 375.3 s
+T2    marcadores 1, batidas 247/248, diferenca -28.5 ms, IQR 23.7 ms, na borda 0, so bumbo forte -5.7 ms (120 batidas)
+T2 9. Heavy House/01 Not Also You.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 10072 ms, duracao 413.7 s
+T2    marcadores 1, batidas 245/246, diferenca -23.4 ms, IQR 3.4 ms, na borda 0, so bumbo forte -23.4 ms (242 batidas)
+T2 10. Heavy House/03 Be Sharp Say Nowt.m4a
+T2    formato m4a, taxa 44100 Hz, canais 2, decodificador c2.android.inproc.aac.decoder (dentro do processo), atraso do codificador 2048 quadros (46.4 ms), decodificacao 5935 ms, duracao 228.6 s
+T2    marcadores 1, batidas 251/252, diferenca 24.5 ms, IQR 32.7 ms, na borda 0, so bumbo forte 24.7 ms (181 batidas)
+T2 [m4a] RESUMO: faixas medidas 10, mediana -16.8 ms, desvio padrao 18.6 ms, min -28.5 ms, max 24.5 ms, IQR 12.4 ms

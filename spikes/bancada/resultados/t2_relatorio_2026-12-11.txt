@@ -1,0 +1,36 @@
+T2 ===== sessao 2026-12-11 13:49:28 =====
+T2 
+T2 == 1 · Ler a biblioteca ==
+T2 volumes removiveis montados: 1
+T2 volume: 'GATTIBONI' (/mnt/media_rw/15F1-384A)
+T2 faixas (duplicados juntados): 587
+T2   registros otrk no banco: 1174, descartados ao juntar: 587, sem caminho: 0
+T2   por formato: m4a=373, mp3=214
+T2 crates: 35
+T2 tempo de leitura (banco + crates): 151 ms
+T2 tons fora da tabela: 0
+T2 faixas sem tom: 0
+T2 blocos truncados: banco 0, crates 0
+T2 campos ignorados no banco: 25 tipos (bbgl bcrt bhrt biro bitu bkrk blop bmis bovc bply bstm buns bwlb bwll sbav tadd tbit tsiz ttyr uadd udsc ulbl utkn utme utpc)
+T2 caminhos de crate fora do banco: 0
+T2 
+T2 crate '20200905': 18 faixas; as 18 primeiras:
+T2   #  Cam  Tom      BPM  Artista - Titulo
+T2   1  1A   G#m   124.00  Julian Jeweil - Babou
+T2   2  2A   Ebm   125.00  Rex The Dog - Teufelsberg
+T2   3  2A   Ebm   122.01  Samaran - Paris Madness
+T2   4  4A   Fm    124.88  Avalon Emerson - One More Fluorescent Rush
+T2   5  4A   Fm    126.00  Joris Voorn - Genova
+T2   6  4A   Fm    123.00  Renato Cohen - Suddenly Funk - Original Mix
+T2   7  4A   Fm    124.00  Tom Demac - Bark & Bite
+T2   8  5A   Cm    126.00  Peggy Gou - Six O Six - Original Mix
+T2   9  6A   Gm    122.99  DJ Koze - Burn with Me - Victoria Edit
+T2  10  6A   Gm    122.00  Doctor Dru - Kloeppel
+T2  11  7A   Dm    122.00  Luis Junior - Energy Success
+T2  12  7B   F     122.00  Matador - Ramaha
+T2  13  8A   Am    120.00  Boot & Tax - Niente per niente
+T2  14  8A   Am    123.00  Denis Horvat - The Bender
+T2  15  8A   Am    124.00  Jimi Jules - Abandoned Soul
+T2  16  8A   Am    114.98  Phillipi & Rodrigo - Barbarella
+T2  17  8A   Am    121.00  Tiga, Clarian - You're So Special
+T2  18  10A  Bm    125.00  Rampa, &ME, Adam Port, Nomi Ruiz, No Work All Play - Bumper - No Work All Play Remix

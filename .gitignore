@@ -26,6 +26,9 @@ local.properties
 # Mensagem de commit temporária do fechamento de rodada
 /commit-msg.txt
 
+# Instruções para o agente de código (efêmeras, apagadas no fechamento)
+/instrucoes/
+
 # graphify (só o relatório, o grafo e o HTML entram no git;
 # cache, manifest e custo são regeneráveis)
 graphify-out/*

@@ -4,17 +4,18 @@ App Android de uso pessoal para tocar com a Pioneer DDJ-SB3 ligada ao Galaxy Tab
 
 Repositório privado: o projeto lê formatos e conversa com equipamento de terceiros (Serato, Pioneer DJ), e a situação de marca e de direito autoral ainda não foi examinada.
 
-## Estado em 09/12/2026
+## Estado em 11/12/2026
 
 | Frente | Situação |
 |---|---|
 | Fase de testes | Fechada em 08/12, sem trava. Hardware, energia, MIDI, pendrive e os 4 canais de áudio provados no equipamento real (tabela abaixo) |
 | Escopo do MVP | Fechado em 08/12: [`docs/ESCOPO.md`](docs/ESCOPO.md), 32 funções com código, roadmap em ordem e o que fica fora (D10) |
-| Código do app | Nada escrito. O único código que existe é o APK de teste dos 4 canais, em `spikes/sb3-4ch` |
+| Código do app | Nada escrito. O código que existe é de teste: os dois APKs soltos e a bancada, em `spikes/` |
 | Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
 | Pesquisa de insumos | Fechada em 09/12: [`docs/INSUMOS.md`](docs/INSUMOS.md) e as decisões D18 a D23. Biblioteca lida do banco do Serato com leitor próprio, pendrive por chave única, tom em Camelot, decodificação pelo Android, key lock a decidir no teste |
-| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0, 1, 2 e 3A fechadas; a próxima é a 3B, os testes T2 a T5 num APK só |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0 a 3 fechadas; a próxima é a 4, o contrato de dados e o esqueleto do app |
 | Latência de áudio | Medida em 09/12: cerca de 150 ms em 4 canais, sem caminho rápido do Android. Aceita pelo Alan; driver USB próprio no fim do roadmap (D24) |
+| Bancada de testes | Fechada em 11/12 (D25 a D32): biblioteca e grid lidos do pendrive pelo app, onda a 118 quadros por segundo, mapa MIDI capturado com as luzes, key lock com dois decks. Signalsmith escolhida; correção de grid só em mp3. Resultados em [`docs/INSUMOS.md`](docs/INSUMOS.md), seção 13 |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
 | Prazo | Primeiro uso previsto para perto de 20/01/2027 |
 
@@ -46,6 +47,11 @@ O Alan toca por tom, de ouvido, sem cue points, com key lock ligado, e usa o com
 | Latência | Cerca de 150 ms em 4 canais e cerca de 70 ms em 2, pelo caminho padrão do Android; modo exclusivo e baixa latência negados | APK de teste de 09/12: clique disparado pelo CUE da SB3, números lidos do log do tablet |
 | Formatos de áudio | PCM de 16 bits, 24 bits e float; a placa só aceita 44.100 Hz | `dumpsys audio` |
 | Pendrive | Lido junto com a SB3 no mesmo hub, sem queda de áudio | Faixa tocada do pendrive com a SB3 em uso |
+| Luzes da SB3 | O app acende e apaga 15 botões e move as duas escadas de nível; 1/2X e 2X não têm luz | Bancada, T4, em 10 e 11/12 |
+| Mapa MIDI | 41 controles capturados na controladora; MASTER LEVEL e HEADPHONES LEVEL agem na placa, sem o app | Bancada, T4: `spikes/bancada/resultados/t4_mapa_2026-12-10.json` |
+| Pendrive lido pelo app | 587 faixas e 35 crates em cerca de 150 ms, com a chave única; grid lido dos 587 arquivos | Bancada, T2 |
+| Onda | Duas ondas em três bandas a 118 quadros por segundo, sem falha de áudio | Bancada, T3 |
+| Key lock | Dois decks a ±8% com cerca de 6% do tempo de processamento disponível | Bancada, T5 |
 | Bateria | Cerca de 2h30 com hub e SB3 ligados e o tablet em 86% | Observação do Alan, sem o app rodando: falta medir com o app |
 
 ## Regras de montagem
@@ -79,7 +85,8 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/PLANO.md` | Sequência de trabalho em checklist, etapa por etapa, com quem faz cada passo |
 | `docs/mobile_DJ_mock_v0.1.html` | Mock aprovado da tela, standalone. Referência visual do Codinho, junto com o contrato de dados |
 | `docs/INSUMOS.md` | Pesquisa de insumos: o que o pendrive mostrou, bibliotecas, licenças, riscos e a pergunta que cada teste responde |
-| `spikes/` | APKs de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12; `sb3-latencia` é o teste de latência de 09/12, com `build.ps1` para compilar |
+| `spikes/` | Código de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12; `sb3-latencia`, o de latência de 09/12; `bancada` é o projeto Gradle com os testes T2 a T5, mantido como laboratório (D25), com os relatórios de cada sessão em `bancada/resultados` |
+| `instrucoes/` | Instruções do Codinho da rodada em curso. Fora do Git e apagadas no fechamento (D31) |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
 A estrutura de código entra aqui junto com o primeiro esqueleto do app.
@@ -92,18 +99,20 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 - Documentação (decision log, changelog, este README) no fim da rodada, quando o Alan chamar. Commit depois da documentação, feito pelo Alan. Agente de código nunca faz commit.
 - Trabalho direto na `main`.
 - Ambiente: VS Code com o Codinho para escrever, Android Studio para rodar, ler log e depurar (D13).
+- Instrução do Codinho: gravada em `instrucoes/`, entregue com um de-para contra os princípios e o plano; no retorno, auditoria por de-para em código novo e diff em código alterado (D31).
 
 ## Pendências
 
-- Etapa 3B: testes T2 a T5, escritos pelo Codinho a partir de instrução, num APK só.
-- Compensar na tela o atraso de cerca de 150 ms da saída de áudio (D24).
-- Deslocamento do grid do Serato no decodificador do Android, em mp3 e em m4a: medir no T2 (D21).
-- Conferir no teste de MIDI a lista de mensagens da Pioneer e que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app.
-- Orca: decidir antes da fase paralela (D13).
+- Etapa 4: contrato de dados e esqueleto do app.
+- Conversor de taxa de 48 para 44,1 kHz: a placa só aceita 44.100 Hz e cerca de metade das faixas decodificadas estava em 48 kHz. Escolha na etapa 4.
+- Correção do grid em mp3: cerca de 30 ms medidos numa faixa de 44,1 kHz. Confirmar com mais faixas, de ouvido com dois decks em sync, e em 48 kHz (D30).
+- Tempo de carga de 2 a 14 s por faixa, com variação sem explicação. Aceito; acelerar está no roadmap (D32).
+- LB-07, Liberar pendrive: o app não consegue ejetar, mas pode fechar o que tiver aberto e levar à tela do Android. Decidir na etapa 4.
+- Fluxo com um branch por subagente e um PR só, com o merge como commit humano: decidir antes da etapa 6, junto com o Orca (D13, D31).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
-- Conversão de taxa de amostragem para faixas em 48 kHz, já que a placa só aceita 44.100 Hz.
-- O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. O APK de teste pediu que ele ficasse fora e os canais saíram separados; falta confirmar que foi o pedido que resolveu.
-- Leitura do pendrive pelo app: a pasta `_Serato_` foi inspecionada pelo computador em 09/12 (35 crates, 373 m4a e 214 mp3), mas o canal de depuração não enxerga o volume USB no tablet, e o app vai precisar de permissão própria de acesso.
+- Bateria com o app rodando: falta medir.
+- Palco: a estreia prevista é num barco. Sol na tela, maresia e energia entram no teste da etapa 8.
+- O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. Os testes pedem que ele fique fora e os canais saem separados; falta confirmar que foi o pedido que resolveu.
 - Formato do grid do Serato não é publicado pelo fabricante: a leitura se apoia em documentação da comunidade (D06).
 - Pareamento sem fio definitivo; suspeita de bloqueio pelo antivírus, não confirmada.
 - Grafo do código (graphify): entra com o primeiro código do app.

@@ -1,6 +1,6 @@
 # Plano · mobile_DJ
 
-Versão 1.2, de 09/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fecha o teste de áudio (D24).
+Versão 1.3, de 11/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fechou o teste de áudio (D24); a 1.3 fecha a etapa 3B, a bancada de testes (D25 a D32).
 
 O escopo está em [`ESCOPO.md`](ESCOPO.md) e o porquê de cada escolha em [`DECISION_LOG.md`](DECISION_LOG.md). Este arquivo é a sequência de trabalho (D15), passo a passo, para acompanhar com ele aberto.
 
@@ -62,21 +62,26 @@ Objetivo: responder no tablet as perguntas da etapa 2. O teste de áudio vai pri
 - [x] Sessão de teste com a SB3: o que o Alan sente na mão em cada modo (Alan)
 - [x] Leitura dos números do sistema durante o teste (Claude)
 - [x] Veredito: cerca de 150 ms em 4 canais, aceitos pelo Alan; a D05 fica como está (D24)
-- [ ] **Portão:** resultado no changelog, decisão registrada, commit (Alan)
+- [x] **Portão:** resultado no changelog, decisão registrada, commit (Alan)
 
 ### 3B · T2 a T5, num APK só
 
-- [ ] Instruções para o Codinho: uma por teste e uma instrução-mãe que abre um agente por teste (Claude)
-- [ ] T2 · Biblioteca: com a chave única ligada, ler `database V2` e os crates do pendrive, montar a tabela, extrair o grid de faixas reais em mp3 e m4a, e medir a diferença entre as batidas do grid e os bumbos do áudio decodificado (Codinho)
-- [ ] T3 · Onda: duas ondas em três bandas rolando na tela (Codinho)
-- [ ] T4 · MIDI: capturar cada controle do escopo, comparar com a lista da Pioneer e acender os LEDs (Codinho)
-- [ ] T5 · Key lock: Bungee e Signalsmith com dois decks a ±8% e o tom travado, medindo o processamento (Codinho)
-- [ ] Revisão do código da bancada (Alan)
-- [ ] Compilar e instalar no tablet (Claude)
-- [ ] Sessão única de teste, com o monitor aberto e retorno falado (Alan)
-- [ ] Na mesma sessão: conferir que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app (Alan)
-- [ ] Registrar o resultado de cada teste; o que reprovar muda o plano antes de seguir (Claude)
-- [ ] **Portão:** resultados no changelog, papelada, commit (Alan)
+- [x] Instruções para o Codinho: uma por teste e uma instrução-mãe que abre um agente por teste (Claude)
+- [x] T2 · Biblioteca: com a chave única ligada, ler `database V2` e os crates do pendrive, montar a tabela, extrair o grid de faixas reais em mp3 e m4a, e medir a diferença entre as batidas do grid e os bumbos do áudio decodificado (Codinho)
+- [x] T3 · Onda: duas ondas em três bandas rolando na tela (Codinho)
+- [x] T4 · MIDI: capturar cada controle do escopo, comparar com a lista da Pioneer e acender os LEDs (Codinho)
+- [x] T5 · Key lock: Bungee e Signalsmith com dois decks a ±8% e o tom travado, medindo o processamento (Codinho)
+- [x] Auditoria do código da bancada, com de-para contra os princípios (Claude) e aceite (Alan)
+- [x] Compilar e instalar no tablet (Claude)
+- [x] Sessão de teste, com o monitor aberto e retorno falado (Alan)
+  - [x] T2 · Biblioteca (09/12): banco, crates e grid provados; alinhamento inconclusivo
+  - [x] T4 · MIDI (10/12): 41 controles capturados, jog e volumes; luzes fechadas em 11/12
+  - [x] T3 · Onda (10/12): 118 quadros por segundo, compensação indistinta entre 150 e 200 ms
+  - [x] T5 · Key lock (10/12): as duas bibliotecas leves e iguais no ouvido; Signalsmith escolhida (D26)
+- [x] Na mesma sessão: conferir que MASTER LEVEL e HEADPHONES LEVEL atuam na placa sem depender do app (Alan)
+- [x] Correções da bancada, numa instrução só (Codinho), com diff conferido (Claude) e β no tablet em 11/12 (Alan): reinício ao conceder o acesso, relatório que não apaga, telas do T2, T4 e T5, medição de quadros do T3
+- [x] Registrar o resultado de cada teste; o que reprovar muda o plano antes de seguir (Claude). Nada reprovou; o que mudou está nas decisões D26 a D32
+- [x] **Portão:** resultados no changelog, papelada, commit (Alan)
 
 ## Etapa 4 · Contrato de dados
 
@@ -85,6 +90,9 @@ Objetivo: o documento que o Codinho e os agentes consultam. Duas metades: a list
 - [ ] `docs/CONTRATO.md`, metade 1: cada função do escopo com entrada, saída e estados (Claude)
 - [ ] `docs/CONTRATO.md`, metade 2: fronteira e interface de cada módulo (motor, biblioteca, MIDI, tela, app), com a fonte de biblioteca plugável da D06 (Claude)
 - [ ] Bibliotecas escolhidas e suas licenças registradas no decision log (Claude)
+- [ ] Conversor de taxa de 48 para 44,1 kHz: escolha e licença (Claude)
+- [ ] Entram no contrato, vindos da bancada: mapa MIDI capturado (D27), reinício pós-acesso (D28), compensação da onda (D29), correção do grid em mp3 (D30), áudio decodificado em memória nativa (D32)
+- [ ] LB-07 · Liberar pendrive: decidir se entra no MVP (Alan)
 - [ ] Revisão e aprovação do contrato (Alan)
 - [ ] Esqueleto do projeto: compila vazio, módulos criados, testes rodando no computador, grafo ligado (Codinho)
 - [ ] **Portão:** contrato aprovado, esqueleto compilando, papelada, commit (Alan)

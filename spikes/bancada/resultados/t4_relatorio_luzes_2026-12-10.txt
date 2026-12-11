@@ -1,0 +1,14 @@
+T4 relatorio iniciado em 2026-12-10T23:25:27.043853
+T4 T4 mapa MIDI da DDJ-SB3; 41 controles na captura guiada, 45 na lista
+T4 conexao: SB3 conectada como MIDI (Pioneer DJ Corporation DDJ-SB3)
+T4 volumes: abrir tom: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 516 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T4 luzes: 8 a testar; sem captura e sem hipótese (pendentes): KEY LOCK deck 1, AUTO LOOP deck 1, 1/2X deck 1, 2X deck 1, LOAD deck 1, KEY LOCK deck 2, AUTO LOOP deck 2, 1/2X deck 2, 2X deck 2, LOAD deck 2, CUE (fone) canal 1, CUE (fone) canal 2, MASTER CUE mixer
+T4 volumes: tom desligado
+T4 luz d1.play PLAY/PAUSE deck 1: acende_e_apaga (fonte hipotese, liga 90 0B 7F) · controle sem captura
+T4 luz d1.cue CUE deck 1: acende_e_apaga (fonte hipotese, liga 90 0C 7F) · controle sem captura
+T4 luz d1.sync SYNC deck 1: acende_e_apaga (fonte hipotese, liga 90 58 7F) · controle sem captura
+T4 luz d2.play PLAY/PAUSE deck 2: acende_e_apaga (fonte hipotese, liga 91 0B 7F) · controle sem captura
+T4 luz d2.cue CUE deck 2: acende_e_apaga (fonte hipotese, liga 91 0C 7F) · controle sem captura
+T4 luz d2.sync SYNC deck 2: acende_e_apaga (fonte hipotese, liga 91 58 7F) · controle sem captura
+T4 luz m1.nivel LEDs CHANNEL LEVEL canal 1: acompanha (fonte hipotese, liga B0 02 7F) · número da hipótese (luz só de saída, não há o que capturar); canal da hipótese
+T4 luz m2.nivel LEDs CHANNEL LEVEL canal 2: acompanha (fonte hipotese, liga B1 02 7F) · número da hipótese (luz só de saída, não há o que capturar); canal da hipótese

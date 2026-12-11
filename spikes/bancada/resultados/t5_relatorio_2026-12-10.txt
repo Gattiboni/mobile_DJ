@@ -1,0 +1,26 @@
+T5 relatorio iniciado em 2026-12-10T23:12:38.360107
+T5 motor: motor ja iniciado
+T5 saida (USB-Audio - DDJ-SB3): AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 516 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T5 pedaco real: 882 quadros
+T5 deck A: modo Desligado
+T5 deck B: modo Desligado
+T5 carga deck A: Six O Six - Original Mix.m4a | 366,5 s, 2 canais, 61,7 MB | carga 6441 ms (decodificação 6374 ms, c2.android.inproc.aac.decoder)
+T5 carga deck B: 01 Nodding Dog - Original Mix.m4a | 371,7 s, 2 canais, 62,5 MB | carga 9335 ms (decodificação 9264 ms, c2.android.inproc.aac.decoder)
+T5 esforco Desligado: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Desligado: 60,1 s, 3006 pedaços de 882 quadros (20,00 ms)
+T5 tempo por pedaço A+B: média 0,01 ms (0,1%), p99 0,02 ms (0,1%), máx 0,26 ms (1,3%)
+T5 deck A 0,00 ms, deck B 0,00 ms (média) | acima do pedaço: 0
+T5 falhas de áudio: +0 (total 0) | latência da biblioteca: sem biblioteca
+T5 esforco Desligado csv;modo=Desligado;s=60,1;pedacos=3006;quadros=882;media_ms=0,013;p99_ms=0,020;max_ms=0,264;pedaco_ms=20,000;acima=0;falhas=0
+T5 esforco Bungee: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Bungee: 60,2 s, 3010 pedaços de 882 quadros (20,00 ms)
+T5 tempo por pedaço A+B: média 1,09 ms (5,5%), p99 2,14 ms (10,7%), máx 2,64 ms (13,2%)
+T5 deck A 0,55 ms, deck B 0,54 ms (média) | acima do pedaço: 0
+T5 falhas de áudio: +0 (total 0) | latência da biblioteca: A 217,81 ms a 223,35 ms, B 217,83 ms a 223,37 ms
+T5 esforco Bungee csv;modo=Bungee;s=60,2;pedacos=3010;quadros=882;media_ms=1,090;p99_ms=2,140;max_ms=2,637;pedaco_ms=20,000;acima=0;falhas=0
+T5 esforco Signalsmith: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Signalsmith: 60,2 s, 3012 pedaços de 882 quadros (20,00 ms)
+T5 tempo por pedaço A+B: média 1,32 ms (6,6%), p99 2,48 ms (12,4%), máx 4,00 ms (20,0%)
+T5 deck A 0,65 ms, deck B 0,66 ms (média) | acima do pedaço: 0
+T5 falhas de áudio: +0 (total 0) | latência da biblioteca: A 120,00 ms a 120,00 ms, B 120,00 ms a 120,00 ms
+T5 esforco Signalsmith csv;modo=Signalsmith;s=60,2;pedacos=3012;quadros=882;media_ms=1,316;p99_ms=2,480;max_ms=3,996;pedaco_ms=20,000;acima=0;falhas=0

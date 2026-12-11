@@ -1,0 +1,17 @@
+T3 relatorio iniciado em 2026-12-10T22:40:11.707831
+T3 T3 onda: cortes 200 e 2000 Hz (LR4), 735 colunas/s; posicao = cursor entregue interpolado - compensacao
+T3 tela: largura 2960 px, densidade 1.75, taxa 120.0 Hz
+T3 faixa escolhida: /mnt/media_rw/15F1-384A/Electros/Six O Six - Original Mix.m4a
+T3 decodificada: 44100 Hz, 2 canais, 366.5 s, 6060 ms, c2.android.inproc.aac.decoder
+T3 analise: 2004.5 ms para 366.5 s de audio, 269364 colunas, picos grave 1.039 medio 0.685 agudo 0.832
+T3 saida: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 516 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T3 tocar: compensacao 150 ms, latencia AAudio 185.7 ms
+T3 parar: posicao 30.846 s, latencia AAudio 192.5 ms, falhas 0
+T3 saida: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 516 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T3 tocar: compensacao 150 ms, latencia AAudio 189.1 ms
+T3 parar: posicao 3.806 s, latencia AAudio 190.7 ms, falhas 0
+T3 tocar: compensacao 150 ms, latencia AAudio 190.0 ms
+T3 medicao iniciada: 60 s, tela 120.0 Hz, compensacao 150 ms
+T3 medicao: tela 120.0 Hz | 9900 quadros em 60.0 s (165.0 q/s) | medio 17.53 ms | p95 25.86 ms | p99 27.32 ms | max 29.74 ms | estouro do prazo 0.00% (0) | acima de 1 periodo 100.00% (9900) | metricas perdidas 0 | tela no fim 120.0 Hz | falhas de audio 0
+T3 REGISTRO: compensacao 150 ms (controle) | latencia AAudio 171.5 ms | falhas 0 | fonte Six O Six - Original Mix.m4a | bpm 126 | 1a batida 0.12 s | ultima medicao: tela 120.0 Hz | 9900 quadros em 60.0 s (165.0 q/s) | medio 17.53 ms | p95 25.86 ms | p99 27.32 ms | max 29.74 ms | estouro do prazo 0.00% (0) | acima de 1 periodo 100.00% (9900) | metricas perdidas 0
+T3 parar: posicao 68.706 s, latencia AAudio 199.1 ms, falhas 0

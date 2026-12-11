@@ -218,7 +218,7 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** As duas primeiras têm licença que não amarra o app. A escolha entre elas é pelo ouvido do Alan e pelo uso do processador no tablet.
 **Alternativas descartadas.** Rubber Band: a GPL obrigaria o app inteiro a ser GPL se um dia for distribuído. Reavaliar, junto com a élastique, se as duas primeiras reprovarem: a documentação do SoundTouch fala em cerca de 100 ms de latência, o que enfraquece a reserva.
 **Relações.** detalha D10 (DK-05) · relacionada D08 (cautela com licença)
-**Responsável.** Alan. **Status.** Vigente. Bungee e Signalsmith não aparecem em nenhum app de DJ conhecido: são as menos provadas em palco.
+**Responsável.** Alan. **Status.** Vigente, revisada pela D26: o teste foi feito e a escolha recaiu na Signalsmith. Bungee e Signalsmith não aparecem em nenhum app de DJ conhecido: são as menos provadas em palco.
 
 ## D23 — 09/12/2026 · Teste de áudio primeiro e sozinho
 
@@ -238,3 +238,75 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Alternativas descartadas.** (b) vai para o roadmap, como último item: só entra se o atraso incomodar no uso real, no cue em batidinhas ou no ajuste pelo jog.
 **Relações.** consequência de D23 · detalha D05 (mantida, com a latência medida)
 **Responsável.** Alan. **Status.** Vigente. Limites da medição: o número é o que o sistema informa, sem medição acústica, e não inclui o tempo do MIDI nem o da placa.
+
+## D25 — 09/12/2026 · Bancada de testes num projeto só, mantida como laboratório
+
+**Contexto.** A etapa 3B pedia quatro testes no tablet (biblioteca, onda, MIDI e key lock). Os testes anteriores foram APKs soltos, compilados sem Gradle. O app vai precisar de Gradle, Kotlin, CMake e NDK juntos, e isso nunca tinha rodado nesta máquina.
+**Alternativas.** (a) quatro APKs soltos, como os anteriores; (b) um projeto Gradle com um botão por teste e um módulo comum; (c) começar direto pelo esqueleto do app.
+**Decisão.** (b), em `spikes/bancada`, pacote `dev.gattiboni.bancada`. Bibliotecas de terceiros são baixadas na compilação, presas a commit, e registradas em `THIRD_PARTY.md`; nenhum código de terceiros entra no repositório. A bancada fica versionada depois dos testes, como laboratório para dúvidas futuras de luz, controle, latência ou biblioteca. Os relatórios de cada sessão ficam em `spikes/bancada/resultados`. Leitores do Serato e decodificador saem dela para o app na etapa 4.
+**Racional.** Um projeto só prova a cadeia de compilação antes do app e divide o que é comum. Manter a bancada custa pouco e evita sujar o app com experimento. A licença da PFFFT, dependência indireta da Bungee com texto próprio no estilo BSD, foi aceita pelo Alan: o app é pessoal e não é distribuído.
+**Relações.** detalha D14 (a bancada é mais um teste em `spikes/`) · detalha D15 (item dos testes antes do contrato)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D26 — 10/12/2026 · Key lock com Signalsmith Stretch
+
+**Contexto.** O T5 rodou as duas candidatas da D22 no tablet, com dois decks varrendo o andamento de 8% abaixo a 8% acima por 60 segundos cada. As duas ficaram em cerca de 6% do tempo disponível por pedaço de áudio, sem falha. O Alan não ouviu diferença entre elas nem para o original, numa faixa com linha de baixo que denunciaria mudança de tom. O atraso próprio da Bungee foi de cerca de 220 ms e o da Signalsmith, 120 ms.
+**Alternativas.** (a) Bungee; (b) Signalsmith Stretch; (c) manter as duas atrás da mesma interface e escolher depois.
+**Decisão.** (b). Com o key lock desligado, o deck toca como toca-discos, sem biblioteca e sem esse atraso.
+**Racional.** Som e processamento empatam. O atraso próprio se soma ao da saída e aparece quando o DJ mexe no pitch ou empurra o jog: 100 ms a menos pesa para quem acerta a batida de ouvido. A licença é MIT, só cabeçalhos, e a questão da PFFFT some do app. A Bungee converteria 48 kHz para 44,1 de brinde, mas o conversor é necessário de qualquer jeito para o key lock desligado.
+**Relações.** revisa D22 (a escolha entre as duas candidatas está feita; SoundTouch segue de reserva e Rubber Band fora) · consequência de D25
+**Responsável.** Alan. **Status.** Vigente. Limite: duas faixas m4a, 60 segundos por modo; a etapa 5 confirma no uso.
+
+## D27 — 11/12/2026 · Mapa MIDI do app vem da captura na SB3; luzes pela nota do próprio botão
+
+**Contexto.** A lista oficial da Pioneer tinha sido lida por extração automática com defeito e valia só como hipótese. O T4 capturou os 41 controles do escopo na SB3 do Alan e testou as luzes. A captura desmentiu a hipótese em três pontos: LOAD vem no canal 7, FILTER usa um par de controles por canal (0x17 e 0x37, 0x18 e 0x38), e o jog manda controles diferentes pelo topo (0x23) e pela borda (0x21).
+**Alternativas.** (a) mapa escrito a partir da lista da Pioneer; (b) mapa gerado da captura na controladora real.
+**Decisão.** (b). O mapa do app nasce de `spikes/bancada/resultados/t4_mapa_2026-12-10.json` (controles) e do relatório de luzes de 11/12. Luz de botão acende mandando de volta a nota do botão com valor 127 e apaga com 0, sem mensagem de abertura e sem áudio aberto. Luz de nível: controle 0x02 no canal do deck. 1/2X e 2X não têm luz. MASTER LEVEL e HEADPHONES LEVEL agem na placa da SB3 e o app ignora os dois. Topo e borda do jog fazem a mesma coisa no MVP, que não tem scratch.
+**Racional.** A controladora real é a fonte de verdade. O mapa em arquivo permite conferir e refazer sem reler código.
+**Relações.** detalha D10 (funções MX-06, MX-07 e MX-10 e os controles de cada função) · herda D02 (hardware testado antes do desenho)
+**Responsável.** Alan. **Status.** Vigente. A luz de nível não tem botão para capturar: o número veio da lista da Pioneer e foi confirmado no olho.
+
+## D28 — 11/12/2026 · Chave única: o app se reinicia sozinho depois da concessão
+
+**Contexto.** No primeiro uso do T2 o app achou o pendrive e não leu nada. O Android só dá a um processo o direito de ler o volume USB no nascimento do processo: conceder o acesso com o app aberto não basta. Conferido no tablet pelos grupos do processo antes e depois de um reinício.
+**Alternativas.** (a) pedir ao usuário que feche e abra o app; (b) o app detectar que nasceu sem o acesso e se reiniciar sozinho ao voltar da tela do Android, com um botão de reinício como reserva.
+**Decisão.** (b). Provado na bancada em 11/12: instalação do zero, concessão, processo novo em menos de 1 segundo e biblioteca lida de primeira. No app, o estado do nascimento é lido na classe de aplicação.
+**Racional.** A D12 pede zero configuração. Um passo manual escondido no primeiro uso é o tipo de coisa que falha num palco.
+**Relações.** detalha D19 (como a chave única passa a valer) · herda D12 (zero configuração)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D29 — 10/12/2026 · Onda por Canvas, compensada pela latência que o Android informa
+
+**Contexto.** O T3 desenhou duas ondas em três bandas a 120 Hz: 117,9 quadros por segundo medidos, nenhum acima do prazo, lisas no olho do Alan. Com a onda atrasada em 150 ms e em 200 ms ele não viu nem ouviu diferença; o Android informou entre 170 e 205 ms de latência na saída durante as sessões.
+**Alternativas.** (a) OpenGL; (b) Canvas do Android. Para o atraso: (c) valor fixo; (d) controle para o DJ ajustar; (e) o valor que o Android informa, lido da saída de áudio.
+**Decisão.** (b) e (e). O desenhista fica atrás de uma interface, e OpenGL é ponto de extensão sem implementação.
+**Racional.** Canvas dá conta com folga e é o caminho mais simples. Um controle de compensação contraria a D12 e o Alan não distingue 50 ms de diferença. A latência informada varia com o buffer, então um número fixo erraria.
+**Relações.** detalha D24 (a onda desenhada com o mesmo atraso da saída) · detalha D17 (cores e zoom do mock) · herda D12
+**Responsável.** Alan. **Status.** Vigente.
+
+## D30 — 11/12/2026 · Grid: correção fixa só em mp3; faixa sem grid fica sem sync, sinalizada
+
+**Contexto.** A pergunta era se as batidas do grid do Serato caem nos bumbos do áudio decodificado pelo Android. A medição automática do T2 foi inconclusiva. No T3, com o valor real do grid lido no pendrive e o olho do Alan: um m4a cravou no valor do Serato (0,12 para 0,1212 s) e um mp3 cravou 30 ms antes (0,18 para 0,2131 s). O Mixxx documenta correção de 26 ms em 44,1 kHz e 24 ms em 48 kHz para mp3 com decodificadores dessa família, o tamanho de um quadro de mp3. Os dez mp3 do lote do T2 foram codificados pela mesma ferramenta e têm o mesmo cabeçalho. Uma faixa do pendrive tem a marca de grid vazia, embora o banco traga BPM.
+**Alternativas.** (a) nenhuma correção, e o DJ ajusta no jog; (b) correção fixa por formato; (c) correção medida faixa a faixa.
+**Decisão.** (b): m4a sem correção, mp3 com correção fixa, de valor a confirmar na etapa 5 com mais faixas e de ouvido, com dois decks em sync. O caso de 48 kHz é conferido quando existir o conversor. Quem define se a faixa tem sync e marcas de batida é o grid, e a faixa sem grid aparece sinalizada.
+**Racional.** Duas faixas em sync com erros opostos somariam um desvio audível. A correção fixa é barata e o valor fica num lugar só. Faixa sem grid é defeito da análise do Serato: o DJ refaz no computador, e o app só precisa avisar.
+**Relações.** detalha D18 (leitura do grid) · detalha D21 (o decodificador do Android) · detalha D10 (LB-06, faixa sem análise)
+**Responsável.** Alan. **Status.** Vigente. Limite: um m4a e um mp3 medidos no olho, com passo de 10 ms.
+
+## D31 — 10/12/2026 · Instruções do Codinho: pasta fora do Git, de-para na entrega, auditoria no retorno
+
+**Contexto.** A etapa 3B trouxe duas novidades: instrução que referencia outras instruções (uma mãe e quatro filhas) e volume de código novo que o Alan não revisa linha a linha. O ciclo de mostrar a instrução no chat, esperar aprovação e só então gravar custava uma ida e volta por rodada.
+**Alternativas.** (a) instrução colada no chat do Codinho, como antes; (b) instruções gravadas no repositório e versionadas; (c) instruções gravadas no repositório, fora do versionamento.
+**Decisão.** (c). Pasta `instrucoes/` na raiz, no `.gitignore`. O Claude grava direto e entrega no chat um de-para contra os princípios e contra o plano; o Alan aprova e manda uma linha ao Codinho. As instruções são apagadas no fechamento da rodada. No retorno, código novo é auditado pelo Claude por de-para; código alterado vem com diff e com o relatório do Codinho por arquivo (o que era, o que virou, por quê).
+**Racional.** A instrução é efêmera e o resultado dela é o código. O de-para deixa os dois conferirem o trabalho um do outro numa página. A visibilidade sobre desvios vale mais do que a leitura integral.
+**Relações.** detalha D13 (ambiente e papéis) · relacionada D15
+**Responsável.** Alan. **Status.** Vigente. Em aberto, para decidir antes da etapa 6 junto com o Orca: cada subagente no seu branch, o coordenador junta e abre um PR, e o merge vira o commit humano.
+
+## D32 — 09/12/2026 · Tempo de carga da faixa aceito; acelerar vai para o roadmap
+
+**Contexto.** Decodificar uma faixa de 6 minutos levou de 2 a 14 segundos nas sessões, e a análise da onda mais 2. A variação não foi explicada: o mesmo arquivo levou 6 e 14 segundos em momentos diferentes. Uma faixa de 12 minutos passa de 130 MB na memória do lado Kotlin.
+**Alternativas.** (a) aceitar e seguir; (b) investigar e otimizar agora; (c) tocar enquanto o resto decodifica.
+**Decisão.** (a). Acelerar a carga entra no roadmap. Para o contrato: o áudio decodificado mora em memória nativa, e a causa da variação é investigada quando a carga for trabalhada.
+**Racional.** Nas palavras do Alan: ele tem cerca de 6 minutos para escolher e sincronizar a próxima faixa, e faixa acima de 8 minutos é rara na biblioteca dele.
+**Relações.** detalha D21 (faixa inteira na memória) · herda D11 (data fixa, com corte de escopo)
+**Responsável.** Alan. **Status.** Vigente.

@@ -1,0 +1,19 @@
+T3 ===== sessao 2026-12-11 14:52:23 =====
+T3 T3 onda: cortes 200 e 2000 Hz (LR4), 735 colunas/s; posicao = cursor entregue interpolado - compensacao
+T3 tela: largura 2960 px, densidade 1.75, taxa 120.0 Hz
+T3 faixa escolhida: /mnt/media_rw/15F1-384A/Electros/Six O Six - Original Mix.m4a
+T3 decodificada: 44100 Hz, 2 canais, 366.5 s, 5849 ms, c2.android.inproc.aac.decoder
+T3 analise: 2026.1 ms para 366.5 s de audio, 269364 colunas, picos grave 1.039 medio 0.685 agudo 0.832
+T3 saida: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 575 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T3 tocar: compensacao 150 ms, latencia AAudio 199.9 ms
+T3 medicao iniciada: 60 s, tela 120.0 Hz (maior taxa da tela 120.0 Hz, vetores de 15400), compensacao 150 ms, dados do compositor: registrados
+T3 medicao: tela 120.0 Hz, vsync medido 117.9 Hz (7072 vsyncs) | apresentados (Android): sem dados do compositor | desenhados (FrameMetrics): 14142 (235.7 q/s), vsyncs distintos 7071, excedentes 0 | duracao total: medio 19.83 ms, p95 27.02 ms, p99 28.22 ms, max 29.85 ms | total acima do prazo (FrameMetrics) 0.00% (0) | metricas perdidas 0 | tela no fim 120.0 Hz | falhas de audio 0
+T3 REGISTRO: compensacao 150 ms (controle) | latencia AAudio 188.9 ms | falhas 0 | fonte Six O Six - Original Mix.m4a | bpm 126 | 1a batida 0.12 s | ultima medicao: tela 120.0 Hz, vsync medido 117.9 Hz (7072 vsyncs) | apresentados (Android): sem dados do compositor | desenhados (FrameMetrics): 14142 (235.7 q/s), vsyncs distintos 7071, excedentes 0 | duracao total: medio 19.83 ms, p95 27.02 ms, p99 28.22 ms, max 29.85 ms | total acima do prazo (FrameMetrics) 0.00% (0) | metricas perdidas 0
+T3 parar: posicao 84.997 s, latencia AAudio 198.6 ms, falhas 0
+T3 faixa escolhida: /mnt/media_rw/15F1-384A/Electros/First Landing - Rex The Dog Remix - Edit.mp3
+T3 decodificada: 44100 Hz, 2 canais, 393.9 s, 5734 ms, c2.android.inproc.mp3.decoder
+T3 analise: 1972.5 ms para 393.9 s de audio, 289508 colunas, picos grave 1.043 medio 0.869 agudo 1.027
+T3 saida: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 575 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T3 tocar: compensacao 150 ms, latencia AAudio 181.5 ms
+T3 parar: posicao 6.738 s, latencia AAudio 179.0 ms, falhas 0
+T3 REGISTRO: compensacao 150 ms (controle) | latencia AAudio 206.2 ms | falhas 0 | fonte First Landing - Rex The Dog Remix - Edit.mp3 | bpm 124 | 1a batida 0.18 s | ultima medicao: tela 120.0 Hz, vsync medido 117.9 Hz (7072 vsyncs) | apresentados (Android): sem dados do compositor | desenhados (FrameMetrics): 14142 (235.7 q/s), vsyncs distintos 7071, excedentes 0 | duracao total: medio 19.83 ms, p95 27.02 ms, p99 28.22 ms, max 29.85 ms | total acima do prazo (FrameMetrics) 0.00% (0) | metricas perdidas 0

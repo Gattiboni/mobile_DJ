@@ -1,6 +1,6 @@
 # Insumos · mobile_DJ
 
-Versão 0.3, de 09/12/2026. Resultado da etapa 2 do [`PLANO.md`](PLANO.md). A 0.1 foi lida e aceita pelo Alan; a 0.2 incorporou os três retornos do Perplexity que ele trouxe e o que ele decidiu; a 0.3 traz o resultado do teste de áudio.
+Versão 0.4, de 11/12/2026. Resultado da etapa 2 do [`PLANO.md`](PLANO.md). A 0.1 foi lida e aceita pelo Alan; a 0.2 incorporou os três retornos do Perplexity que ele trouxe e o que ele decidiu; a 0.3 trouxe o resultado do teste de áudio; a 0.4, de 11/12, corrige três números do pendrive e traz os resultados da bancada (seção 13).
 
 Cada insumo traz: o que é, licença, fonte, o que já foi conferido e a pergunta que a bancada de testes (etapa 3) responde no tablet. Versão exata de cada biblioteca é fixada na etapa 4, na hora de declarar a dependência.
 
@@ -32,14 +32,14 @@ Lido em 09/12 pelo computador, só leitura. Tudo nesta seção é **conferido**.
 - **`_Serato_/database V2`**, um arquivo de 575 KB, traz de todas as 587 faixas: título, artista, álbum, tom, BPM, duração, comentário, tipo e taxa de bits. Toda faixa tem tom e BPM; 21 não têm comentário.
 - **Duração:** média de 6,2 minutos, máxima de 11,9.
 - **BPM:** de 70 a 138.
-- **Taxa de amostragem:** das 199 faixas que trazem o campo, 123 estão em 44.100 Hz e **76 em 48.000 Hz**.
+- **Taxa de amostragem:** das 197 faixas que trazem o campo, 122 estão em 44.100 Hz e **75 em 48.000 Hz**. As outras 390 não trazem o campo. A versão 0.3 dizia 199, 123 e 76, por ter contado registros duplicados. Num lote de 20 faixas decodificadas no tablet, 10 estavam em 48 kHz: 8 de 10 mp3 e 2 de 10 m4a.
 
 Quatro achados que mudam o desenho:
 
 1. **A lista de faixas sai de um arquivo só.** Abrir 587 arquivos num pendrive FAT32 para montar a tabela seria lento; o `database V2` entrega a tabela inteira de uma vez.
-2. **Cada faixa aparece duas vezes no `database V2`:** um registro completo e um registro vazio, com BPM 0,00 e sem título. O leitor junta pelo caminho e fica com o completo.
+2. **Cada faixa aparece duas vezes no `database V2`:** na maioria dos casos um registro completo e um registro vazio, com BPM 0,00 e sem título; em 27 caminhos os dois registros são completos e idênticos. O leitor junta pelo caminho e fica com o primeiro completo.
 3. **O tom está gravado em notação musical** (Fm, G#m, Ebm, Bbm), com sustenido e bemol misturados. O Serato do Alan mostra em Camelot (1A, 2A), então o app converte para mostrar e para ordenar. É detalhe novo do LB-03 e do LB-04.
-4. **48 kHz é comum, perto de 4 em cada 10 faixas com o campo.** Como a placa da SB3 só aceita 44.100 Hz (D05), a conversão de taxa entra no MVP como peça central.
+4. **48 kHz é comum, perto de 4 em cada 10 faixas com o campo e metade de um lote decodificado.** Como a placa da SB3 só aceita 44.100 Hz (D05), a conversão de taxa entra no MVP como peça central.
 
 ## 3. Biblioteca do Serato
 
@@ -197,9 +197,9 @@ Sem biblioteca. Ao carregar, o app passa o áudio por três filtros (grave, méd
 | Ponto | Peso | O que decide |
 |---|---|---|
 | Latência do áudio USB em 4 canais | Medido em 09/12: cerca de 150 ms, sem caminho rápido. **Aceito pelo Alan** (D24). Driver USB próprio no roadmap | Resolvido |
-| Key lock | Médio. O mais caro em processamento; as duas candidatas preferidas nunca foram usadas em app de DJ conhecido | T5, pelo ouvido do Alan e pelo uso do processador |
-| Alinhamento do grid entre o Serato e o decodificador do Android | Médio. Em mp3 o deslocamento conhecido é da ordem de 26 ms; em m4a ninguém mediu | T2, medição automática em lote |
-| Tempo de carga da faixa | Baixo a médio. Decodificar e converter 7 a 12 minutos de áudio antes de tocar | T2 e T5 |
+| Key lock | Médio. O mais caro em processamento; as duas candidatas preferidas nunca foram usadas em app de DJ conhecido | Resolvido: Signalsmith Stretch (D26) |
+| Alinhamento do grid entre o Serato e o decodificador do Android | Médio. Em mp3 o deslocamento conhecido é da ordem de 26 ms; em m4a ninguém mediu | Medido no olho contra o Serato: m4a alinhado, mp3 cerca de 30 ms adiantado. Correção fixa em mp3 (D30) |
+| Tempo de carga da faixa | Baixo a médio. Decodificar e converter 7 a 12 minutos de áudio antes de tocar | Medido: 2 a 14 s por faixa, variação sem explicação. Aceito, melhoria no roadmap (D32) |
 | Tom em notação musical | Baixo: tabela de conversão para Camelot | Confirmação do Alan |
 | Registros duplicados no banco do Serato | Baixo: juntar pelo caminho | Já conferido |
 
@@ -223,6 +223,27 @@ O Alan rodou em 09/12 os três prompts que a versão 0.1 trazia. O que cada reto
 
 Os três retornos dizem, cada um, onde a evidência é fraca. Nenhum substitui o teste no tablet.
 
+## 13. Resultados da bancada (etapa 3B)
+
+Medidos no tablet com a SB3 e o pendrive, em 09, 10 e 11/12. Os relatórios brutos estão em `spikes/bancada/resultados`.
+
+| Pergunta | Resposta | Decisão |
+|---|---|---|
+| O app lê o pendrive com a chave única? | Sim. 587 faixas e 35 crates em cerca de 150 ms. O processo precisa nascer depois da concessão | D19 provada, D28 |
+| O leitor próprio lê o grid dos arquivos reais? | Sim. 587 arquivos em 4,6 s, sem erro. 586 com grid de um marcador; 1 com a marca vazia | D18 provada, D30 |
+| O grid do Serato cai nos bumbos? | m4a: sim, dentro de 10 ms. mp3: áudio cerca de 30 ms adiantado. Uma faixa de cada, no olho | D30 |
+| O tablet desenha duas ondas sem engasgar? | Sim, por Canvas: 117,9 quadros por segundo numa tela de 120 Hz, nenhum acima do prazo | D29 |
+| Que atraso a onda precisa? | Entre 150 e 200 ms o Alan não distingue. O Android informou de 170 a 205 ms | D29 |
+| Que mensagem cada controle manda? | 41 controles capturados. Três diferenças para a lista da Pioneer: LOAD, FILTER e jog | D27 |
+| O app comanda as luzes? | Sim, 15 botões e as 2 escadas de nível. 1/2X e 2X não têm luz | D27 |
+| MASTER LEVEL e HEADPHONES LEVEL dependem do app? | Não. Agem na placa da SB3 | D27 |
+| Quantos passos o jog dá por volta? | Cerca de 800 | D27 |
+| O tablet aguenta dois decks com key lock? | Sim. Média de 6% do pedaço de 20 ms, pior caso de 20%, zero falha | D26 |
+| Qual biblioteca soa melhor? | Empate no ouvido do Alan. Atraso próprio: Bungee cerca de 220 ms, Signalsmith 120 ms | D26 |
+| Quanto demora carregar uma faixa? | De 2 a 14 s para decodificar 6 minutos, mais 2 s de análise da onda | D32 |
+
+**O que a bancada não respondeu:** o desvio do grid em mp3 de 48 kHz, porque não há conversor ainda; se a correção do mp3 é a mesma em toda a biblioteca; o consumo de bateria com o app; a causa da variação no tempo de carga.
+
 ## Fontes
 
 - [Android: Manage all files on a storage device](https://developer.android.com/training/data-storage/manage-all-files?hl=en)
@@ -240,7 +261,7 @@ Os três retornos dizem, cada um, onde a evidência é fraca. Nenhum substitui o
 - [Lexicon: cues e grids deslocados](https://www.lexicondj.com/guide/my-cues-and-beatgrids-have-shifted-slightly)
 - [Holzhaus/serato-tags](https://github.com/Holzhaus/serato-tags) e [formatos por tipo de arquivo](https://github.com/Holzhaus/serato-tags/blob/main/docs/fileformats.md)
 - [triseratops: beatgrid](https://docs.rs/crate/triseratops/latest/source/src/tag/beatgrid.rs)
-- [Bungee](https://github.com/kupix/bungee)
+- [Bungee](https://github.com/bungee-audio-stretch/bungee) (o endereço antigo, kupix/bungee, leva ao mesmo repositório)
 - [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch)
 - [SoundTouch: README](https://soundtouch.surina.net/README.html)
 - [Mixxx 2.4: opções de key lock](https://mixxx.org/news/2024-02-16-mixxx-2-4-0-features/)

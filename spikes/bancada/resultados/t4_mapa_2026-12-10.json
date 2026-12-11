@@ -1,0 +1,1503 @@
+{
+  "teste": "t4",
+  "versao_formato": 1,
+  "gerado_em": "2026-12-10T22:34:11.079575",
+  "dispositivo_midi": "Pioneer DJ Corporation DDJ-SB3",
+  "canais": "canal MIDI de 1 a 16, como nos manuais; numeros em decimal, com a copia em hexadecimal ao lado",
+  "pendentes": 2,
+  "chegada_ms": {
+    "mensagens": 35753,
+    "media": 0.333,
+    "pior": 5.5
+  },
+  "controles": [
+    {
+      "id": "d1.play",
+      "funcao": "DK-01",
+      "nome": "PLAY\/PAUSE",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        11
+      ],
+      "numeros_hex": [
+        "0x0B"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x0B",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x0B",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.cue",
+      "funcao": "DK-02",
+      "nome": "CUE",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        12
+      ],
+      "numeros_hex": [
+        "0x0C"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x0C",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x0C",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.sync",
+      "funcao": "DK-03",
+      "nome": "SYNC",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        88
+      ],
+      "numeros_hex": [
+        "0x58"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x58",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x58",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.tempo",
+      "funcao": "DK-04",
+      "nome": "TEMPO",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        0,
+        32
+      ],
+      "numeros_hex": [
+        "0x00",
+        "0x20"
+      ],
+      "grosso": 0,
+      "fino": 32,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 524
+    },
+    {
+      "id": "d1.keylock",
+      "funcao": "DK-05",
+      "nome": "KEY LOCK",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        26
+      ],
+      "numeros_hex": [
+        "0x1A"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x1A",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x1A",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.autoloop",
+      "funcao": "DK-06",
+      "nome": "AUTO LOOP",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        20
+      ],
+      "numeros_hex": [
+        "0x14"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x14",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x14",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.metade",
+      "funcao": "DK-06",
+      "nome": "1\/2X",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        18
+      ],
+      "numeros_hex": [
+        "0x12"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x12",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x12",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.dobro",
+      "funcao": "DK-06",
+      "nome": "2X",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        19
+      ],
+      "numeros_hex": [
+        "0x13"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x13",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x13",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.load",
+      "funcao": "DK-07",
+      "nome": "LOAD",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 7,
+      "numeros": [
+        70
+      ],
+      "numeros_hex": [
+        "0x46"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x96",
+        "0x46",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x96",
+        "0x46",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d1.jog.toque",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (toque no topo)",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        35
+      ],
+      "numeros_hex": [
+        "0x23"
+      ],
+      "faixa": {
+        "min": 63,
+        "max": 65
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -1,
+        "max": 1
+      },
+      "mensagens": 6
+    },
+    {
+      "id": "d1.jog.topo",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (giro pelo topo)",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        35
+      ],
+      "numeros_hex": [
+        "0x23"
+      ],
+      "faixa": {
+        "min": 63,
+        "max": 65
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -1,
+        "max": 1
+      },
+      "mensagens": 433
+    },
+    {
+      "id": "d1.jog.borda",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (giro pela borda)",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        33
+      ],
+      "numeros_hex": [
+        "0x21"
+      ],
+      "faixa": {
+        "min": 63,
+        "max": 65
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -1,
+        "max": 1
+      },
+      "mensagens": 402
+    },
+    {
+      "id": "d2.play",
+      "funcao": "DK-01",
+      "nome": "PLAY\/PAUSE",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        11
+      ],
+      "numeros_hex": [
+        "0x0B"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x0B",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x0B",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.cue",
+      "funcao": "DK-02",
+      "nome": "CUE",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        12
+      ],
+      "numeros_hex": [
+        "0x0C"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x0C",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x0C",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.sync",
+      "funcao": "DK-03",
+      "nome": "SYNC",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        88
+      ],
+      "numeros_hex": [
+        "0x58"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x58",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x58",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.tempo",
+      "funcao": "DK-04",
+      "nome": "TEMPO",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        0,
+        32
+      ],
+      "numeros_hex": [
+        "0x00",
+        "0x20"
+      ],
+      "grosso": 0,
+      "fino": 32,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 578
+    },
+    {
+      "id": "d2.keylock",
+      "funcao": "DK-05",
+      "nome": "KEY LOCK",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        26
+      ],
+      "numeros_hex": [
+        "0x1A"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x1A",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x1A",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.autoloop",
+      "funcao": "DK-06",
+      "nome": "AUTO LOOP",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        20
+      ],
+      "numeros_hex": [
+        "0x14"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x14",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x14",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.metade",
+      "funcao": "DK-06",
+      "nome": "1\/2X",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        18
+      ],
+      "numeros_hex": [
+        "0x12"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x12",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x12",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.dobro",
+      "funcao": "DK-06",
+      "nome": "2X",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        19
+      ],
+      "numeros_hex": [
+        "0x13"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x13",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x13",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.load",
+      "funcao": "DK-07",
+      "nome": "LOAD",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 7,
+      "numeros": [
+        71
+      ],
+      "numeros_hex": [
+        "0x47"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x96",
+        "0x47",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x96",
+        "0x47",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "d2.jog.toque",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (toque no topo)",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        35
+      ],
+      "numeros_hex": [
+        "0x23"
+      ],
+      "faixa": {
+        "min": 63,
+        "max": 65
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -1,
+        "max": 1
+      },
+      "mensagens": 9
+    },
+    {
+      "id": "d2.jog.topo",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (giro pelo topo)",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        35
+      ],
+      "numeros_hex": [
+        "0x23"
+      ],
+      "faixa": {
+        "min": 62,
+        "max": 66
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -2,
+        "max": 2
+      },
+      "mensagens": 618
+    },
+    {
+      "id": "d2.jog.borda",
+      "funcao": "JG-01\/JG-02",
+      "nome": "Jog (giro pela borda)",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        33
+      ],
+      "numeros_hex": [
+        "0x21"
+      ],
+      "faixa": {
+        "min": 62,
+        "max": 67
+      },
+      "centro": 64,
+      "desvio": {
+        "min": -2,
+        "max": 3
+      },
+      "mensagens": 1048
+    },
+    {
+      "id": "m1.trim",
+      "funcao": "MX-01",
+      "nome": "TRIM",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        4,
+        36
+      ],
+      "numeros_hex": [
+        "0x04",
+        "0x24"
+      ],
+      "grosso": 4,
+      "fino": 36,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 424
+    },
+    {
+      "id": "m1.hi",
+      "funcao": "MX-02",
+      "nome": "EQ HI",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        7,
+        39
+      ],
+      "numeros_hex": [
+        "0x07",
+        "0x27"
+      ],
+      "grosso": 7,
+      "fino": 39,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 286
+    },
+    {
+      "id": "m1.mid",
+      "funcao": "MX-02",
+      "nome": "EQ MID",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        11,
+        43
+      ],
+      "numeros_hex": [
+        "0x0B",
+        "0x2B"
+      ],
+      "grosso": 11,
+      "fino": 43,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 376
+    },
+    {
+      "id": "m1.low",
+      "funcao": "MX-02",
+      "nome": "EQ LOW",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        15,
+        47
+      ],
+      "numeros_hex": [
+        "0x0F",
+        "0x2F"
+      ],
+      "grosso": 15,
+      "fino": 47,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 300
+    },
+    {
+      "id": "m1.filter",
+      "funcao": "MX-03",
+      "nome": "FILTER",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 7,
+      "numeros": [
+        23,
+        55
+      ],
+      "numeros_hex": [
+        "0x17",
+        "0x37"
+      ],
+      "grosso": 23,
+      "fino": 55,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 354
+    },
+    {
+      "id": "m1.fader",
+      "funcao": "MX-04",
+      "nome": "Fader de canal",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 1,
+      "numeros": [
+        19,
+        51
+      ],
+      "numeros_hex": [
+        "0x13",
+        "0x33"
+      ],
+      "grosso": 19,
+      "fino": 51,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 182
+    },
+    {
+      "id": "m1.cuefone",
+      "funcao": "MX-09",
+      "nome": "CUE (fone)",
+      "deck": 1,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 1,
+      "numeros": [
+        84
+      ],
+      "numeros_hex": [
+        "0x54"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x90",
+        "0x54",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x90",
+        "0x54",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "m2.trim",
+      "funcao": "MX-01",
+      "nome": "TRIM",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        4,
+        36
+      ],
+      "numeros_hex": [
+        "0x04",
+        "0x24"
+      ],
+      "grosso": 4,
+      "fino": 36,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 332
+    },
+    {
+      "id": "m2.hi",
+      "funcao": "MX-02",
+      "nome": "EQ HI",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        7,
+        39
+      ],
+      "numeros_hex": [
+        "0x07",
+        "0x27"
+      ],
+      "grosso": 7,
+      "fino": 39,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 498
+    },
+    {
+      "id": "m2.mid",
+      "funcao": "MX-02",
+      "nome": "EQ MID",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        11,
+        43
+      ],
+      "numeros_hex": [
+        "0x0B",
+        "0x2B"
+      ],
+      "grosso": 11,
+      "fino": 43,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 304
+    },
+    {
+      "id": "m2.low",
+      "funcao": "MX-02",
+      "nome": "EQ LOW",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        15,
+        47
+      ],
+      "numeros_hex": [
+        "0x0F",
+        "0x2F"
+      ],
+      "grosso": 15,
+      "fino": 47,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 346
+    },
+    {
+      "id": "m2.filter",
+      "funcao": "MX-03",
+      "nome": "FILTER",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 7,
+      "numeros": [
+        24,
+        56
+      ],
+      "numeros_hex": [
+        "0x18",
+        "0x38"
+      ],
+      "grosso": 24,
+      "fino": 56,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 354
+    },
+    {
+      "id": "m2.fader",
+      "funcao": "MX-04",
+      "nome": "Fader de canal",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 2,
+      "numeros": [
+        19,
+        51
+      ],
+      "numeros_hex": [
+        "0x13",
+        "0x33"
+      ],
+      "grosso": 19,
+      "fino": 51,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 174
+    },
+    {
+      "id": "m2.cuefone",
+      "funcao": "MX-09",
+      "nome": "CUE (fone)",
+      "deck": 2,
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 2,
+      "numeros": [
+        84
+      ],
+      "numeros_hex": [
+        "0x54"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x91",
+        "0x54",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x91",
+        "0x54",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "m.crossfader",
+      "funcao": "MX-05",
+      "nome": "Crossfader",
+      "deck": "mixer",
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "continuo_14",
+      "mensagem": "controle",
+      "canal": 7,
+      "numeros": [
+        31,
+        63
+      ],
+      "numeros_hex": [
+        "0x1F",
+        "0x3F"
+      ],
+      "grosso": 31,
+      "fino": 63,
+      "faixa": {
+        "min": 0,
+        "max": 16383
+      },
+      "mensagens": 1812
+    },
+    {
+      "id": "m.mastercue",
+      "funcao": "MX-08",
+      "nome": "MASTER CUE",
+      "deck": "mixer",
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "botao",
+      "mensagem": "nota",
+      "canal": 7,
+      "numeros": [
+        91
+      ],
+      "numeros_hex": [
+        "0x5B"
+      ],
+      "faixa": {
+        "min": 0,
+        "max": 127
+      },
+      "bytes_liga": [
+        "0x96",
+        "0x5B",
+        "0x7F"
+      ],
+      "bytes_desliga": [
+        "0x96",
+        "0x5B",
+        "0x00"
+      ],
+      "mensagens": 2,
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "m.browse",
+      "funcao": "LB-05",
+      "nome": "BROWSE",
+      "deck": "mixer",
+      "passo": "captura",
+      "estado": "capturado",
+      "tipo": "relativo",
+      "mensagem": "controle",
+      "canal": 7,
+      "numeros": [
+        64
+      ],
+      "numeros_hex": [
+        "0x40"
+      ],
+      "faixa": {
+        "min": 1,
+        "max": 127
+      },
+      "centro": 0,
+      "desvio": {
+        "min": -1,
+        "max": 1
+      },
+      "mensagens": 16
+    },
+    {
+      "id": "m.masterlevel",
+      "funcao": "MX-06",
+      "nome": "MASTER LEVEL",
+      "deck": "mixer",
+      "passo": "volume",
+      "estado": "respondido",
+      "mandou_midi": true,
+      "mensagens": 396,
+      "fontes": [
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 13,
+          "numero_hex": "0x0D"
+        },
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 45,
+          "numero_hex": "0x2D"
+        },
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 8,
+          "numero_hex": "0x08"
+        },
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 40,
+          "numero_hex": "0x28"
+        }
+      ],
+      "volume_mudou_sem_o_app": true
+    },
+    {
+      "id": "m.fonelevel",
+      "funcao": "MX-07",
+      "nome": "HEADPHONES LEVEL",
+      "deck": "mixer",
+      "passo": "volume",
+      "estado": "respondido",
+      "mandou_midi": true,
+      "mensagens": 270,
+      "fontes": [
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 13,
+          "numero_hex": "0x0D"
+        },
+        {
+          "mensagem": "controle",
+          "canal": 7,
+          "numero": 45,
+          "numero_hex": "0x2D"
+        }
+      ],
+      "volume_mudou_sem_o_app": true
+    },
+    {
+      "id": "m1.nivel",
+      "funcao": "MX-10",
+      "nome": "LEDs CHANNEL LEVEL",
+      "deck": 1,
+      "passo": "luz_nivel",
+      "estado": "pendente",
+      "luz": {
+        "estado": "pendente"
+      }
+    },
+    {
+      "id": "m2.nivel",
+      "funcao": "MX-10",
+      "nome": "LEDs CHANNEL LEVEL",
+      "deck": 2,
+      "passo": "luz_nivel",
+      "estado": "pendente",
+      "luz": {
+        "estado": "pendente"
+      }
+    }
+  ],
+  "jog": [
+    {
+      "deck": 1,
+      "estado": "capturado",
+      "voltas": [
+        {
+          "sentido_pedido": "horario",
+          "passos": -835,
+          "mensagens": 849,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "horario",
+          "passos": 820,
+          "mensagens": 826,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "horario",
+          "passos": 843,
+          "mensagens": 851,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -895,
+          "mensagens": 909,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -813,
+          "mensagens": 813,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -805,
+          "mensagens": 811,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 1,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        }
+      ],
+      "borda_difere_do_topo": true
+    },
+    {
+      "deck": 2,
+      "estado": "capturado",
+      "voltas": [
+        {
+          "sentido_pedido": "horario",
+          "passos": 800,
+          "mensagens": 809,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "horario",
+          "passos": 790,
+          "mensagens": 800,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "horario",
+          "passos": 787,
+          "mensagens": 797,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -792,
+          "mensagens": 792,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -817,
+          "mensagens": 819,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        },
+        {
+          "sentido_pedido": "anti_horario",
+          "passos": -758,
+          "mensagens": 757,
+          "fonte": {
+            "mensagem": "controle",
+            "canal": 2,
+            "numero": 33,
+            "numero_hex": "0x21"
+          },
+          "centro": 64
+        }
+      ],
+      "borda_difere_do_topo": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+T4 relatorio iniciado em 2026-12-10T22:16:55.709576
+T4 T4 mapa MIDI da DDJ-SB3; 41 controles na captura guiada, 45 na lista
+T4 conexao: SB3 conectada como MIDI (Pioneer DJ Corporation DDJ-SB3)
+T4 captura d1.play DK-01 PLAY/PAUSE deck 1: botão (liga e desliga): nota canal 1 n 0x0B, faixa 0 a 127 (2 msgs)
+T4 captura d1.cue DK-02 CUE deck 1: botão (liga e desliga): nota canal 1 n 0x0C, faixa 0 a 127 (2 msgs)
+T4 captura d1.sync DK-03 SYNC deck 1: botão (liga e desliga): nota canal 1 n 0x58, faixa 0 a 127 (2 msgs)
+T4 captura d1.tempo DK-04 TEMPO deck 1: contínuo de 14 bits: grosso controle canal 1 n 0x00, fino n 0x20, faixa 0 a 16383 (524 msgs)
+T4 captura d1.keylock DK-05 KEY LOCK deck 1: botão (liga e desliga): nota canal 1 n 0x1A, faixa 0 a 127 (2 msgs)
+T4 captura d1.autoloop DK-06 AUTO LOOP deck 1: botão (liga e desliga): nota canal 1 n 0x14, faixa 0 a 127 (2 msgs)
+T4 captura d1.metade DK-06 1/2X deck 1: botão (liga e desliga): nota canal 1 n 0x12, faixa 0 a 127 (2 msgs)
+T4 captura d1.dobro DK-06 2X deck 1: botão (liga e desliga): nota canal 1 n 0x13, faixa 0 a 127 (2 msgs)
+T4 captura d1.load DK-07 LOAD deck 1: botão (liga e desliga): nota canal 7 n 0x46, faixa 0 a 127 (2 msgs)
+T4 captura d1.jog.toque JG-01/JG-02 Jog (toque no topo) deck 1: relativo: controle canal 1 n 0x23, faixa 63 a 65, centro 0x40, desvios -1 a 1 (6 msgs); 3 intrusa(s) descartada(s)
+T4 captura d1.jog.topo JG-01/JG-02 Jog (giro pelo topo) deck 1: relativo: controle canal 1 n 0x23, faixa 63 a 65, centro 0x40, desvios -1 a 1 (433 msgs); 4 intrusa(s) descartada(s)
+T4 captura d1.jog.borda JG-01/JG-02 Jog (giro pela borda) deck 1: relativo: controle canal 1 n 0x21, faixa 63 a 65, centro 0x40, desvios -1 a 1 (402 msgs)
+T4 captura d2.play DK-01 PLAY/PAUSE deck 2: botão (liga e desliga): nota canal 2 n 0x0B, faixa 0 a 127 (2 msgs)
+T4 captura d2.cue DK-02 CUE deck 2: botão (liga e desliga): nota canal 2 n 0x0C, faixa 0 a 127 (2 msgs)
+T4 captura d2.sync DK-03 SYNC deck 2: botão (liga e desliga): nota canal 2 n 0x58, faixa 0 a 127 (2 msgs)
+T4 captura d2.tempo DK-04 TEMPO deck 2: contínuo de 14 bits: grosso controle canal 2 n 0x00, fino n 0x20, faixa 0 a 16383 (578 msgs)
+T4 captura d2.keylock DK-05 KEY LOCK deck 2: botão (liga e desliga): nota canal 2 n 0x1A, faixa 0 a 127 (2 msgs)
+T4 captura d2.autoloop DK-06 AUTO LOOP deck 2: botão (liga e desliga): nota canal 2 n 0x14, faixa 0 a 127 (2 msgs)
+T4 captura d2.metade DK-06 1/2X deck 2: botão (liga e desliga): nota canal 2 n 0x12, faixa 0 a 127 (2 msgs)
+T4 captura d2.dobro DK-06 2X deck 2: botão (liga e desliga): nota canal 2 n 0x13, faixa 0 a 127 (2 msgs)
+T4 captura d2.load DK-07 LOAD deck 2: botão (liga e desliga): nota canal 7 n 0x47, faixa 0 a 127 (2 msgs)
+T4 captura d2.jog.toque JG-01/JG-02 Jog (toque no topo) deck 2: relativo: controle canal 2 n 0x23, faixa 63 a 65, centro 0x40, desvios -1 a 1 (9 msgs); 3 intrusa(s) descartada(s)
+T4 captura d2.jog.topo JG-01/JG-02 Jog (giro pelo topo) deck 2: relativo: controle canal 2 n 0x23, faixa 62 a 66, centro 0x40, desvios -2 a 2 (618 msgs); 4 intrusa(s) descartada(s)
+T4 captura d2.jog.borda JG-01/JG-02 Jog (giro pela borda) deck 2: relativo: controle canal 2 n 0x21, faixa 62 a 67, centro 0x40, desvios -2 a 3 (1048 msgs)
+T4 captura m1.trim MX-01 TRIM canal 1: contínuo de 14 bits: grosso controle canal 1 n 0x04, fino n 0x24, faixa 0 a 16383 (424 msgs)
+T4 captura m1.hi MX-02 EQ HI canal 1: contínuo de 14 bits: grosso controle canal 1 n 0x07, fino n 0x27, faixa 0 a 16383 (286 msgs)
+T4 captura m1.mid MX-02 EQ MID canal 1: contínuo de 14 bits: grosso controle canal 1 n 0x0B, fino n 0x2B, faixa 0 a 16383 (376 msgs)
+T4 captura m1.low MX-02 EQ LOW canal 1: contínuo de 14 bits: grosso controle canal 1 n 0x0F, fino n 0x2F, faixa 0 a 16383 (300 msgs); 14 intrusa(s) descartada(s)
+T4 captura m1.filter MX-03 FILTER canal 1: contínuo de 14 bits: grosso controle canal 7 n 0x17, fino n 0x37, faixa 0 a 16383 (354 msgs)
+T4 captura m1.fader MX-04 Fader de canal canal 1: contínuo de 14 bits: grosso controle canal 1 n 0x13, fino n 0x33, faixa 0 a 16383 (182 msgs)
+T4 captura m1.cuefone MX-09 CUE (fone) canal 1: botão (liga e desliga): nota canal 1 n 0x54, faixa 0 a 127 (2 msgs)
+T4 captura m2.trim MX-01 TRIM canal 2: contínuo de 14 bits: grosso controle canal 2 n 0x04, fino n 0x24, faixa 0 a 16383 (332 msgs); 2 intrusa(s) descartada(s)
+T4 captura m2.hi MX-02 EQ HI canal 2: contínuo de 14 bits: grosso controle canal 2 n 0x07, fino n 0x27, faixa 0 a 16383 (498 msgs)
+T4 captura m2.mid MX-02 EQ MID canal 2: contínuo de 14 bits: grosso controle canal 2 n 0x0B, fino n 0x2B, faixa 0 a 16383 (304 msgs)
+T4 captura m2.low MX-02 EQ LOW canal 2: contínuo de 14 bits: grosso controle canal 2 n 0x0F, fino n 0x2F, faixa 0 a 16383 (346 msgs)
+T4 captura m2.filter MX-03 FILTER canal 2: contínuo de 14 bits: grosso controle canal 7 n 0x18, fino n 0x38, faixa 0 a 16383 (354 msgs)
+T4 captura m2.fader MX-04 Fader de canal canal 2: contínuo de 14 bits: grosso controle canal 2 n 0x13, fino n 0x33, faixa 0 a 16383 (174 msgs)
+T4 captura m2.cuefone MX-09 CUE (fone) canal 2: botão (liga e desliga): nota canal 2 n 0x54, faixa 0 a 127 (2 msgs)
+T4 captura m.crossfader MX-05 Crossfader mixer: contínuo de 14 bits: grosso controle canal 7 n 0x1F, fino n 0x3F, faixa 0 a 16383 (1812 msgs)
+T4 captura m.mastercue MX-08 MASTER CUE mixer: botão (liga e desliga): nota canal 7 n 0x5B, faixa 0 a 127 (2 msgs)
+T4 captura m.browse LB-05 BROWSE mixer: relativo: controle canal 7 n 0x40, faixa 1 a 127, centro 0x00, desvios -1 a 1 (16 msgs)
+T4 jog deck 1 volta 1 (horario): -835 passos em 849 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 1 volta 2 (horario): 820 passos em 826 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 1 volta 3 (horario): 843 passos em 851 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 1 volta 4 (anti_horario): -895 passos em 909 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 1 volta 5 (anti_horario): -813 passos em 813 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 1 volta 6 (anti_horario): -805 passos em 811 msgs, fonte controle canal 1 n 0x21
+T4 jog deck 2 volta 1 (horario): 800 passos em 809 msgs, fonte controle canal 2 n 0x21
+T4 jog deck 2 volta 2 (horario): 790 passos em 800 msgs, fonte controle canal 2 n 0x21
+T4 jog deck 2 volta 3 (horario): 787 passos em 797 msgs, fonte controle canal 2 n 0x21
+T4 jog deck 2 volta 4 (anti_horario): -792 passos em 792 msgs, fonte controle canal 2 n 0x21
+T4 jog deck 2 volta 5 (anti_horario): -817 passos em 819 msgs, fonte controle canal 2 n 0x21
+T4 jog deck 2 volta 6 (anti_horario): -758 passos em 757 msgs, fonte controle canal 2 n 0x21
+T4 luzes: 21 a testar
+T4 luzes: 21 a testar
+T4 luzes: 21 a testar
+T4 volume MX-06 MASTER LEVEL: mandou MIDI sim (648 msgs: controle canal 7 n 0x08, controle canal 7 n 0x28); volume mudou sem o app: sim (tom estava desligado)
+T4 volumes: abrir tom: AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 516 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T4 volume MX-07 HEADPHONES LEVEL: mandou MIDI sim (716 msgs: controle canal 7 n 0x0D, controle canal 7 n 0x2D, controle canal 7 n 0x08, controle canal 7 n 0x28); volume mudou sem o app: sim
+T4 volume MX-06 MASTER LEVEL: mandou MIDI sim (250 msgs: controle canal 7 n 0x0D, controle canal 7 n 0x2D); volume mudou sem o app: sim
+T4 volume MX-07 HEADPHONES LEVEL: mandou MIDI sim (262 msgs: controle canal 7 n 0x0D, controle canal 7 n 0x2D); volume mudou sem o app: sim
+T4 volume MX-06 MASTER LEVEL: mandou MIDI sim (396 msgs: controle canal 7 n 0x0D, controle canal 7 n 0x2D, controle canal 7 n 0x08, controle canal 7 n 0x28); volume mudou sem o app: sim
+T4 volume MX-07 HEADPHONES LEVEL: mandou MIDI sim (270 msgs: controle canal 7 n 0x0D, controle canal 7 n 0x2D); volume mudou sem o app: sim
+T4 volumes: tom desligado

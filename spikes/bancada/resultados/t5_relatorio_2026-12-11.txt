@@ -1,0 +1,44 @@
+T5 ===== sessao 2026-12-11 15:05:14 =====
+T5 motor: motor pronto: Bungee 0.0.0, Signalsmith; fatia max 2048 quadros
+T5 saida (USB-Audio - DDJ-SB3): AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 575 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T5 pedaco real: 882 quadros
+T5 saida fechada: saiu da tela (decks parados, faixas mantidas)
+T5 saida (USB-Audio - DDJ-SB3): AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 575 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T5 pedaco real: 882 quadros
+T5 saida fechada: saiu da tela (decks parados, faixas mantidas)
+T5 carga deck A: Six O Six - Original Mix.m4a | 366,5 s, 2 canais, 61,7 MB | carga 10709 ms (decodificação 10635 ms, c2.android.inproc.aac.decoder)
+T5 saida (USB-Audio - DDJ-SB3): AAudio aberto: compartilhado, desempenho normal, MMAP nao | 44100 Hz, 4 canais, dispositivo 575 | placa 44100 Hz, 4 canais | pedaco 882 quadros, burst 882, buffer 3528, capacidade 3528
+T5 pedaco real: 882 quadros
+T5 carga deck B: 01 Nodding Dog - Original Mix.m4a | 371,7 s, 2 canais, 62,5 MB | carga 2217 ms (decodificação 2142 ms, c2.android.inproc.aac.decoder)
+T5 deck A: tocar (Desligado, 0,0%)
+T5 esforco Bungee: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Bungee: cancelado (cancelado pelo usuário) aos 18,2 s, sem resultado
+T5 esforco Signalsmith: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Signalsmith: cancelado (cancelado pelo usuário) aos 19,0 s, sem resultado
+T5 deck B: tocar (Desligado, 0,0%)
+T5 esforco Bungee: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 esforco Bungee: cancelado (cancelado pelo usuário) aos 27,1 s, sem resultado
+T5 esforco Signalsmith: inicio (60 s, deck A varre de -8% a +8%, deck B em oposicao)
+T5 painel:
+T5 Tempo por pedaço, A+B (últimos 2,0 s, 100 pedaços)
+T5   média 3,15 ms (15,7%) | p99 6,94 ms (34,7%) | máx 7,07 ms (35,4%)
+T5   pedaço 882 quadros = 20,00 ms | acima do pedaço: 0
+T5   deck A 1,60 ms | deck B 1,54 ms (média por pedaço)
+T5   máximo exato desde o último zerar: 7,07 ms
+T5 Falhas de áudio: 0 | latência da saída (AAudio): 167 ms
+T5 Latência deck A (Signalsmith): 120,00 ms (5292 quadros)
+T5 Latência deck B (Signalsmith): 120,00 ms (5292 quadros)
+T5 Memória das faixas: 124,2 MB | carga A: 10709 ms | carga B: 2217 ms
+T5 esforco Signalsmith: cancelado (cancelado pelo usuário) aos 14,9 s, sem resultado
+T5 painel:
+T5 Tempo por pedaço, A+B (últimos 2,0 s, 102 pedaços)
+T5   média 1,44 ms (7,2%) | p99 5,57 ms (27,9%) | máx 5,89 ms (29,5%)
+T5   pedaço 882 quadros = 20,00 ms | acima do pedaço: 0
+T5   deck A 0,72 ms | deck B 0,71 ms (média por pedaço)
+T5   máximo exato desde o último zerar: 7,07 ms
+T5 Falhas de áudio: 0 | latência da saída (AAudio): 195 ms
+T5 Latência deck A (Desligado): sem biblioteca
+T5 Latência deck B (Desligado): sem biblioteca
+T5 Memória das faixas: 124,2 MB | carga A: 10709 ms | carga B: 2217 ms
+T5 deck A: tocar (Desligado, 0,0%)
+T5 saida fechada: saiu da tela (decks parados, faixas mantidas)
