@@ -10,6 +10,8 @@ android {
 
     defaultConfig {
         minSdk = 36
+        // PosicaoDeck e a ponte nativa precisam sobreviver à minificação do app.
+        consumerProguardFiles("consumer-rules.pro")
         ndk {
             abiFilters += "arm64-v8a"
         }
