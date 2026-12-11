@@ -87,6 +87,8 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/INSUMOS.md` | Pesquisa de insumos: o que o pendrive mostrou, bibliotecas, licenças, riscos e a pergunta que cada teste responde |
 | `spikes/` | Código de teste, uma pasta por teste (D14). `sb3-4ch` é o teste dos 4 canais de 08/12; `sb3-latencia`, o de latência de 09/12; `bancada` é o projeto Gradle com os testes T2 a T5, mantido como laboratório (D25), com os relatórios de cada sessão em `bancada/resultados` |
 | `instrucoes/` | Instruções do Codinho da rodada em curso. Fora do Git e apagadas no fechamento (D31) |
+| `graphify-out/` | Grafo do código, gerado pelo graphify no fechamento de cada rodada (D33). Entram no Git o relatório, o grafo e o HTML |
+| `.graphifyignore` | Escopo do grafo: o que fica de fora além do `.gitignore` |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
 A estrutura de código entra aqui junto com o primeiro esqueleto do app.
@@ -115,7 +117,6 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 - O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. Os testes pedem que ele fique fora e os canais saem separados; falta confirmar que foi o pedido que resolveu.
 - Formato do grid do Serato não é publicado pelo fabricante: a leitura se apoia em documentação da comunidade (D06).
 - Pareamento sem fio definitivo; suspeita de bloqueio pelo antivírus, não confirmada.
-- Grafo do código (graphify): entra com o primeiro código do app.
 
 ## Fontes
 

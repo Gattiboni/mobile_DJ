@@ -1,0 +1,27 @@
+# Escopo do grafo (graphify). Sintaxe de .gitignore; soma-se ao .gitignore, só exclui.
+# Padrões ancorados na raiz (barra inicial).
+#
+# O grafo do fechamento de rodada é só de código (leitura local, sem chamada de API):
+# documento, PDF e imagem ficam fora pelo modo code-only do graphify, não por este arquivo.
+
+# Mensagem de commit temporária do fechamento de rodada (.txt é doc para o graphify)
+/commit-msg.txt
+
+# Log, não conhecimento: cresce toda rodada e viraria dezenas de nós minúsculos
+/docs/CHANGELOG.md
+
+# Instruções do agente de código: efêmeras, apagadas no fechamento (D31)
+/instrucoes/
+
+# Mock da tela: referência visual, não código do sistema (D17)
+/docs/mobile_DJ_mock_v0.1.html
+
+# Relatórios brutos das sessões de teste e arquivos de teste copiados do pendrive
+/spikes/bancada/resultados/
+/spikes/bancada/app/src/test/resources/
+
+# Saída de build e código de terceiros baixado na compilação (D25)
+build/
+.cxx/
+.gradle/
+.kotlin/

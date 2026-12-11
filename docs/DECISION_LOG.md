@@ -310,3 +310,12 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** Nas palavras do Alan: ele tem cerca de 6 minutos para escolher e sincronizar a próxima faixa, e faixa acima de 8 minutos é rara na biblioteca dele.
 **Relações.** detalha D21 (faixa inteira na memória) · herda D11 (data fixa, com corte de escopo)
 **Responsável.** Alan. **Status.** Vigente.
+
+## D33 — 11/12/2026 · Grafo do código versionado desde a bancada
+
+**Contexto.** O plano previa ligar o grafo junto com o esqueleto do app. A bancada trouxe o primeiro código de verdade, incluindo os leitores do Serato e o decodificador, que vão migrar para o app, e a etapa 6 terá agentes trabalhando em paralelo.
+**Alternativas.** (a) esperar o esqueleto do app; (b) ligar agora, sobre o código de teste.
+**Decisão.** (b). O grafo é só de código, gerado localmente e sem chamada de API, e entra no mesmo commit do código que o motivou. O escopo fica em `.graphifyignore`. No fechamento de cada rodada rodam `graphify extract . --code-only --force` e `graphify cluster-only . --no-label` antes do `git add`. Entram no Git `GRAPH_REPORT.md`, `graph.json` e `graph.html`.
+**Racional.** O coordenador e os subagentes consultam o grafo para saber o que já existe e o que uma mudança afeta, sem reler o repositório inteiro. Ligar antes do contrato deixa o hábito pronto quando o app nascer.
+**Relações.** detalha D13 (ambiente) · detalha D31 (o que o agente consulta) · revisa D15 (o grafo entra antes do esqueleto, e não junto)
+**Responsável.** Alan. **Status.** Vigente.
