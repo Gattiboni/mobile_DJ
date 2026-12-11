@@ -169,4 +169,34 @@ class SaidaLuzesTest {
         assertTrue(MensagemMidi(0xB1, 0x02, 0) in msgs)
         assertTrue(s.desejar(apagadas).isEmpty()) // já está tudo apagado
     }
+
+    @Test
+    fun voltaDepoisDeApagarReimpoeOEstadoDoAppComAsApagadas() {
+        // Correções 1, item 3: o app sai da frente (apaga tudo, fecha as portas) e volta sem que o
+        // controle publique retrato novo. A reimposição manda o estado do app, não o apagado.
+        val l = luzes(d1 = LuzesDeck(keyLock = true, nivel = 0.5f), d2 = LuzesDeck(keyLock = true), masterCue = true)
+        s.desejar(l)
+        s.apagarTudo()
+        s.esquecer()
+        relogio.agora += 1_000L
+        val tudo = s.reenviarTudo()
+        assertEquals("todas as luzes e as duas escadas", 17, tudo.size)
+        assertTrue(MensagemMidi(0x96, 0x5B, 127) in tudo) // MASTER CUE aceso
+        assertTrue(MensagemMidi(0x90, 0x1A, 127) in tudo) // KEY LOCK 1
+        assertTrue(MensagemMidi(0x91, 0x1A, 127) in tudo) // KEY LOCK 2
+        assertTrue(MensagemMidi(0xB0, 0x02, 64) in tudo) // escada 1
+        assertTrue("as apagadas também vão", MensagemMidi(0x90, 0x0B, 0) in tudo)
+        assertTrue(MensagemMidi(0xB1, 0x02, 0) in tudo)
+    }
+
+    @Test
+    fun luzesDesejadasSemSb3SaemInteirasQuandoElaEntra() {
+        // O app deseja antes de a SB3 estar conectada (nada sai); quando ela entra, vai tudo,
+        // sem presumir o que a SB3 guardou da sessão anterior.
+        s.desejar(luzes(masterCue = true))
+        s.desejar(apagadas) // master saiu do fone, ainda sem SB3
+        val tudo = s.reenviarTudo()
+        assertEquals(17, tudo.size)
+        assertTrue(MensagemMidi(0x96, 0x5B, 0) in tudo)
+    }
 }

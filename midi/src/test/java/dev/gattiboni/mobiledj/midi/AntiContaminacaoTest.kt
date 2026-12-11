@@ -83,4 +83,17 @@ class AntiContaminacaoTest {
         assertTrue(MensagemMidi(0xB0 or c(0), n(0x02), 0x50) in msgs) // escada 1 no máximo do mapa
         assertTrue(msgs.none { it.status == 0x90 || it.status == 0x91 || it.status == 0x96 })
     }
+
+    @Test
+    fun reimposicaoDepoisDeApagarSoUsaOMapa() {
+        val s = SaidaLuzes(embaralhado, RelogioFalso(t))
+        s.desejar(Luzes(decks = listOf(LuzesDeck(keyLock = true), LuzesDeck()), masterCue = true))
+        assertTrue(s.apagarTudo().all { it.dado2 == 0x11 || it.status and 0xF0 == 0xB0 })
+        s.esquecer()
+        val tudo = s.reenviarTudo()
+        assertTrue(MensagemMidi(0x90 or c(6), n(0x5B), 0x33) in tudo) // MASTER CUE aceso
+        assertTrue(MensagemMidi(0x90 or c(0), n(0x1A), 0x33) in tudo) // KEY LOCK 1 aceso
+        assertTrue(MensagemMidi(0x90 or c(1), n(0x1A), 0x11) in tudo) // KEY LOCK 2 apagado
+        assertTrue(tudo.none { it.status == 0x90 || it.status == 0x91 || it.status == 0x96 })
+    }
 }

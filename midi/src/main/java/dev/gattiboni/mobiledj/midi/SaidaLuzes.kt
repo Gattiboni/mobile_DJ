@@ -69,7 +69,11 @@ class SaidaLuzes(
         ultimoEnvioEscada.fill(null)
     }
 
-    /** Saindo do app: todas as luzes apagadas e as escadas em zero, sem limite. */
+    /**
+     * Saindo do app: todas as luzes apagadas e as escadas em zero, sem limite. As desejadas ficam
+     * guardadas: na volta, [reenviarTudo] reimpõe o estado do app, e não o apagado (o controle só
+     * publica retrato novo quando algo muda, então ninguém as mandaria de novo).
+     */
     fun apagarTudo(): List<MensagemMidi> {
         val saida = ArrayList<MensagemMidi>()
         val agora = relogioNs()
@@ -78,7 +82,6 @@ class SaidaLuzes(
             saida += registrar(Protocolo.CONTROLE or e.canal, e.numero, 0)
             ultimoEnvioEscada[i] = agora
         }
-        desejadas = Luzes()
         return saida
     }
 

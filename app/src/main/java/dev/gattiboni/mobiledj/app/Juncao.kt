@@ -78,6 +78,10 @@ class Juncao(private val app: AppMobileDj) {
                 }
             }
         }
+        // As luzes do estado inicial: o controle só avisa quando algo muda, e a SB3 que entrar antes
+        // disso receberia as luzes de fábrica do `:midi` (KEY LOCK apagado, por exemplo). Antes de
+        // iniciar, a linha de controle ainda não publica: sem corrida com o ouvinte acima.
+        midi.acender(controle.retrato.luzes)
         controle.iniciar()
     }
 
