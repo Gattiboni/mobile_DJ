@@ -810,7 +810,8 @@ internal class Nucleo(
             andamentoEfetivo = ef,
             keyLock = d.keyLock,
             sync = d.sync,
-            bpmAtual = f?.grid?.let { it.bpm * ef },
+            // Contrato 1.1, §3.3: o visor não mexe com o jog; o empurrão só entra no andamentoEfetivo.
+            bpmAtual = f?.grid?.let { it.bpm * base(d) },
         )
     }
 

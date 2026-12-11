@@ -111,7 +111,10 @@ data class EstadoDeck(
     val andamentoEfetivo: Double = 1.0,
     val keyLock: Boolean = true,
     val sync: Boolean = false,
-    /** BPM original vezes o andamento efetivo. Nulo sem grid. */
+    /**
+     * BPM original vezes o andamento base: o do pitch ou o do sync, sem o empurrão do jog (o visor
+     * não mexe quando o jog gira). Nulo sem grid. O empurrão está só no [andamentoEfetivo].
+     */
     val bpmAtual: Double? = null,
 )
 

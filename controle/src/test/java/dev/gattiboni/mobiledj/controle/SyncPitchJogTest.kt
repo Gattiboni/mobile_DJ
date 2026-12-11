@@ -352,4 +352,56 @@ class JogTest {
         b.jog(Deck.UM, 1_000)
         assertEquals((f.quadros - 1).toDouble(), b.motor.posicao[0], 0.0)
     }
+
+    // ---- Correções 1, item 1 (contrato 1.1, §3.3): o visor de BPM não mexe com o jog.
+
+    /** Gira o jog do [deck] em várias velocidades e para; devolve os retratos publicados nesse tempo. */
+    private fun girarEParar(b: Bancada, deck: Deck): List<Retrato> {
+        val desde = b.publicados.size
+        b.jog(deck, 1) // um passo avulso
+        b.agora += Afinar.JOG_JANELA_NS / 4
+        b.tique()
+        b.jog(deck, 15)
+        b.agora += Afinar.JOG_JANELA_NS / 4
+        b.jog(deck, -40)
+        b.tique()
+        b.agora += Afinar.JOG_JANELA_NS
+        b.tique()
+        return b.publicados.drop(desde)
+    }
+
+    @Test
+    fun jg01_visorDeBpmFicaParadoComOJogGirandoSemSync() {
+        val b = Bancada()
+        b.carregar()
+        b.pitch(Deck.UM, 0.75f) // +4%
+        b.play()
+        val visor = b.deck(Deck.UM).bpmAtual!!
+        val base = b.deck(Deck.UM).andamentoEfetivo
+        assertEquals(BPM_A * 1.04, visor, 1e-9)
+        val durante = girarEParar(b, Deck.UM)
+        assertTrue("o empurrão mexeu no andamento", durante.any { it.deck(Deck.UM).andamentoEfetivo != base })
+        assertTrue("o motor recebeu o empurrão", b.motor.comandos.count { it == "andamento(UM)" } > 2)
+        for (r in durante) assertEquals("visor em todo retrato", visor, r.deck(Deck.UM).bpmAtual!!, 0.0)
+        assertEquals(visor, b.deck(Deck.UM).bpmAtual!!, 0.0)
+    }
+
+    @Test
+    fun jg01_visorDeBpmFicaParadoComOJogGirandoComSync() {
+        val b = doisDecksTocando()
+        b.sync(Deck.UM)
+        val visor1 = b.deck(Deck.UM).bpmAtual!!
+        val visor2 = b.deck(Deck.DOIS).bpmAtual!!
+        val base1 = b.deck(Deck.UM).andamentoEfetivo
+        val base2 = b.deck(Deck.DOIS).andamentoEfetivo
+        assertEquals(BPM_B, visor1, 1e-9)
+        val durante = girarEParar(b, Deck.UM) + girarEParar(b, Deck.DOIS)
+        assertTrue(durante.any { it.deck(Deck.UM).andamentoEfetivo != base1 })
+        assertTrue(durante.any { it.deck(Deck.DOIS).andamentoEfetivo != base2 })
+        for (r in durante) {
+            assertEquals(visor1, r.deck(Deck.UM).bpmAtual!!, 0.0)
+            assertEquals(visor2, r.deck(Deck.DOIS).bpmAtual!!, 0.0)
+        }
+        assertTrue(b.deck(Deck.UM).sync)
+    }
 }
