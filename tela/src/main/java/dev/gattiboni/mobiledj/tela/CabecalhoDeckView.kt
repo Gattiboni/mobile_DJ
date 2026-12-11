@@ -91,7 +91,7 @@ class CabecalhoDeckView(
         pTom.textSize = t; pMeta.textSize = t; pMetaDim.textSize = t; pArtista.textSize = t
         pFlag.textSize = 0.85f * cqw; pFlag.letterSpacing = 0.05f
         pSituacao.textSize = 0.85f * cqw; pSituacao.letterSpacing = 0.08f
-        requestLayout()
+        geometria()
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {

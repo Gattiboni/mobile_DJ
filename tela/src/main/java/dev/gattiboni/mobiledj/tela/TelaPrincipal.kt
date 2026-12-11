@@ -86,14 +86,25 @@ class TelaPrincipal(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        ligado = true
         requestApplyInsets()
-        Choreographer.getInstance().postFrameCallback(aCadaQuadro)
+        ligar(windowVisibility == VISIBLE)
     }
 
     override fun onDetachedFromWindow() {
-        ligado = false
-        Choreographer.getInstance().removeFrameCallback(aCadaQuadro)
+        ligar(false)
         super.onDetachedFromWindow()
+    }
+
+    /** Fora da vista, o laço de quadros para. */
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        ligar(visibility == VISIBLE && isAttachedToWindow)
+    }
+
+    private fun ligar(sim: Boolean) {
+        if (sim == ligado) return
+        ligado = sim
+        val c = Choreographer.getInstance()
+        if (sim) c.postFrameCallback(aCadaQuadro) else c.removeFrameCallback(aCadaQuadro)
     }
 }
