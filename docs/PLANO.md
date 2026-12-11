@@ -1,6 +1,6 @@
 # Plano · mobile_DJ
 
-Versão 1.4, de 11/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fechou o teste de áudio (D24); a 1.3 fechou a etapa 3B, a bancada de testes (D25 a D32); a 1.4 fecha o contrato (D34) e junta as etapas 5, 6 e 7 numa rodada só, por decisão do Alan (D36).
+Versão 1.5, de 11/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fechou o teste de áudio (D24); a 1.3 fechou a etapa 3B, a bancada de testes (D25 a D32); a 1.4 fechou o contrato (D34) e juntou as etapas 5, 6 e 7 numa rodada só, por decisão do Alan (D36); a 1.5 fecha essa rodada, com a primeira versão do app tocando no tablet (D37 a D39), e abre o pente-fino.
 
 O escopo está em [`ESCOPO.md`](ESCOPO.md) e o porquê de cada escolha em [`DECISION_LOG.md`](DECISION_LOG.md). Este arquivo é a sequência de trabalho (D15), passo a passo, para acompanhar com ele aberto.
 
@@ -103,14 +103,31 @@ Objetivo: o documento que o Codinho e os agentes consultam. Duas metades: a list
 Decisão do Alan em 11/12: com o contrato fechado, o Codinho e os subagentes implementam o app inteiro de uma vez, e o primeiro teste no tablet já é com duas faixas, do começo ao fim, na controladora. As etapas 5, 6 e 7 abaixo ficam como referência do que a rodada cobre; o que der errado volta como correção.
 
 - [x] Instrução-mãe e uma instrução por trilha, em `instrucoes/` (Claude)
-- [ ] Fase A: esqueleto com os sete módulos e os tipos do contrato (Codinho)
-- [ ] Fase B: cinco trilhas em paralelo, cada uma no seu branch: motor, biblioteca e carga, MIDI, tela, controle (Codinho)
-- [ ] Fase C: junção, módulo do app, build, testes e um PR só (Codinho)
-- [ ] Diff e auditoria por de-para do PR (Claude)
-- [ ] Merge do PR, que é o commit humano (Alan)
-- [ ] Teste no tablet com a SB3: duas faixas do começo ao fim, função por função (Alan)
-- [ ] Correções e nova volta, até as 33 funções valerem (Codinho, Claude, Alan)
-- [ ] **Portão:** app tocando um set, papelada, commit (Alan)
+- [x] Fase A: esqueleto com os sete módulos e os tipos do contrato (Codinho)
+- [x] Fase B: cinco trilhas em paralelo, cada uma no seu branch: motor, biblioteca e carga, MIDI, tela, controle (Codinho)
+- [x] Fase C: junção, módulo do app, build, testes e um PR só (Codinho)
+- [x] Diff e auditoria por de-para do PR (Claude)
+- [x] Instalar do branch e testar no tablet com a SB3, antes do merge (D39): faixas tocadas e mixadas (Alan)
+- [x] Correções 1, no mesmo branch: visor de BPM sem o jog (D37), sync na carga (D38), luzes na abertura, manifesto (Codinho), com diff conferido (Claude) e β no tablet (Alan)
+- [x] Contrato 1.1 e escopo 1.6 (Claude)
+- [x] **Portão:** primeira versão tocando e mixando no tablet, papelada, merge do PR, que é o commit humano (Alan)
+
+As etapas 5, 6 e 7 abaixo foram cobertas por esta rodada e ficam só como registro; as caixas delas deixam de ser marcadas.
+
+## Pente-fino · o app tocando de verdade
+
+Objetivo: achar o que só aparece tocando uma ou duas horas seguidas. O Alan leva o tablet e a SB3 no fim de semana de 12 e 13/12, com uma playlist nova nos dois pendrives.
+
+- [ ] Tocar uma a duas horas e reportar tudo, na ordem em que aparecer (Alan)
+- [ ] No mesmo uso: crate novo aparecendo, ordem dos crates contra o Serato, bateria, falhas de áudio, faixa em 48 kHz (Alan)
+- [ ] Correções 2, com o que o uso mostrar e com o que já está na fila (Codinho):
+  - app sem caminho para as luzes quando outro app segura a porta da SB3: tentar de novo ou avisar na tela
+  - falha num envio de luz abandona o resto do lote
+  - marca "sem grid" na tabela (hoje só aparece no deck)
+  - mixer mantém a última posição quando a SB3 cai e volta: decidir
+  - separar "SB3 presente" de "saída aberta" no estado do app
+- [ ] Mixer e loop testados com sinal sintético, que a seção 7 do contrato pede: achar um jeito sem compilador C++ para Windows, ou medir no tablet (Claude e Codinho)
+- [ ] **Portão:** papelada, commit (Alan)
 
 ## Etapa 5 · Primeira faixa de ponta a ponta
 
@@ -169,3 +186,5 @@ Objetivo: o app aguentar uma noite.
 ## Depois do MVP
 
 Na ordem do `ESCOPO.md`, cada item com fase própria: Channel FX, unidades FX1 e FX2, loop manual, busca por texto, arrastar colunas, medidor de master na tela.
+
+Ideia do Alan em 11/12, ainda sem decisão: os efeitos sobem para o topo da fila na forma do Channel FX do Serato, com quatro efeitos de opção na tela e o escolhido jogado no knob de FILTER.

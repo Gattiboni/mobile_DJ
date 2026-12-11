@@ -1,6 +1,6 @@
 # Contrato de dados · mobile_DJ
 
-Versão 1.0, de 11/12/2026. Aceita pelo Alan em 11/12 (D34), com as sete decisões dele e as duas pesquisas que faltavam (sync e conversor de taxa). Fecha a etapa 4 do [`PLANO.md`](PLANO.md).
+Versão 1.1, de 11/12/2026. A 1.0 foi aceita pelo Alan em 11/12 (D34), com as sete decisões dele e as duas pesquisas que faltavam (sync e conversor de taxa), e fechou a etapa 4 do [`PLANO.md`](PLANO.md). A 1.1 traz o que o primeiro teste no tablet mudou (D37, D38) e o que a primeira implementação acrescentou aos dados.
 
 Este é o documento que o Codinho e os agentes consultam. Ele diz o que cada módulo recebe, o que devolve e onde termina, e o que cada função do [`ESCOPO.md`](ESCOPO.md) faz em cada situação. O como é do agente. As decisões citadas como Dnn estão em [`DECISION_LOG.md`](DECISION_LOG.md); os números medidos, em [`INSUMOS.md`](INSUMOS.md), seção 13.
 
@@ -19,7 +19,7 @@ Marcações usadas no texto:
 | Andamento | Fator de velocidade do deck. 1,00 é a velocidade original |
 | Pitch | A posição do fader TEMPO, em porcentagem: de 8% abaixo a 8% acima |
 | BPM original | O BPM do grid do Serato |
-| BPM atual | BPM original vezes o andamento |
+| BPM atual | BPM original vezes o andamento do pitch ou do sync. O empurrão do jog fica fora (D37) |
 | Grid | Posição da primeira batida e BPM, lidos do arquivo. Toda a biblioteca medida tem um marcador só; o leitor aceita vários |
 | Nível | Valor de 0 a 1 de um controle contínuo, já convertido da mensagem MIDI |
 | Latência da saída | O atraso que o Android informa entre entregar o áudio e ele soar. Medido entre 150 e 205 ms |
@@ -103,13 +103,13 @@ O controle publica um retrato imutável a cada mudança. Tela e MIDI só leem.
 | Andamento efetivo | Fator realmente aplicado: pitch ou sync, mais o empurrão do jog |
 | Key lock | ligado ou desligado |
 | Sync | desligado ou ligado. Ligado, o deck segue o BPM do outro deck |
-| BPM atual | BPM original vezes o andamento efetivo. Ausente sem grid |
+| BPM atual | BPM original vezes o andamento base, que é o do pitch ou o do sync, sem o empurrão do jog (D37). É o número que a tela mostra, e ele fica parado enquanto o jog gira. Ausente sem grid |
 
 A posição de reprodução não faz parte do retrato. A tela lê a posição direto do motor, a cada quadro (seção 4.4).
 
 **Estado do mixer.** Por canal: trim, HI, MID, LOW, filtro, fader, pré-escuta ligada ou não. Geral: crossfader, master no fone ligado ou não.
 
-**Estado do app.** SB3 presente como áudio, SB3 presente como MIDI, pendrive lido (nome do volume) ou não, acesso a arquivos concedido ou não, falhas de áudio acumuladas, linha selecionada na tabela, crate aberto, ordenação.
+**Estado do app.** SB3 presente como áudio, SB3 presente como MIDI, pendrive lido (nome do volume) ou não, acesso a arquivos concedido ou não, falhas de áudio acumuladas, linha selecionada na tabela, crate aberto, ordenação. Desde a 1.1: as linhas da tabela já filtradas e ordenadas, escolhendo volume, lendo volume, pode tirar o pendrive, e o aviso corrente com um número que só cresce.
 
 ### 3.4 Eventos que entram no controle
 
@@ -122,9 +122,19 @@ Todo evento traz a origem (SB3 ou tela) e o instante.
 | Biblioteca | BROWSE girou (passos, com sinal); linha tocada; cabeçalho tocado; crate tocado; pendrive escolhido; Carregar A ou B tocado |
 | Sistema | SB3 entrou ou saiu; pendrive entrou ou saiu; carga terminou, com a faixa carregada ou com o erro; falha de áudio |
 
+**Acréscimos da primeira implementação (1.1).** Vieram do código e ficam valendo:
+
+- **Tique.** Evento periódico mandado pelo `:app`, cerca de 30 vezes por segundo. Dele dependem a escada de nível, o fim de faixa, a volta do empurrão do jog a zero e o PLAY piscando. As falhas de áudio são lidas do motor nesse tique; o evento "falha de áudio" da tabela deixou de existir.
+- **Eventos novos.** Carga progrediu; toque no indicador de sync (o "Desligar" da DK-03); primeiro plano mudou (regra da seção 4.6); leitura da biblioteca terminou.
+- **LOAD e "Carregar A ou B"** são um evento só; a origem diz quem mandou.
+- **Carga com número de pedido**, para o controle descartar resposta velha e liberar o áudio dela.
+- **Duração da faixa em segundos**, como número, para a coluna Length ordenar certo. Faixa sem duração no banco recebe a duração medida no áudio ao ser carregada.
+- **Posse do áudio nativo.** É do motor depois de instalado. Áudio que nunca foi instalado é liberado pelo controle.
+- **Duas portas a mais no controle.** A da biblioteca, para a leitura na linha de carga, e a do sistema, para abrir as telas do Android do acesso a arquivos e do armazenamento.
+
 ### 3.5 Luzes desejadas
 
-O controle publica, junto do estado, o conjunto de luzes: para cada botão com luz, acesa ou apagada; para cada canal, o nível de 0 a 1 da escada. O `:midi` manda só o que mudou e reenvia tudo quando a SB3 entra.
+O controle publica, junto do estado, o conjunto de luzes: para cada botão com luz, acesa ou apagada; para cada canal, o nível de 0 a 1 da escada. O `:midi` manda só o que mudou e reenvia tudo quando a SB3 entra. Desde a 1.1: sempre que o app passa a falar com a SB3 (abertura, reinício da D28, volta à frente, SB3 que entra), todas as luzes saem com o valor desejado naquele instante, inclusive as apagadas, e nada é presumido sobre o que a SB3 tinha antes. Ao sair, o app apaga todas e guarda as desejadas para a volta.
 
 | Luz | Acesa quando |
 |---|---|
@@ -278,7 +288,7 @@ Para cada função: o que dispara, o que o controle faz, o que muda na tela e na
 | DK-04 | Pitch mudou | Sem sync: converte o nível em porcentagem, de 8 abaixo a 8 acima, e aplica o andamento. Com sync: vale o deslocamento do fader, medido a partir de onde ele estava (pitch relativo), como descrito no DK-03 |
 | DK-05 | KEY LOCK apertado | Alterna. Toda faixa carregada começa com ele ligado |
 | DK-06 | AUTO LOOP, 1/2X, 2X | AUTO LOOP liga o loop a partir da posição atual, com o tamanho escolhido, e desliga deixando a faixa seguir. 1/2X e 2X mudam o tamanho, com o loop ligado ou não, entre 1/8 e 32 batidas. O tamanho em quadros vem do BPM do grid; sem grid, do BPM do banco; sem os dois, recusa. Tamanho de partida: 4 batidas. O deck lembra o último tamanho usado ao trocar de faixa |
-| DK-07 | LOAD apertado, ou Carregar A ou B tocado | Carrega a faixa selecionada. Deck tocando ou em prévia: recusa. Deck carregando: cancela a carga anterior e começa a nova. Sem linha selecionada: recusa. A faixa entra pausada, no começo, com o ponto de cue no começo, loop desligado, sync desligado, e o pitch na posição física do fader. O app guarda a última posição recebida de cada fader de pitch e aplica na faixa nova; a tela mostra o BPM original e o BPM atual. Fader ainda não mexido desde a abertura conta como zero |
+| DK-07 | LOAD apertado, ou Carregar A ou B tocado | Carrega a faixa selecionada. Deck tocando ou em prévia: recusa. Deck carregando: cancela a carga anterior e começa a nova. Sem linha selecionada: recusa. A faixa entra pausada, no começo, com o ponto de cue no começo, loop desligado, sync desligado, e o pitch na posição física do fader. A carga concluída desliga também o sync do outro deck, sem mexer no andamento dele (D38). O app guarda a última posição recebida de cada fader de pitch e aplica na faixa nova; a tela mostra o BPM original e o BPM atual. Fader ainda não mexido desde a abertura conta como zero |
 
 **DK-03, o sync em detalhe.** Segue o Simple Sync do Serato, como a página de suporte dele descreve, na configuração que o Alan usa: encaixe no grid ligado e sync desfeito ao carregar faixa. O app usa sempre o grid, que é o que o Serato faz com a opção de encaixar no grid ligada; o app não detecta ataques no áudio.
 
@@ -288,11 +298,13 @@ Para cada função: o que dispara, o que o controle faz, o que muda na tela e na
 | SYNC apertado de novo, já ligado | Refaz o alinhamento. Serve quando a faixa escorregou |
 | Pitch mexido num deck com sync | Muda o andamento dos decks em sync, pelo quanto o fader andou |
 | Jog girado num deck com sync | Empurra a faixa (JG-01). O sync continua ligado, com o BPM igualado |
-| Faixa sem grid, neste deck ou no outro | Recusa. Carregar faixa sem grid num deck com sync desliga o sync dele |
+| Faixa sem grid, neste deck ou no outro | Recusa |
 | Igualar exigiria mais de 8% | Recusa |
-| Desligar | Toque no indicador de sync na tela. Na SB3 o Serato usa Shift mais SYNC, e o Shift está fora do MVP. Carregar outra faixa também desliga |
+| Desligar | Toque no indicador de sync na tela. Na SB3 o Serato usa Shift mais SYNC, e o Shift está fora do MVP |
+| Faixa carregada em qualquer dos dois decks | Desliga o sync dos dois, quando a carga termina com sucesso (D38). Carga que falha ou é cancelada deixa tudo como estava |
+| Sync desligado, por toque ou por carga | O andamento do deck fica exatamente onde estava, sem salto no som. O fader de pitch dele segue relativo a partir dali: anda pelo quanto for movido. O fader só volta a valer pela posição física na próxima faixa carregada naquele deck |
 
-Dois pontos são conferidos contra o Serato do Alan na etapa 5, porque a página não é explícita: se o deck em sync acompanha quando o pitch do outro deck é mexido, e como o fader físico volta a valer pela posição depois de desligar.
+Os dois pontos que a 1.0 deixava para conferir estão fechados. A página de sync do Serato diz que, com controladora, o pitch mexido num deck em sync muda o andamento de todos os decks em sync; que depois do sync desligado o pitch continua relativo, com o fader fora da posição do BPM real; e que recarregar a faixa devolve o pitch absoluto do fader. Desligar o sync também no outro deck ao carregar é decisão do Alan (D38): assim o fluxo é sempre carregar, apertar SYNC no deck novo e emparelhar, sem ir à tela.
 
 ### 5.2 Jog
 
@@ -392,3 +404,4 @@ Escolhas minhas aceitas por ele: o controle como módulo à parte; o som sempre 
 - 0.1, 11/12/2026: primeira versão, para aprovação.
 - 0.2, 11/12/2026: sete decisões do Alan; sync pelo Simple Sync do Serato; conversor r8brain; faders com valores seguros; LB-07 e "Todas as faixas".
 - 1.0, 11/12/2026: aceite do Alan; modo de sync confirmado no Serato dele; regra do pitch ao carregar faixa.
+- 1.1, 11/12/2026: primeiro teste no tablet. BPM atual sem o jog (D37); carga desliga o sync dos dois decks e o pitch fica relativo até a próxima carga (D38); luzes impostas sempre que o app assume a SB3; acréscimos da primeira implementação aos eventos, ao estado e às portas.

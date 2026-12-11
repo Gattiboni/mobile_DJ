@@ -1,6 +1,6 @@
 # Escopo do MVP · mobile_DJ
 
-Versão 1.5, de 11/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), a 1.3 trouxe o que a pesquisa de insumos mudou (tom em Camelot, pendrive por chave única, os dois knobs de volume resolvidos na placa; D19, D20), a 1.4 registrou a latência medida e aceita (D24), e a 1.5 traz o que o contrato fechou: sync pelo Simple Sync do Serato, LB-07 e a lista Todas as faixas (D34). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
+Versão 1.6, de 11/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), a 1.3 trouxe o que a pesquisa de insumos mudou (tom em Camelot, pendrive por chave única, os dois knobs de volume resolvidos na placa; D19, D20), a 1.4 registrou a latência medida e aceita (D24), a 1.5 trouxe o que o contrato fechou: sync pelo Simple Sync do Serato, LB-07 e a lista Todas as faixas (D34), e a 1.6 acerta o sync na carga depois do primeiro teste no tablet (D38). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
 
 Este documento é a lista de consulta do que o app faz. Dele sai o mock da tela com o memorial descritivo, e do mock sai o contrato de dados que o Codinho e os agentes vão seguir (D15). Cada função tem um código; o mock, o contrato e as instruções citam a função pelo código.
 
@@ -22,7 +22,7 @@ Colunas: o controle na DDJ-SB3, o que aparece na tela do tablet, e o comportamen
 |---|---|---|---|---|
 | DK-01 | Tocar e pausar | PLAY/PAUSE | Estado do deck | Alterna entre tocar e pausar. Apertado com o CUE seguro, faz a faixa seguir tocando depois que os dois são soltos |
 | DK-02 | Cue | CUE | Marca do ponto de cue na onda | Comportamento padrão da Pioneer e do Serato, detalhado abaixo da tabela |
-| DK-03 | Sync | SYNC | Indicador de sync; um toque nele desliga | O Simple Sync do Serato: iguala o BPM ao do outro deck e alinha a batida mais próxima pelo grid. Fica ligado até o toque no indicador ou a carga de outra faixa. O ajuste fino é do jog (JG-01). Faixa sem grid fica sem sync (LB-06). Detalhe no contrato |
+| DK-03 | Sync | SYNC | Indicador de sync; um toque nele desliga | O Simple Sync do Serato: iguala o BPM ao do outro deck e alinha a batida mais próxima pelo grid. Fica ligado até o toque no indicador ou a carga de uma faixa em qualquer dos dois decks (D38). O ajuste fino é do jog (JG-01). Faixa sem grid fica sem sync (LB-06). Detalhe no contrato |
 | DK-04 | Pitch | Fader TEMPO | BPM atual e percentual no relógio (TL-05) | Faixa fixa de ±8%. Trocar a faixa exige o Shift, que está fora |
 | DK-05 | Key lock | KEY LOCK | Indicador | Muda o BPM sem mudar o tom. O Alan toca com ele ligado |
 | DK-06 | Auto loop | AUTO LOOP, 1/2X, 2X | Visor com o número de batidas (TL-06) | Um botão liga e desliga o loop; os outros dois cortam pela metade e dobram. Depende do BPM da faixa |

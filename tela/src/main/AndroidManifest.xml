@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Tela de demonstração interna: estado simulado, sem áudio. Aberta pelo :app em depuração. -->
+        <activity
+            android:name="dev.gattiboni.mobiledj.tela.DemoTelaActivity"
+            android:exported="false"
+            android:label="mobile_DJ · demonstração da tela"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+    </application>
+</manifest>

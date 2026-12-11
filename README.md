@@ -1,6 +1,6 @@
 # mobile_DJ
 
-App Android de uso pessoal para tocar com a Pioneer DDJ-SB3 ligada ao Galaxy Tab S11 Ultra, lendo as faixas de um pendrive exportado pelo Serato. Dois decks, mixer, eco e reverb, biblioteca só de leitura. Instalado por APK direto no tablet, sem loja e sem conectividade.
+App Android de uso pessoal para tocar com a Pioneer DDJ-SB3 ligada ao Galaxy Tab S11 Ultra, lendo as faixas de um pendrive exportado pelo Serato. Dois decks, mixer, biblioteca só de leitura. Instalado por APK direto no tablet, sem loja e sem conectividade.
 
 Repositório privado: o projeto lê formatos e conversa com equipamento de terceiros (Serato, Pioneer DJ), e a situação de marca e de direito autoral ainda não foi examinada.
 
@@ -10,11 +10,11 @@ Repositório privado: o projeto lê formatos e conversa com equipamento de terce
 |---|---|
 | Fase de testes | Fechada em 08/12, sem trava. Hardware, energia, MIDI, pendrive e os 4 canais de áudio provados no equipamento real (tabela abaixo) |
 | Escopo do MVP | Fechado em 08/12: [`docs/ESCOPO.md`](docs/ESCOPO.md), 32 funções com código, roadmap em ordem e o que fica fora (D10) |
-| Código do app | Nada escrito. O código que existe é de teste: os dois APKs soltos e a bancada, em `spikes/` |
+| Código do app | Primeira versão tocando no tablet em 11/12 (D36): sete módulos na raiz, 331 testes de JVM, dois decks mixados com a SB3 e o pendrive. Relatório do Codinho com de-para pelas 33 funções em [`RELATORIO_CODINHO.md`](RELATORIO_CODINHO.md) |
 | Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
 | Pesquisa de insumos | Fechada em 09/12: [`docs/INSUMOS.md`](docs/INSUMOS.md) e as decisões D18 a D23. Biblioteca lida do banco do Serato com leitor próprio, pendrive por chave única, tom em Camelot, decodificação pelo Android, key lock a decidir no teste |
-| Plano | [`docs/PLANO.md`](docs/PLANO.md) (D16). Etapas 0 a 4 fechadas. Em curso: a rodada única do app inteiro, que junta as etapas 5, 6 e 7 (D36) |
-| Contrato de dados | Aceito em 11/12 (D34): [`docs/CONTRATO.md`](docs/CONTRATO.md), a fonte das instruções do Codinho |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md) (D16). Etapas 0 a 4 e a rodada única do app fechadas. Em curso: o pente-fino, com o Alan tocando uma a duas horas seguidas |
+| Contrato de dados | Versão 1.1, de 11/12: [`docs/CONTRATO.md`](docs/CONTRATO.md), a fonte das instruções do Codinho. A 1.0 foi aceita em 11/12 (D34); a 1.1 traz o que o primeiro teste no tablet mudou (D37, D38) |
 | Latência de áudio | Medida em 09/12: cerca de 150 ms em 4 canais, sem caminho rápido do Android. Aceita pelo Alan; driver USB próprio no fim do roadmap (D24) |
 | Bancada de testes | Fechada em 11/12 (D25 a D32): biblioteca e grid lidos do pendrive pelo app, onda a 118 quadros por segundo, mapa MIDI capturado com as luzes, key lock com dois decks. Signalsmith escolhida; correção de grid só em mp3. Resultados em [`docs/INSUMOS.md`](docs/INSUMOS.md), seção 13 |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
@@ -53,7 +53,7 @@ O Alan toca por tom, de ouvido, sem cue points, com key lock ligado, e usa o com
 | Pendrive lido pelo app | 587 faixas e 35 crates em cerca de 150 ms, com a chave única; grid lido dos 587 arquivos | Bancada, T2 |
 | Onda | Duas ondas em três bandas a 118 quadros por segundo, sem falha de áudio | Bancada, T3 |
 | Key lock | Dois decks a ±8% com cerca de 6% do tempo de processamento disponível | Bancada, T5 |
-| Bateria | Cerca de 2h30 com hub e SB3 ligados e o tablet em 86% | Observação do Alan, sem o app rodando: falta medir com o app |
+| Bateria | Cerca de 2h30 com hub e SB3 ligados e o tablet em 86%, sem o app. Com o app tocando: de 59% para 49% em 45 minutos | Observação do Alan, e leitura única do sistema em 11/12, com tela ligada e adb por Wi-Fi: falta medir num uso longo |
 
 ## Regras de montagem
 
@@ -93,7 +93,21 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `.graphifyignore` | Escopo do grafo: o que fica de fora além do `.gitignore` |
 | `.gitignore` | Deixa de fora saída de build, APKs gerados, chaves de assinatura e arquivos locais |
 
-A estrutura de código entra aqui junto com o primeiro esqueleto do app.
+O app é um projeto Gradle na raiz, com sete módulos e fronteira imposta pelo compilador (contrato, seção 2):
+
+| Caminho | O que guarda |
+|---|---|
+| `biblioteca/` | Leitura do pendrive do Serato: banco, crates, grid, Camelot, ordenação. Kotlin puro |
+| `controle/` | As regras de DJ: decks, cue, loop, sync, mixer lógico, luzes desejadas. Kotlin puro. O único que decide |
+| `faixa/` | Carga da faixa: decodificação, conversão para 44.100 Hz, análise da onda, correção do grid |
+| `motor/` | Áudio em tempo real, em C++: dois decks, key lock, mixer, medidores, saída de 4 canais. O único que toca |
+| `midi/` | Conversa com a SB3: mensagens viram eventos, luzes desejadas viram mensagens. Os números da controladora ficam só em `MapaSb3.kt` |
+| `tela/` | A tela única, em Views e Canvas |
+| `app/` | Junção: ciclo de vida, acesso a arquivos, reinício, dispositivos que entram e saem |
+| `RELATORIO_CODINHO.md` | Relatório da rodada única e das correções, com o de-para pelas 33 funções |
+| `THIRD_PARTY.md` | Código de terceiros e licenças |
+
+Para compilar: `gradlew assembleDebug`, com o APK em `app/build/outputs/apk/debug/`. Para testar no computador: `gradlew test`.
 
 ## Regras
 
@@ -101,19 +115,22 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 - Hardware e acesso externo são testados antes de qualquer desenho que dependa deles (D02).
 - Referência técnica só em fonte pública ou open source; nenhum app comercial é descompilado (D07).
 - Documentação (decision log, changelog, este README) no fim da rodada, quando o Alan chamar. Commit depois da documentação, feito pelo Alan. Agente de código nunca faz commit na `main`.
-- A `main` é a linha única. Com agentes, cada um trabalha no seu branch e a entrada na `main` é por PR, com merge do Alan (D35).
+- A `main` é a linha única. Com agentes, cada um trabalha no seu branch e a entrada na `main` é por PR, com merge do Alan (D35). O PR só entra depois de o app tocar no tablet, instalado do próprio branch (D39).
 - Ambiente: VS Code com o Codinho para escrever, Android Studio para rodar, ler log e depurar (D13).
 - Instrução do Codinho: gravada em `instrucoes/`, entregue com um de-para contra os princípios e o plano; no retorno, auditoria por de-para em código novo e diff em código alterado (D31).
 
 ## Pendências
 
-- Rodada única do app: esqueleto, cinco trilhas em paralelo, junção e um PR (D36).
+- Pente-fino: o Alan toca uma a duas horas seguidas e reporta; a fila das correções 2 está no plano.
+- Com outro app segurando a porta MIDI da SB3 (a Bancada aberta atrás, por exemplo), o app fica sem luzes e sem aviso. Fechar a Bancada antes de abrir o app, até a correção.
+- Mixer e loop sem teste com sinal sintético no computador, que o contrato pede: a máquina não tem compilador C++ para Windows.
+- Ordem dos crates no app contra a do Serato: falta conferir.
 - Tempo de conversão do r8brain no tablet: falta medir (D34).
 - Correção do grid em mp3: cerca de 30 ms medidos numa faixa de 44,1 kHz. Confirmar com mais faixas, de ouvido com dois decks em sync, e em 48 kHz (D30).
 - Tempo de carga de 2 a 14 s por faixa, com variação sem explicação. Aceito; acelerar está no roadmap (D32).
 - Orca: ainda por decidir (D13). O fluxo de branch por agente e PR único já vale (D35).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
-- Bateria com o app rodando: falta medir.
+- Bateria com o app rodando: uma leitura de 45 minutos em 11/12, cerca de 13% por hora. Falta um uso longo.
 - Palco: a estreia prevista é num barco. Sol na tela, maresia e energia entram no teste da etapa 8.
 - O efeito espacial da Samsung (Spatial Audio) liga sozinho para a SB3 no áudio comum do sistema. Os testes pedem que ele fique fora e os canais saem separados; falta confirmar que foi o pedido que resolveu.
 - Formato do grid do Serato não é publicado pelo fabricante: a leitura se apoia em documentação da comunidade (D06).
