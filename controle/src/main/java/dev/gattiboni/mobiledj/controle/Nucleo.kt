@@ -752,6 +752,8 @@ internal class Nucleo(
         val piscaAceso = (agora / Afinar.PLAY_PISCA_MEIO_PERIODO_NS) % 2L == 0L
         val luzesDecks = decks.mapIndexed { i, d ->
             LuzesDeck(
+                // LACUNA: em prévia de cue o PLAY fica aceso (o deck está tocando); o KEY LOCK
+                // acende pelo estado, mesmo com o deck vazio.
                 play = d.avancando || (d.situacao == Situacao.PAUSADO && d.faixa != null && piscaAceso),
                 cue = d.situacao == Situacao.PREVIA_CUE ||
                     (d.situacao == Situacao.PAUSADO && abs(posicao(d) - cueEfetivo(d)) < TOLERANCIA_CUE_QUADROS),
