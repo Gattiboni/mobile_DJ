@@ -319,21 +319,12 @@ internal class DemoSimulador(
 /** Dados de exemplo da demonstração: biblioteca e ondas sintéticas (como a `bands` do mock). */
 internal object DemoDados {
 
-    private val titulos = listOf(
-        "Kawasaki - Original Mix", "Where They At???", "Buzq Blues", "The Tribute", "Going Down", "WATP 2",
-        "Jardin", "In Silence", "Companions", "Live Your Dream - Piano Dub Edit", "Funk That", "Boogieman",
-        "Cherry Bomb", "Midnight Express", "Hold Me Close", "Acid Rain", "Sunday Groove", "Lost in Time",
-    )
-    private val artistas = listOf(
-        "2000 And One", "AceMo, John FM", "Acid Arab", "Acid Jerks", "Adam Beyer, Dense_Pika", "Addison Groove",
-        "Agoria, Jacques", "Amelie Lens", "Amtrac", "Angelo Ferreri", "Anja Schneider", "ANOTR", "ANT LaROCK",
-    )
-    private val comentarios = listOf("YES YES YES Tubular COOL", "", "HH YYY Kinda acidy repetitive", "Voice Over Sexy YES", "Housey Electro YES YES YES Alan Classic", "DH jazzy Piano kinda chill")
-    private val nomesCrates = listOf(
-        "ACID HOUSE", "ACID TECHNO", "Chilled & Happy", "Disco & Nu Disco", "Disco House", "Disquet 20240309",
-        "Electros", "Heavy House", "HH 202203", "HH 202506", "House Pop", "Housey AMZN", "Oak 20202502",
-        "Zee Germans", "ZG AMZN", "Warm Up", "Peak Time", "Closing", "Vinyl Rips", "Edits", "Promos 2026",
-    )
+    // Textos genéricos, inventados: nenhum nome de faixa, artista, comentário ou crate do pendrive do Alan
+    // entra no código (anti-contaminação da instrução-mãe).
+    private val titulos = List(18) { "Faixa de exemplo ${it + 1}" }
+    private val artistas = List(13) { "Artista ${('A' + it)}" }
+    private val comentarios = listOf("etiqueta um", "", "etiqueta dois três", "etiqueta quatro", "etiqueta cinco seis sete", "etiqueta oito")
+    private val nomesCrates = List(21) { "Crate de exemplo ${it + 1}" }
 
     fun faixas(): List<FaixaBiblioteca> = List(420) { i ->
         val semAnalise = i % 37 == 13
