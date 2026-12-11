@@ -405,3 +405,135 @@ class JogTest {
         assertTrue(b.deck(Deck.UM).sync)
     }
 }
+
+/**
+ * Correções 1, item 2 (contrato 1.1, §5.1): faixa instalada num deck desliga o sync dos dois. O outro
+ * deck desliga como no "Desligar" da DK-03: andamento onde estava, sem salto, fader relativo dali.
+ */
+class Dk07CargaDesligaOSyncDosDoisTest {
+
+    /** Fader físico do deck 1 em -4%; deck 2 (125) em sync com o deck 1; os dois tocaram; deck 1 pausado. */
+    private fun mixouParaODois(): Bancada = Bancada().apply {
+        pitch(Deck.UM, 0.25f) // -4%
+        pitch(Deck.DOIS, 0.5f + 2f / 16f) // +2%
+        carregar(Deck.UM, faixaCarregada(grid = GridDeck(0.0, BPM_A)))
+        carregar(Deck.DOIS, faixaCarregada(grid = GridDeck(0.0, BPM_B), dados = faixas[1]))
+        play(Deck.UM)
+        play(Deck.DOIS)
+        sync(Deck.DOIS)
+        play(Deck.UM) // mixou para o 2: deck 1 pausado, pronto para a próxima faixa
+    }
+
+    private fun Bancada.comandosDoDois(desde: Int) = motor.comandos.drop(desde).filter { "DOIS" in it }
+
+    @Test
+    fun cargaNoDeck1DesligaOSyncDosDoisEApagaAsDuasLuzes() {
+        val b = mixouParaODois()
+        assertTrue(b.deck(Deck.DOIS).sync)
+        b.carregar(Deck.UM)
+        assertFalse(b.deck(Deck.UM).sync)
+        assertFalse(b.deck(Deck.DOIS).sync)
+        assertFalse(b.luz(Deck.UM).sync)
+        assertFalse(b.luz(Deck.DOIS).sync)
+    }
+
+    @Test
+    fun outroDeckSegueNoMesmoAndamentoSemNenhumaChamadaAoMotor() {
+        val b = mixouParaODois()
+        val andamento = b.motor.andamento[1]
+        val efetivo = b.deck(Deck.DOIS).andamentoEfetivo
+        val visor = b.deck(Deck.DOIS).bpmAtual!!
+        assertEquals("o deck 2 seguia o deck 1", BPM_A * 0.96, visor, 1e-9)
+        val desde = b.motor.comandos.size
+        b.carregar(Deck.UM)
+        assertEquals(emptyList<String>(), b.comandosDoDois(desde))
+        assertEquals(andamento, b.motor.andamento[1], 0.0)
+        assertEquals(efetivo, b.deck(Deck.DOIS).andamentoEfetivo, 1e-12)
+        assertEquals(visor, b.deck(Deck.DOIS).bpmAtual!!, 1e-9)
+        assertEquals(Situacao.TOCANDO, b.deck(Deck.DOIS).situacao)
+    }
+
+    @Test
+    fun deckNovoEntraNaPosicaoFisicaDoFader() {
+        val b = mixouParaODois()
+        b.carregar(Deck.UM)
+        assertEquals(-4.0, b.deck(Deck.UM).pitch, 1e-9)
+        assertEquals(0.96, b.motor.andamento[0], 1e-9)
+    }
+
+    @Test
+    fun pitchMexidoNoDeckNovoNaoMudaOOutro() {
+        val b = mixouParaODois()
+        b.carregar(Deck.UM)
+        val andamento = b.motor.andamento[1]
+        val desde = b.motor.comandos.size
+        b.pitch(Deck.UM, 0.5f)
+        b.pitch(Deck.UM, 1f)
+        assertEquals(1.08, b.motor.andamento[0], 1e-9)
+        assertEquals(emptyList<String>(), b.comandosDoDois(desde))
+        assertEquals(andamento, b.motor.andamento[1], 0.0)
+    }
+
+    @Test
+    fun faderDoOutroDeckSegueRelativoDepoisDaCarga() {
+        val b = mixouParaODois()
+        b.carregar(Deck.UM)
+        val andamento = b.motor.andamento[1]
+        b.pitch(Deck.DOIS, 0.5f + 3f / 16f) // andou +1 ponto a partir de +2%
+        assertEquals(andamento + 0.01, b.motor.andamento[1], 1e-9)
+    }
+
+    @Test
+    fun syncNoDeckNovoEmparelhaNaHora() {
+        val b = mixouParaODois()
+        b.carregar(Deck.UM, b.faixaCarregada(grid = GridDeck(0.0, 122.0)))
+        b.sync(Deck.UM)
+        assertTrue(b.deck(Deck.UM).sync)
+        assertEquals(b.deck(Deck.DOIS).bpmAtual!!, b.deck(Deck.UM).bpmAtual!!, 1e-9)
+    }
+
+    @Test
+    fun cargaQueFalhaNaoMudaOSyncDeNinguem() {
+        val b = mixouParaODois()
+        val desde = b.motor.comandos.size
+        b.load(Deck.UM)
+        b.e(CargaTerminou(Deck.UM, b.carga.pedidos.last().pedido, null, "erro", Origem.SISTEMA, b.agora))
+        assertTrue(b.deck(Deck.DOIS).sync)
+        assertTrue(b.luz(Deck.DOIS).sync)
+        assertEquals(emptyList<String>(), b.comandosDoDois(desde))
+    }
+
+    @Test
+    fun cargaCanceladaNaoMudaOSyncDeNinguem() {
+        val b = mixouParaODois()
+        b.load(Deck.UM)
+        val pedido = b.carga.pedidos.last().pedido
+        b.e(LiberarPendriveTocado(Origem.TELA, b.agora)) // cancela a carga em curso
+        b.e(CargaTerminou(Deck.UM, pedido, b.faixaCarregada(), null, Origem.SISTEMA, b.agora)) // chega tarde
+        assertTrue(b.deck(Deck.DOIS).sync)
+        assertTrue(b.luz(Deck.DOIS).sync)
+    }
+
+    @Test
+    fun outroDeckVazioNadaAFazer() {
+        val b = Bancada()
+        b.sb3() // abrir a saída manda o mixer dos dois canais: conta só a partir da carga
+        b.pendriveLido()
+        val desde = b.motor.comandos.size
+        b.carregar(Deck.UM)
+        assertEquals(emptyList<String>(), b.comandosDoDois(desde))
+        assertFalse(b.deck(Deck.DOIS).sync)
+    }
+
+    @Test
+    fun outroDeckSemSyncNadaAFazer() {
+        val b = doisDecksTocando()
+        b.play(Deck.UM)
+        val andamento = b.motor.andamento[1]
+        val desde = b.motor.comandos.size
+        b.carregar(Deck.UM)
+        assertEquals(emptyList<String>(), b.comandosDoDois(desde))
+        assertEquals(andamento, b.motor.andamento[1], 0.0)
+        assertFalse(b.deck(Deck.DOIS).sync)
+    }
+}

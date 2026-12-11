@@ -284,12 +284,20 @@ internal class Nucleo(
     /** DK-03, "Desligar". */
     private fun desligarSync(d: DeckVivo) {
         if (!d.sync) return
+        soltarSync(d)
+        mandarAndamento(d)
+    }
+
+    /**
+     * Desliga o sync sem mandar nada ao motor: o andamento fica onde estava e o fader segue relativo
+     * até a próxima carga, sem salto (§5.1; página de sync do Serato: o pitch relativo continua
+     * depois do sync desligado e recarregar a faixa devolve o pitch absoluto do fader).
+     */
+    private fun soltarSync(d: DeckVivo) {
+        if (!d.sync) return
         val b = base(d)
         d.sync = false
-        // LACUNA (conferir no Serato, §5.1): o andamento fica onde estava e o fader segue relativo
-        // até a próxima carga, sem salto.
         d.ajustePitch = (b - 1.0) * 100.0 - d.pitchFader
-        mandarAndamento(d)
     }
 
     /** DK-04. */
@@ -446,7 +454,10 @@ internal class Nucleo(
         instalar(d, nova)
     }
 
-    /** A faixa entra pausada, no começo, cue no começo, loop e sync desligados, key lock ligado. */
+    /**
+     * A faixa entra pausada, no começo, cue no começo, loop e sync desligados, key lock ligado.
+     * Contrato 1.1, §5.1: o sync do outro deck também desliga, sem mudar o andamento dele.
+     */
     private fun instalar(d: DeckVivo, f: FaixaCarregada) {
         motor.instalar(d.deck, f)
         d.faixa = f
@@ -467,6 +478,8 @@ internal class Nucleo(
         d.posicaoAlvo = 0
         d.andamentoMandado = Double.NaN
         mandarAndamento(d)
+        // O outro deck é a faixa da pista: nenhuma mensagem ao motor muda andamento ou posição dele.
+        soltarSync(dv(d.deck.outro))
     }
 
     /** JG-01 e JG-02. */
