@@ -3,6 +3,7 @@ package dev.gattiboni.mobiledj.app
 import android.os.Handler
 import android.os.Looper
 import dev.gattiboni.mobiledj.biblioteca.FonteBiblioteca
+import dev.gattiboni.mobiledj.biblioteca.serato.FonteSerato
 import dev.gattiboni.mobiledj.controle.AcessoArquivosMudou
 import dev.gattiboni.mobiledj.controle.Controle
 import dev.gattiboni.mobiledj.controle.Origem
@@ -122,4 +123,4 @@ class Juncao(private val app: AppMobileDj) {
 }
 
 /** A fonte de biblioteca do app: o Serato (D06). Um lugar só para trocar. */
-internal fun criarFonteBiblioteca(): FonteBiblioteca = TODO("junção: FonteSerato da trilha biblioteca")
+internal fun criarFonteBiblioteca(): FonteBiblioteca = FonteSerato()

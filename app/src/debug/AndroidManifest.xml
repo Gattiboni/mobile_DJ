@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só no build de depuração: um segundo ícone, "mobile_DJ demo", abre a tela com estado simulado
+     e sem áudio (trilha tela), para ver a tela mesmo se o resto falhar. Reversão: apagar este arquivo. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity-alias
+            android:name=".DemoTela"
+            android:label="mobile_DJ demo"
+            android:exported="true"
+            android:targetActivity="dev.gattiboni.mobiledj.tela.DemoTelaActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>
