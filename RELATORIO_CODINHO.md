@@ -197,7 +197,77 @@
 
 ```
 ./gradlew assembleDebug      # APK em app/build/outputs/apk/debug/app-debug.apk
-./gradlew test               # 316 testes de JVM
+./gradlew test               # 331 testes de JVM
 ```
 
 O primeiro build baixa do GitHub a Signalsmith e o r8brain. `local.properties` aponta para `C:\Android\Sdk` e não é versionado. No tablet: hub, SB3, pendrive. Na primeira abertura, o botão de pendrive leva à concessão do acesso, e o app se reinicia sozinho ao voltar. O ícone "mobile_DJ demo" do build de debug abre só a tela, com estado simulado e sem áudio.
+
+## Correções 1 (11/12)
+
+Instrução `instrucoes/instrucao_codinho_correcoes1.md`, depois do primeiro teste no tablet. Quatro commits no `app-v1`, um por item. `./gradlew clean assembleDebug test` passa: 331 testes, 15 deles novos, nenhuma falha.
+
+### De-para por item
+
+| Item | Arquivo | O que mudou | Teste |
+|---|---|---|---|
+| 1. Visor de BPM sem o jog (muda §3.3) | `controle/.../Nucleo.kt` (`estadoDeck`), `controle/.../Estado.kt` (comentário de `bpmAtual`) | `bpmAtual` = BPM do grid × `base(d)` (pitch ou sync, sem o empurrão). `andamentoEfetivo` não mudou. | `SyncPitchJogTest.kt`, `JogTest`: `jg01_visorDeBpmFicaParadoComOJogGirandoSemSync` e `...ComSync` |
+| 2. Carga desliga o sync dos dois (muda §5.1) | `controle/.../Nucleo.kt` (`instalar`, `desligarSync`, novo `soltarSync`) | No fim de `instalar`, `soltarSync` no outro deck. É o mesmo cálculo do "Desligar" da DK-03 (andamento onde estava, `ajustePitch` para o fader seguir relativo), mas sem chamar o motor. `desligarSync` passou a usar `soltarSync` e depois manda o andamento, como antes. | `SyncPitchJogTest.kt`, classe nova `Dk07CargaDesligaOSyncDosDoisTest` (10 testes, ver abaixo) |
+| 3. Luzes da SB3 na abertura | `midi/.../SaidaLuzes.kt` (`apagarTudo`), `app/.../Juncao.kt` (`init`) | `apagarTudo` não zera mais as luzes desejadas. A junção entrega ao `:midi` as luzes do retrato inicial antes de `controle.iniciar()`. | `SaidaLuzesTest`: `voltaDepoisDeApagarReimpoeOEstadoDoAppComAsApagadas`, `luzesDesejadasSemSb3SaemInteirasQuandoElaEntra`; `AntiContaminacaoTest`: `reimposicaoDepoisDeApagarSoUsaOMapa` (mapa embaralhado) |
+| 4. Manifesto | `app/src/main/AndroidManifest.xml` | Saíram `android:largeHeap="true"` e `MODIFY_AUDIO_SETTINGS`. | Build. Nada no código depende delas: o app só lê dispositivos de áudio (`getDevices`, `registerAudioDeviceCallback`), o que não pede a permissão, e nenhum outro manifesto de módulo a declara. |
+
+Testes do item 2, um por regra e por borda: os dois sync e as duas luzes apagam; o outro deck tem o mesmo andamento no motor (igualdade exata) e nenhum comando com `DOIS` depois da carga; o deck novo entra na posição física do fader; pitch mexido no deck novo não muda o outro; o fader do outro deck segue relativo; SYNC no deck novo emparelha na hora; carga que falha não muda nada; carga cancelada (LB-07 no meio, resposta chegando tarde) não muda nada; outro deck vazio; outro deck sem sync.
+
+Conferência de que os testes pegam o defeito: com a linha antiga posta de volta por um instante, falharam os 2 do item 1, 2 do item 2 (os da regra nova; os de borda já valiam antes) e os 2 do item 3 que tratam da volta depois de apagar.
+
+### Causa do item 3
+
+**Achada no código, em `midi/.../SaidaLuzes.kt`:** `apagarTudo()` zerava as luzes desejadas (`desejadas = Luzes()`). O caminho com defeito é o app saindo da frente e voltando no mesmo processo: botão Home, tela desligada, troca de app (a Bancada, por exemplo) ou a ida à tela de acesso do D28.
+
+1. Ao sair, `MidiSb3.desligar` apaga tudo e esquece as luzes desejadas.
+2. Ao voltar, a SB3 conecta e `reenviarTudo` impõe o apagado, e não o estado do app.
+3. O controle só publica retrato quando algo muda. Com os decks vazios ou parados e sem toque, nada republica. As luzes ficam erradas até a próxima mudança de cada uma: MASTER CUE apagado com o master no fone, KEY LOCK apagado com key lock ligado.
+4. A diferença entre aberturas vem de uma corrida. Ao sair, o controle trata `PrimeiroPlanoMudou(false)` na linha dele, e o retrato que publica pode chegar ao `:midi` antes ou depois do apagar. Se chega depois, as desejadas voltam a valer e tudo casa.
+
+**Segundo ponto, em `app/.../Juncao.kt`:** o retrato inicial do controle nunca era entregue ao `:midi`, que só recebe retratos que mudaram. Uma SB3 que conectasse antes da primeira mudança recebia as luzes de fábrica do `:midi`, com os dois KEY LOCK apagados enquanto o app os tem ligados.
+
+**O que o código não explica sozinho:** a metade "MASTER CUE aceso com o master fora", num processo novo. Ali a reimposição manda o MASTER CUE apagado ao conectar, então a luz acesa só fica se as mensagens não chegam à SB3. O candidato mais forte está no achado A abaixo. Os outros caminhos da instrução foram descartados:
+- *Mensagem antes de a porta abrir:* o servidor MIDI do Android abre o dispositivo dentro da própria chamada `openInputPort` (`MidiDeviceServer.openInputPort` → `updateDeviceStatus`, nas fontes do SDK 37), antes de devolver a porta.
+- *Processo que morre sem apagar:* fica coberto pela regra nova.
+- *SB3 que entra com o app aberto:* já passava por `reenviarTudo` com as desejadas guardadas.
+
+### Testes existentes alterados
+
+Nenhum. Nenhum teste afirmava o comportamento antigo:
+- o `jogGiradoNumDeckComSyncEmpurraEOSyncContinuaComOBpmIgualado` lê `bpmAtual` só depois de o empurrão voltar a zero;
+- o `apagaTudoAoSair` termina com `desejar(apagadas)` vazio, o que continua valendo.
+
+### Para o CONTRATO 1.1 (o Claude atualiza)
+
+- §3.3, `bpmAtual`: BPM original × andamento base (pitch ou sync, sem o empurrão). Ausente sem grid.
+- §5.1: a carga concluída desliga o sync dos dois decks. No outro deck, o andamento fica onde estava, o fader segue relativo até a próxima carga nele, e nenhuma mensagem vai ao motor. A lacuna 10 fecha com a página de sync do Serato e a decisão do Alan de 11/12.
+- §3.5: a reimposição usa o estado do app no instante, inclusive depois de o app ter apagado tudo ao sair.
+
+### Achados, sem correção
+
+- **A. Porta de entrada da SB3 ocupada = sessão inteira sem luzes, em silêncio** (`midi/.../MidiSb3.kt`, `abrir`).
+  - A porta que leva mensagens à SB3 é exclusiva no Android: `openInputPort` devolve nulo se outro app a tem aberta.
+  - Nesse caso o app só registra "SB3 sem porta de entrada: sem luzes" e não tenta de novo. Os controles funcionam, porque a porta de saída da SB3 é compartilhada.
+  - A Bancada T4 mantém a conexão MIDI aberta até o `onDestroy`, inclusive em segundo plano (`spikes/bancada/.../T4Activity.kt`).
+  - Com a Bancada aberta atrás, o mobile_DJ abriria sem impor nenhuma luz, e as luzes da SB3 ficariam como a Bancada deixou. Isso explicaria o MASTER CUE aceso com o master fora.
+  - Para conferir: fechar a Bancada de vez antes do teste e procurar essa linha no logcat.
+  - Correção possível, fora do escopo: tentar a porta de entrada de novo, ou mostrar na tela que as luzes estão sem caminho.
+- **B. Falha num envio abandona o resto do lote** (`MidiSb3.mandar`, `return` no `catch`). A `SaidaLuzes` já anotou essas mensagens como mandadas, então elas só voltam a sair quando a luz mudar.
+- **C. Arredondamento no outro deck depois da carga.** `soltarSync` refaz o andamento como `1 + (pitchFader + ajustePitch) / 100`. Isso pode diferir do andamento em vigor na 16ª casa. O motor não recebe nada na hora, e a diferença só sai no próximo andamento mandado por outro motivo (jog, pitch), que já muda o valor de verdade. Inaudível.
+
+### Escolhas locais
+
+- O nome `soltarSync` para o desligar sem motor.
+- Os testes do item 2 numa classe nova no `SyncPitchJogTest.kt`, junto dos de sync.
+- A demonstração da tela não simula jog e não foi mexida.
+
+### O que só o tablet confirma
+
+- **Critério 1:** o visor parado com o jog girando, com e sem sync, e parado na mesa por um minuto, sem oscilar 0,1.
+- **Critério 2:** o deck 2 segue sem salto e com a luz de SYNC apagada; o deck 1 entra no BPM do fader físico; o SYNC no deck 1 emparelha sem ir à tela.
+- **Critério 3:** fechar com o MASTER CUE e outras luzes acesas e abrir de novo, tanto voltando ao app quanto num processo novo. Com a Bancada fechada de vez (achado A).
+- **Manifesto:** o app sem `largeHeap` carregando faixas longas nos dois decks.
