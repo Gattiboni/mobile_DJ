@@ -6,7 +6,7 @@ import dev.gattiboni.mobiledj.biblioteca.FaixaBiblioteca
 
 /*
  * Leitores do banco (`database V2`) e dos crates (`.crate`) do Serato.
- * Portados da bancada (T2), que leu os 587 arquivos do pendrive sem erro. Formato conferido nos arquivos
+ * Portados da bancada (T2), que leu o pendrive inteiro sem erro. Formato conferido nos arquivos
  * do Alan; escrito do zero, sem código de outro leitor (D07, D18).
  */
 
