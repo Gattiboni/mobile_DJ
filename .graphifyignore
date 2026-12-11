@@ -19,6 +19,7 @@
 # Relatórios brutos das sessões de teste e arquivos de teste copiados do pendrive
 /spikes/bancada/resultados/
 /spikes/bancada/app/src/test/resources/
+/biblioteca/src/test/resources/
 
 # Saída de build e código de terceiros baixado na compilação (D25)
 build/

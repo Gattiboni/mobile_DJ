@@ -346,3 +346,30 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** Nas palavras do Alan: o app é só para ele, a primeira versão pode dar errado, e o contrato foi feito para permitir essa velocidade. O risco assumido é achar na integração um defeito de contrato que a primeira faixa teria mostrado mais cedo, com retrabalho em mais de um módulo.
 **Relações.** revisa D15 (itens da primeira faixa e do desenvolvimento em paralelo passam a uma rodada) · herda D11 (data fixa) · depende de D34 e D35
 **Responsável.** Alan. **Status.** Vigente.
+
+## D37 — 11/12/2026 · O BPM da tela nunca mostra o jog
+
+**Contexto.** No primeiro teste no tablet o número de BPM subia e descia enquanto o Alan girava o jog, e de vez em quando oscilava 0,1 sozinho, com os decks em sync. O contrato 1.0 mandava mostrar o BPM original vezes o andamento efetivo, que inclui o empurrão. Um único passo avulso do jog dá 0,083% por 60 ms, ou 0,107 BPM em 128.
+**Alternativas.** (a) manter o visor com o empurrão e baixar a força do jog; (b) tirar o empurrão do visor e deixar o jog como está.
+**Decisão.** (b). O BPM atual é o BPM original vezes o andamento do pitch ou do sync. O empurrão continua no andamento efetivo, que é o que o motor e a onda usam. Sensibilidade e teto do jog ficam como estão.
+**Racional.** Nas palavras do Alan, o número mexendo bagunça a cabeça de quem toca, e a força do empurrão está boa: mais fraco viraria a coisa mais chata do mundo. A pesquisa confirmou que o empurrão do jog é uma aceleração temporária que volta ao soltar, e nenhuma fonte manda o visor acompanhar. O erro era do contrato.
+**Relações.** revisa D34 (seção 3.3 do contrato, que passa à versão 1.1)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D38 — 11/12/2026 · Carregar faixa desliga o sync dos dois decks
+
+**Contexto.** Depois de uma mixagem com sync, o Alan carregou a faixa seguinte no deck que tinha saído. O app desligava só o sync do deck que recebia a faixa. O outro ficava com o sync aceso, só dava para desligar pela tela, e mexer no pitch do deck novo arrastava o andamento da faixa que estava tocando para a pista. O contrato 1.0 deixava dois pontos do sync para conferir no Serato.
+**Alternativas.** (a) manter: a carga desliga só o sync do próprio deck; (b) a carga concluída desliga o sync dos dois decks, e o deck que segue tocando mantém o andamento.
+**Decisão.** (b). A faixa nova entra com o pitch na posição física do fader. O outro deck fica exatamente no andamento em que estava, sem salto, e o fader dele segue relativo a partir dali, até a próxima faixa carregada nele. Carga que falha ou é cancelada deixa tudo como estava.
+**Racional.** O fluxo vira um ciclo que nunca quebra: carregou, apertou SYNC no deck novo, emparelhou, sem ir à tela. O estado do BPM da faixa que está tocando nunca muda por causa de uma carga. A página de sync do Serato sustenta o resto: pitch relativo depois do sync desligado, e pitch absoluto do fader ao recarregar a faixa. Fader físico fora de posição é arrumação do DJ.
+**Relações.** revisa D34 (seção 5.1 do contrato, versão 1.1; fecha os dois pontos em aberto do sync)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D39 — 11/12/2026 · O PR só entra na `main` depois de tocar no tablet
+
+**Contexto.** A D35 punha o merge do PR antes do teste no tablet. Na auditoria do PR da rodada única o código estava dentro das fronteiras, mas nada nativo tinha rodado em lugar nenhum.
+**Alternativas.** (a) merge depois da auditoria e correções por um segundo PR; (b) instalar do branch, testar, corrigir no mesmo branch e só então dar o merge.
+**Decisão.** (b). O Claude compila e instala o APK a partir do branch do PR. As correções entram no mesmo branch, com um commit por item, e o merge acontece com o app já testado.
+**Racional.** A `main` recebe um app que já tocou, o PR é um só, e a papelada documenta entrega provada. Custo nenhum: o APK sai do branch do mesmo jeito.
+**Relações.** revisa D35 (ordem entre o merge e o teste)
+**Responsável.** Alan. **Status.** Vigente.
