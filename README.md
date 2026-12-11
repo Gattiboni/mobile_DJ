@@ -13,7 +13,8 @@ Repositório privado: o projeto lê formatos e conversa com equipamento de terce
 | Código do app | Nada escrito. O código que existe é de teste: os dois APKs soltos e a bancada, em `spikes/` |
 | Mock da tela | Aprovado em 09/12 (D17): [`docs/mobile_DJ_mock_v0.1.html`](docs/mobile_DJ_mock_v0.1.html), com memorial de cada função, esquema da controladora e lista de consulta |
 | Pesquisa de insumos | Fechada em 09/12: [`docs/INSUMOS.md`](docs/INSUMOS.md) e as decisões D18 a D23. Biblioteca lida do banco do Serato com leitor próprio, pendrive por chave única, tom em Camelot, decodificação pelo Android, key lock a decidir no teste |
-| Plano | [`docs/PLANO.md`](docs/PLANO.md), dez etapas em checklist (D16). Etapas 0 a 3 fechadas; a próxima é a 4, o contrato de dados e o esqueleto do app |
+| Plano | [`docs/PLANO.md`](docs/PLANO.md) (D16). Etapas 0 a 4 fechadas. Em curso: a rodada única do app inteiro, que junta as etapas 5, 6 e 7 (D36) |
+| Contrato de dados | Aceito em 11/12 (D34): [`docs/CONTRATO.md`](docs/CONTRATO.md), a fonte das instruções do Codinho |
 | Latência de áudio | Medida em 09/12: cerca de 150 ms em 4 canais, sem caminho rápido do Android. Aceita pelo Alan; driver USB próprio no fim do roadmap (D24) |
 | Bancada de testes | Fechada em 11/12 (D25 a D32): biblioteca e grid lidos do pendrive pelo app, onda a 118 quadros por segundo, mapa MIDI capturado com as luzes, key lock com dois decks. Signalsmith escolhida; correção de grid só em mp3. Resultados em [`docs/INSUMOS.md`](docs/INSUMOS.md), seção 13 |
 | Ambiente | Android Studio, SDK, NDK e CMake instalados; tablet com depuração liberada para este computador |
@@ -82,6 +83,7 @@ SDK e repositório ficam em caminho sem espaço: o NDK falha quando o caminho te
 | `docs/CHANGELOG.md` | O que aconteceu em cada rodada, mais novo em cima |
 | `docs/DECISION_LOG.md` | Decisões numeradas, com contexto, alternativas, racional e relações |
 | `docs/ESCOPO.md` | Escopo do MVP: lista de funções com código, roadmap e o que fica fora. Lista de consulta do mock e do contrato de dados |
+| `docs/CONTRATO.md` | Contrato de dados: módulos, dados, interfaces, mapa MIDI e o comportamento de cada função. Fonte das instruções do Codinho |
 | `docs/PLANO.md` | Sequência de trabalho em checklist, etapa por etapa, com quem faz cada passo |
 | `docs/mobile_DJ_mock_v0.1.html` | Mock aprovado da tela, standalone. Referência visual do Codinho, junto com o contrato de dados |
 | `docs/INSUMOS.md` | Pesquisa de insumos: o que o pendrive mostrou, bibliotecas, licenças, riscos e a pergunta que cada teste responde |
@@ -98,19 +100,18 @@ A estrutura de código entra aqui junto com o primeiro esqueleto do app.
 - Um passo por vez. Um arquivo completo por vez.
 - Hardware e acesso externo são testados antes de qualquer desenho que dependa deles (D02).
 - Referência técnica só em fonte pública ou open source; nenhum app comercial é descompilado (D07).
-- Documentação (decision log, changelog, este README) no fim da rodada, quando o Alan chamar. Commit depois da documentação, feito pelo Alan. Agente de código nunca faz commit.
-- Trabalho direto na `main`.
+- Documentação (decision log, changelog, este README) no fim da rodada, quando o Alan chamar. Commit depois da documentação, feito pelo Alan. Agente de código nunca faz commit na `main`.
+- A `main` é a linha única. Com agentes, cada um trabalha no seu branch e a entrada na `main` é por PR, com merge do Alan (D35).
 - Ambiente: VS Code com o Codinho para escrever, Android Studio para rodar, ler log e depurar (D13).
 - Instrução do Codinho: gravada em `instrucoes/`, entregue com um de-para contra os princípios e o plano; no retorno, auditoria por de-para em código novo e diff em código alterado (D31).
 
 ## Pendências
 
-- Etapa 4: contrato de dados e esqueleto do app.
-- Conversor de taxa de 48 para 44,1 kHz: a placa só aceita 44.100 Hz e cerca de metade das faixas decodificadas estava em 48 kHz. Escolha na etapa 4.
+- Rodada única do app: esqueleto, cinco trilhas em paralelo, junção e um PR (D36).
+- Tempo de conversão do r8brain no tablet: falta medir (D34).
 - Correção do grid em mp3: cerca de 30 ms medidos numa faixa de 44,1 kHz. Confirmar com mais faixas, de ouvido com dois decks em sync, e em 48 kHz (D30).
 - Tempo de carga de 2 a 14 s por faixa, com variação sem explicação. Aceito; acelerar está no roadmap (D32).
-- LB-07, Liberar pendrive: o app não consegue ejetar, mas pode fechar o que tiver aberto e levar à tela do Android. Decidir na etapa 4.
-- Fluxo com um branch por subagente e um PR só, com o merge como commit humano: decidir antes da etapa 6, junto com o Orca (D13, D31).
+- Orca: ainda por decidir (D13). O fluxo de branch por agente e PR único já vale (D35).
 - Hub alimentado de verdade, para tocar com o tablet carregando; compra e teste antes de 20/01/2027 (D03).
 - Bateria com o app rodando: falta medir.
 - Palco: a estreia prevista é num barco. Sol na tela, maresia e energia entram no teste da etapa 8.

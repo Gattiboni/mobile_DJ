@@ -1,6 +1,6 @@
 # Plano · mobile_DJ
 
-Versão 1.3, de 11/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fechou o teste de áudio (D24); a 1.3 fecha a etapa 3B, a bancada de testes (D25 a D32).
+Versão 1.4, de 11/12/2026. A 1.0 foi aprovada pelo Alan em 09/12; a 1.1 fechou a etapa 2 e pôs o teste de áudio na frente dos outros (D23); a 1.2 fechou o teste de áudio (D24); a 1.3 fechou a etapa 3B, a bancada de testes (D25 a D32); a 1.4 fecha o contrato (D34) e junta as etapas 5, 6 e 7 numa rodada só, por decisão do Alan (D36).
 
 O escopo está em [`ESCOPO.md`](ESCOPO.md) e o porquê de cada escolha em [`DECISION_LOG.md`](DECISION_LOG.md). Este arquivo é a sequência de trabalho (D15), passo a passo, para acompanhar com ele aberto.
 
@@ -87,15 +87,30 @@ Objetivo: responder no tablet as perguntas da etapa 2. O teste de áudio vai pri
 
 Objetivo: o documento que o Codinho e os agentes consultam. Duas metades: a lista de funções, que vem do mock, e a interface entre os módulos, que só fecha com os resultados dos testes.
 
-- [ ] `docs/CONTRATO.md`, metade 1: cada função do escopo com entrada, saída e estados (Claude)
-- [ ] `docs/CONTRATO.md`, metade 2: fronteira e interface de cada módulo (motor, biblioteca, MIDI, tela, app), com a fonte de biblioteca plugável da D06 (Claude)
-- [ ] Bibliotecas escolhidas e suas licenças registradas no decision log (Claude)
-- [ ] Conversor de taxa de 48 para 44,1 kHz: escolha e licença (Claude)
-- [ ] Entram no contrato, vindos da bancada: mapa MIDI capturado (D27), reinício pós-acesso (D28), compensação da onda (D29), correção do grid em mp3 (D30), áudio decodificado em memória nativa (D32)
-- [ ] LB-07 · Liberar pendrive: decidir se entra no MVP (Alan)
-- [ ] Revisão e aprovação do contrato (Alan)
-- [ ] Esqueleto do projeto: compila vazio, módulos criados, testes rodando no computador, grafo ligado (Codinho)
-- [ ] **Portão:** contrato aprovado, esqueleto compilando, papelada, commit (Alan)
+- [x] `docs/CONTRATO.md`, metade 1: cada função do escopo com entrada, saída e estados (Claude)
+- [x] `docs/CONTRATO.md`, metade 2: fronteira e interface de cada módulo (motor, biblioteca, MIDI, tela, app), com a fonte de biblioteca plugável da D06 (Claude)
+- [x] Bibliotecas escolhidas e suas licenças registradas no decision log (Claude)
+- [x] Conversor de taxa de 48 para 44,1 kHz: escolha e licença (Claude)
+- [x] Entram no contrato, vindos da bancada: mapa MIDI capturado (D27), reinício pós-acesso (D28), compensação da onda (D29), correção do grid em mp3 (D30), áudio decodificado em memória nativa (D32)
+- [x] LB-07 · Liberar pendrive: decidir se entra no MVP (Alan)
+- [x] Revisão e aprovação do contrato (Alan)
+- [x] Grafo ligado, antes do esqueleto (D33)
+- [ ] Esqueleto do projeto: passou para a rodada única, como fase A (D36)
+- [x] **Portão:** contrato aprovado, papelada, commit (Alan)
+
+## Rodada única · app inteiro, primeira versão (D36)
+
+Decisão do Alan em 11/12: com o contrato fechado, o Codinho e os subagentes implementam o app inteiro de uma vez, e o primeiro teste no tablet já é com duas faixas, do começo ao fim, na controladora. As etapas 5, 6 e 7 abaixo ficam como referência do que a rodada cobre; o que der errado volta como correção.
+
+- [x] Instrução-mãe e uma instrução por trilha, em `instrucoes/` (Claude)
+- [ ] Fase A: esqueleto com os sete módulos e os tipos do contrato (Codinho)
+- [ ] Fase B: cinco trilhas em paralelo, cada uma no seu branch: motor, biblioteca e carga, MIDI, tela, controle (Codinho)
+- [ ] Fase C: junção, módulo do app, build, testes e um PR só (Codinho)
+- [ ] Diff e auditoria por de-para do PR (Claude)
+- [ ] Merge do PR, que é o commit humano (Alan)
+- [ ] Teste no tablet com a SB3: duas faixas do começo ao fim, função por função (Alan)
+- [ ] Correções e nova volta, até as 33 funções valerem (Codinho, Claude, Alan)
+- [ ] **Portão:** app tocando um set, papelada, commit (Alan)
 
 ## Etapa 5 · Primeira faixa de ponta a ponta
 

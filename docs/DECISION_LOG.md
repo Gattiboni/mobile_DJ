@@ -319,3 +319,30 @@ Em `substitui` e `revisa`, o status da decisão antiga aponta para a nova. Alter
 **Racional.** O coordenador e os subagentes consultam o grafo para saber o que já existe e o que uma mudança afeta, sem reler o repositório inteiro. Ligar antes do contrato deixa o hábito pronto quando o app nascer.
 **Relações.** detalha D13 (ambiente) · detalha D31 (o que o agente consulta) · revisa D15 (o grafo entra antes do esqueleto, e não junto)
 **Responsável.** Alan. **Status.** Vigente.
+
+## D34 — 11/12/2026 · Contrato de dados 1.0 aceito
+
+**Contexto.** A etapa 4 pedia o documento que os agentes consultam: o que cada módulo recebe e devolve e o que cada função do escopo faz em cada situação. A versão 0.1 trouxe sete perguntas ao Alan.
+**Alternativas.** Para o sync: o desenho que eu tinha proposto, com a luz apagando ao mexer no pitch, ou o padrão do mercado. Para o conversor de taxa: r8brain-free-src (MIT) ou o conversor do Oboe (Apache 2.0).
+**Decisão.** `docs/CONTRATO.md` 1.0 vale como fonte para as instruções. Sete módulos com fronteira imposta pelo compilador; só o controle decide, só o motor toca, só a biblioteca conhece o Serato. Sync igual ao Simple Sync do Serato, na configuração do Alan (encaixe no grid ligado, sync desfeito ao carregar faixa), com o desligar num toque na tela, porque o Shift está fora. Key lock ligado ao carregar. Auto loop parte de 4 batidas e lembra o último tamanho. Faders e knobs partem de valores seguros e assumem ao serem mexidos. Pitch da faixa nova segue a posição física do fader. LB-07 (Liberar pendrive) e a lista Todas as faixas entram no MVP, que passa a 33 funções. Conversor de taxa: r8brain-free-src, com o do Oboe de reserva.
+**Racional.** Nas palavras do Alan sobre o sync: implementar o padrão do mercado, sem inventar um jeito novo de fazer. O r8brain foi feito para conversão fora do tempo real, que é o caso da carga; o tempo no tablet ainda não foi medido.
+**Relações.** consequência de D15 (o contrato sai do mock e dos testes) · revisa D10 (o MVP ganha LB-07 e a lista Todas as faixas; DK-03 detalhado) · detalha D26, D27, D28, D29, D30 e D32 (entram no contrato)
+**Responsável.** Alan. **Status.** Vigente.
+
+## D35 — 11/12/2026 · Um branch por agente e um PR só; o merge é o commit humano
+
+**Contexto.** Na bancada os agentes trabalharam sem commit, soltos na pasta, porque a regra era que agente não commita. Não houve diff por agente, e quatro builds na mesma pasta se quebraram. A D31 deixou o fluxo novo em aberto.
+**Alternativas.** (a) manter tudo solto na `main`, sem commit de agente; (b) cada subagente no seu branch e na sua pasta de trabalho, o coordenador junta num branch de integração e abre um PR.
+**Decisão.** (b). Agente pode commitar no próprio branch. Nenhum agente commita na `main`, faz merge na `main` ou força push. O coordenador faz push só do branch de integração e abre o PR. O Alan revisa, com o diff do PR e a auditoria por de-para do Claude, e faz o merge.
+**Racional.** O que a regra antiga protegia era a `main`, e ela continua protegida. O PR dá diff por trilha, histórico e revisão num lugar só, e as pastas de trabalho separadas resolvem o conflito de build.
+**Relações.** revisa D31 (fecha o ponto em aberto) · revisa D08 (o trabalho deixa de ser direto na `main` quando há agentes; a `main` segue como linha única) · detalha D13
+**Responsável.** Alan. **Status.** Vigente.
+
+## D36 — 11/12/2026 · App inteiro numa rodada só
+
+**Contexto.** O plano previa esqueleto, depois uma primeira faixa de ponta a ponta com um agente, depois quatro trilhas em paralelo e por fim a integração, com um portão em cada passo. Com o contrato aceito, o Alan quis encurtar.
+**Alternativas.** (a) seguir as etapas 5, 6 e 7 em sequência, com validação no tablet entre elas; (b) uma rodada só: o coordenador faz o esqueleto, abre as trilhas em paralelo, junta e entrega o app inteiro para um teste de verdade.
+**Decisão.** (b). O primeiro teste no tablet já é com duas faixas do começo ao fim, na controladora. O que der errado volta como correção.
+**Racional.** Nas palavras do Alan: o app é só para ele, a primeira versão pode dar errado, e o contrato foi feito para permitir essa velocidade. O risco assumido é achar na integração um defeito de contrato que a primeira faixa teria mostrado mais cedo, com retrabalho em mais de um módulo.
+**Relações.** revisa D15 (itens da primeira faixa e do desenvolvimento em paralelo passam a uma rodada) · herda D11 (data fixa) · depende de D34 e D35
+**Responsável.** Alan. **Status.** Vigente.

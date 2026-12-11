@@ -1,6 +1,6 @@
 # Escopo do MVP · mobile_DJ
 
-Versão 1.4, de 09/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), a 1.3 trouxe o que a pesquisa de insumos mudou (tom em Camelot, pendrive por chave única, os dois knobs de volume resolvidos na placa; D19, D20), e a 1.4 registra a latência medida e aceita (D24). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
+Versão 1.5, de 11/12/2026. Fechada com o Alan em 08/12 (D10 a D12); a 1.1 detalhou o cue (DK-02), a 1.2 fechou o cue depois do loop e apontou o mock aprovado (D17), a 1.3 trouxe o que a pesquisa de insumos mudou (tom em Camelot, pendrive por chave única, os dois knobs de volume resolvidos na placa; D19, D20), a 1.4 registrou a latência medida e aceita (D24), e a 1.5 traz o que o contrato fechou: sync pelo Simple Sync do Serato, LB-07 e a lista Todas as faixas (D34). Origem: três prints do Serato DJ Pro e um da DDJ-SB3, marcados por ele, e a conversa em cima deles.
 
 Este documento é a lista de consulta do que o app faz. Dele sai o mock da tela com o memorial descritivo, e do mock sai o contrato de dados que o Codinho e os agentes vão seguir (D15). Cada função tem um código; o mock, o contrato e as instruções citam a função pelo código.
 
@@ -22,7 +22,7 @@ Colunas: o controle na DDJ-SB3, o que aparece na tela do tablet, e o comportamen
 |---|---|---|---|---|
 | DK-01 | Tocar e pausar | PLAY/PAUSE | Estado do deck | Alterna entre tocar e pausar. Apertado com o CUE seguro, faz a faixa seguir tocando depois que os dois são soltos |
 | DK-02 | Cue | CUE | Marca do ponto de cue na onda | Comportamento padrão da Pioneer e do Serato, detalhado abaixo da tabela |
-| DK-03 | Sync | SYNC | Indicador de sync | Iguala o BPM pelo grid que vem do Serato. O ajuste fino é do jog (JG-01). Faixa sem análise fica sem sync (LB-06) |
+| DK-03 | Sync | SYNC | Indicador de sync; um toque nele desliga | O Simple Sync do Serato: iguala o BPM ao do outro deck e alinha a batida mais próxima pelo grid. Fica ligado até o toque no indicador ou a carga de outra faixa. O ajuste fino é do jog (JG-01). Faixa sem grid fica sem sync (LB-06). Detalhe no contrato |
 | DK-04 | Pitch | Fader TEMPO | BPM atual e percentual no relógio (TL-05) | Faixa fixa de ±8%. Trocar a faixa exige o Shift, que está fora |
 | DK-05 | Key lock | KEY LOCK | Indicador | Muda o BPM sem mudar o tom. O Alan toca com ele ligado |
 | DK-06 | Auto loop | AUTO LOOP, 1/2X, 2X | Visor com o número de batidas (TL-06) | Um botão liga e desliga o loop; os outros dois cortam pela metade e dobram. Depende do BPM da faixa |
@@ -58,7 +58,7 @@ O jog trabalha sempre nesse modo. Scratch e o botão VINYL estão fora.
 | MX-03 | Filtro | FILTER, um por canal | Passa-baixa para um lado, passa-alta para o outro. É o único efeito do MVP |
 | MX-04 | Volume do canal | Fader de canal | |
 | MX-05 | Crossfader | Crossfader | |
-| MX-06 | Volume do master | MASTER LEVEL | O knob atua direto na placa da SB3 (observado em 07/12; o manual do Mixxx diz o mesmo). O app não faz nada com ele. Confirmar no teste de MIDI |
+| MX-06 | Volume do master | MASTER LEVEL | O knob atua direto na placa da SB3 (observado em 07/12; o manual do Mixxx diz o mesmo). O app não faz nada com ele. Confirmado na bancada (D27) |
 | MX-07 | Volume do fone | HEADPHONES LEVEL | Mesma observação do MX-06 |
 | MX-08 | Master no fone | MASTER CUE | Manda o master para os canais do fone |
 | MX-09 | Pré-escuta por deck | CUE 1 e CUE 2 | Manda o deck escolhido para os canais do fone |
@@ -69,11 +69,12 @@ O jog trabalha sempre nesse modo. Scratch e o botão VINYL estão fora.
 | Código | Função | Na SB3 | Na tela | Comportamento |
 |---|---|---|---|---|
 | LB-01 | Escolher o pendrive | | Botão na área da biblioteca | Mostra os pendrives montados e lê o escolhido. O Alan liga uma vez, nas configurações do Android, o acesso a todos os arquivos; daí em diante qualquer pendrive aparece sozinho (D19). Sem outras fontes |
-| LB-02 | Lista de crates | | Coluna à esquerda | Mostra os crates como estão organizados no Serato. Sem criar, renomear ou mover |
+| LB-02 | Lista de crates | | Coluna à esquerda | Mostra os crates como estão organizados no Serato, com "Todas as faixas" no alto. Sem criar, renomear ou mover |
 | LB-03 | Tabela de faixas | | Colunas fixas, nesta ordem: Song, Key, BPM, Artist, Length, Comment, Album | O comentário é o sistema de etiquetas do Alan. O tom aparece em Camelot (1A a 12B), como no Serato dele: o arquivo guarda Fm, G#m, e o app converte ao mostrar (D20) |
 | LB-04 | Ordenar | | Toque no cabeçalho da coluna | O Alan ordena por tom. A coluna Key ordena na sequência Camelot, 1A, 1B, 2A até 12B, e não em ordem de texto (D20). Com a ordem alfabética disponível, a busca por texto vai para o roadmap |
 | LB-05 | Navegar pela lista | BROWSE | Linha selecionada | Girar anda pela lista. Tocar na linha também seleciona |
 | LB-06 | Faixa sem análise do Serato | | Aparece sem BPM | Toca normalmente, sem sync. Mesmo comportamento do Serato |
+| LB-07 | Liberar pendrive | | Botão na área da biblioteca | Fecha o que o app tiver aberto no pendrive, avisa que pode tirar e abre a tela do Android onde se desmonta. O app não consegue desmontar sozinho |
 
 O app não analisa faixa. BPM, tom e grid vêm prontos do pendrive.
 
